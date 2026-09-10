@@ -1,0 +1,190 @@
+/* Tema visual exclusivo da página do Cruzeiro Esporte Clube. */
+.cruzeiro-theme {
+  --black: #03112e;
+  --white: #f4f8ff;
+  --corinthians-black: #061a45;
+  --corinthians-white: #edf5ff;
+  --accent: #9fd3ff;
+  --accent2: #003b91;
+  --text-muted: #a9c3e3;
+}
+
+.cruzeiro-theme {
+  background: #03112e;
+}
+
+.cruzeiro-theme .hero {
+  background: linear-gradient(135deg, #001a6e 0%, #003da5 52%, #00123f 100%);
+}
+
+.cruzeiro-theme .hero__crest {
+  filter: none;
+}
+
+.cruzeiro-theme .hero__title .accent {
+  text-shadow: 0 0 80px rgba(159, 211, 255, 0.35);
+}
+
+.cruzeiro-theme .stats-bar {
+  background: linear-gradient(135deg, #72b8f5 0%, #e4f3ff 100%);
+}
+
+.cruzeiro-theme .stat__label {
+  color: rgba(3, 17, 46, 0.72);
+}
+
+.cruzeiro-theme .timeline-section {
+  background: #061a45;
+}
+
+.cruzeiro-theme .idols-section {
+  background: #041535;
+}
+
+.cruzeiro-theme .titles-section {
+  background: #06204e;
+}
+
+.cruzeiro-theme .carousel-section {
+  background: #03112e;
+}
+
+.cruzeiro-theme .title-card {
+  background: #092658;
+  border-color: rgba(159, 211, 255, 0.16);
+}
+
+.cruzeiro-theme .title-card:hover {
+  background: #0e3675;
+  border-color: rgba(159, 211, 255, 0.5);
+}
+
+.cruzeiro-theme .title-card:active {
+  background: #124083;
+  border-color: rgba(159, 211, 255, 0.38);
+}
+
+.cruzeiro-theme .idol-card::after {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+.cruzeiro-theme .idol-card__number {
+  color: rgba(190, 225, 255, 0.1);
+}
+
+.cruzeiro-theme .idol-card:hover .idol-card__number {
+  color: rgba(190, 225, 255, 0.18);
+}
+
+.cruzeiro-theme .idol-card__avatar {
+  border-color: rgba(159, 211, 255, 0.65);
+  background: rgba(0, 25, 75, 0.7);
+}
+
+.cruzeiro-theme .idol-card__badge {
+  border-color: rgba(159, 211, 255, 0.38);
+}
+
+.cruzeiro-theme .idol-card__quote {
+  border-left-color: rgba(159, 211, 255, 0.45);
+}
+
+.cruzeiro-theme .navbar.scrolled {
+  background: rgba(3, 17, 46, 0.95);
+  box-shadow: 0 1px 0 rgba(159, 211, 255, 0.16);
+}
+
+.cruzeiro-theme .navbar__mobile {
+  background: rgba(3, 17, 46, 0.98);
+  border-top-color: rgba(159, 211, 255, 0.14);
+}
+
+.cruzeiro-theme .navbar__mobile-link {
+  border-bottom-color: rgba(159, 211, 255, 0.1);
+}
+
+.cruzeiro-theme .quote-section--cruzeiro {
+  background: linear-gradient(135deg, #001a6e 0%, #003da5 60%, #00123f 100%);
+}
+
+.cruzeiro-theme .quote-section::before {
+  color: rgba(0, 17, 63, 0.25);
+}
+
+.cruzeiro-theme .carousel__btn {
+  background: rgba(3, 17, 46, 0.68);
+  border-color: rgba(159, 211, 255, 0.42);
+}
+
+.cruzeiro-theme .carousel__btn:hover {
+  background: rgba(89, 170, 239, 0.28);
+  border-color: var(--accent);
+}
+
+.cruzeiro-theme .footer {
+  background: #02102b;
+}
+
+.cruzeiro-theme .btn-voltar {
+  background: rgba(3, 17, 46, 0.88);
+  border-color: #9fd3ff;
+  color: #9fd3ff;
+}
+
+.cruzeiro-theme .btn-voltar:hover {
+  background: #9fd3ff;
+  color: #03112e;
+}
+
+.cruzeiro-theme .fab-toggle {
+  box-shadow: 0 4px 24px rgba(71, 158, 235, 0.35);
+}
+
+.cruzeiro-theme .fab-toggle:hover {
+  background: #c7e6ff;
+  box-shadow: 0 6px 32px rgba(71, 158, 235, 0.45);
+}
+
+.cruzeiro-theme .lineup-panel,
+.cruzeiro-theme .stats-panel {
+  background: #061a45;
+  border-color: rgba(159, 211, 255, 0.2);
+}
+
+.cruzeiro-theme .lineup-panel__header,
+.cruzeiro-theme .stats-panel__tabs {
+  background: #061a45;
+  border-color: rgba(159, 211, 255, 0.14);
+}
+
+.cruzeiro-theme .lineup-panel__close,
+.cruzeiro-theme .lineup-year-btn {
+  border-color: rgba(159, 211, 255, 0.35);
+}
+
+.cruzeiro-theme .lineup-years {
+  border-bottom-color: rgba(159, 211, 255, 0.14);
+}
+
+.cruzeiro-theme .lineup-content,
+.cruzeiro-theme .stats-panel__content {
+  scrollbar-color: rgba(159, 211, 255, 0.24) transparent;
+}
+
+.cruzeiro-theme .lineup-content::-webkit-scrollbar-thumb,
+.cruzeiro-theme .stats-panel__content::-webkit-scrollbar-thumb {
+  background: rgba(159, 211, 255, 0.24);
+}
+
+.cruzeiro-theme .sp-value small {
+  color: rgba(159, 211, 255, 0.7);
+}
+
+.cruzeiro-theme .sp-bar {
+  background: linear-gradient(to right, rgba(83, 163, 235, 0.48), var(--accent));
+}
