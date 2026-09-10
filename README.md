@@ -22,6 +22,9 @@ Atualmente o projeto possui páginas para:
 
 - `corinthians.html` — história do Sport Club Corinthians Paulista;
 - `cruzeiro.html` — história do Cruzeiro Esporte Clube.
+- `sao-paulo.html` — história do São Paulo Futebol Clube;
+- `vasco.html` — história do Club de Regatas Vasco da Gama;
+- `flamengo.html` — história do Clube de Regatas do Flamengo.
 
 Cada página de clube apresenta:
 
@@ -34,7 +37,9 @@ Cada página de clube apresenta:
 - citação temática e rodapé;
 - menu flutuante com escalações históricas e estatísticas do clube.
 
-As páginas têm temas visuais próprios. O Corinthians utiliza uma identidade alvinegra com detalhes dourados, enquanto o Cruzeiro utiliza azul celeste, azul profundo e branco.
+As páginas têm temas visuais próprios, respeitando as cores de cada clube. As três páginas mais recentes compartilham uma base dinâmica em `js/club-page.js`, enquanto seus conteúdos ficam centralizados em `data/club-pages.js`.
+
+As páginas de São Paulo, Vasco e Flamengo estão na versão 1 (v1). Elas já possuem a estrutura e as funcionalidades principais, mas ainda receberão atualizações de textos, fotos, estatísticas e escalações históricas.
 
 ## Dados e atualização
 
@@ -70,6 +75,9 @@ Depois, acesse o endereço informado pelo servidor no navegador.
 ├── index.html                 # Painel principal do Brasileirão
 ├── corinthians.html           # Página histórica do Corinthians
 ├── cruzeiro.html              # Página histórica do Cruzeiro
+├── sao-paulo.html             # Página histórica do São Paulo
+├── vasco.html                 # Página histórica do Vasco
+├── flamengo.html              # Página histórica do Flamengo
 ├── data/                      # Dados da tabela, clubes e conteúdo histórico
 ├── js/
 │   ├── components/            # Componentes reutilizáveis da interface

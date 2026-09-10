@@ -15,8 +15,10 @@ export class LineupPanel extends Panel {
     super('lineupPanel', 'lineupFab', 'lineupClose', overlayId);
 
     // Estado interno encapsulado
-    this._activeYear = 2012;
-    this._years      = Object.keys(lineupData).map(Number).sort((a, b) => a - b);
+    this._years = Object.keys(lineupData).map(Number).sort((a, b) => a - b);
+    this._activeYear = this._years.includes(2012)
+      ? 2012
+      : this._years[this._years.length - 1];
 
     // Referências aos elementos internos do painel
     this._yearsEl = document.getElementById('lineupYears');

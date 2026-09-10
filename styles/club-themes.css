@@ -1,0 +1,237 @@
+/* Temas das páginas históricas adicionais. */
+.club-page {
+  --black: #12090c;
+  --white: #fff5f5;
+  --corinthians-black: #250b10;
+  --corinthians-white: #fff0f0;
+  --accent: #ef4b50;
+  --accent2: #7b0f17;
+  --text-muted: #b99b9f;
+  background: var(--black);
+}
+
+.club-page .hero {
+  background: linear-gradient(135deg, var(--corinthians-black) 0%, var(--accent2) 54%, var(--black) 100%);
+}
+
+.club-page .hero__crest {
+  filter: none;
+}
+
+.club-page .hero__title .accent {
+  text-shadow: 0 0 80px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.club-page .stats-bar {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--white) 100%);
+}
+
+.club-page .stat__label {
+  color: rgba(20, 5, 8, 0.72);
+}
+
+.club-page .timeline-section {
+  background: color-mix(in srgb, var(--corinthians-black) 90%, black);
+}
+
+.club-page .idols-section {
+  background: color-mix(in srgb, var(--black) 85%, var(--accent2));
+}
+
+.club-page .titles-section {
+  background: color-mix(in srgb, var(--corinthians-black) 90%, var(--accent2));
+}
+
+.club-page .carousel-section {
+  background: var(--black);
+}
+
+.club-page .title-card {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.club-page .title-card:hover {
+  background: color-mix(in srgb, var(--accent2) 38%, var(--black));
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.club-page .idol-card__photo {
+  opacity: 0.82;
+  filter: none;
+}
+
+.club-page .idol-card:hover .idol-card__photo {
+  opacity: 0.9;
+}
+
+.club-page .idol-card::after {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.48) 42%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+.club-page .idol-card__avatar {
+  border-color: color-mix(in srgb, var(--accent) 75%, white);
+}
+
+.club-page .idol-card__badge,
+.club-page .idol-card__quote {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.club-page .navbar.scrolled {
+  background: color-mix(in srgb, var(--black) 94%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.club-page .navbar__mobile {
+  background: color-mix(in srgb, var(--black) 96%, transparent);
+  border-top-color: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.club-page .navbar__mobile-link {
+  border-bottom-color: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.club-page .quote-section {
+  background: linear-gradient(135deg, var(--accent2) 0%, var(--corinthians-black) 100%);
+}
+
+.club-page .quote-section::before {
+  color: rgba(0, 0, 0, 0.24);
+}
+
+.club-page .carousel__btn {
+  background: color-mix(in srgb, var(--black) 72%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+.club-page .carousel__btn:hover {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  border-color: var(--accent);
+}
+
+.club-page .footer {
+  background: color-mix(in srgb, var(--black) 90%, black);
+}
+
+.club-page .btn-voltar {
+  background: color-mix(in srgb, var(--black) 88%, transparent);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.club-page .btn-voltar:hover {
+  background: var(--accent);
+  color: var(--black);
+}
+
+.club-page .fab-toggle {
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.club-page .fab-toggle:hover {
+  background: var(--white);
+  box-shadow: 0 6px 32px color-mix(in srgb, var(--accent) 46%, transparent);
+}
+
+.club-page .lineup-panel,
+.club-page .stats-panel {
+  background: color-mix(in srgb, var(--corinthians-black) 92%, black);
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.club-page .lineup-panel__header,
+.club-page .stats-panel__tabs {
+  background: color-mix(in srgb, var(--corinthians-black) 92%, black);
+  border-color: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.club-page .lineup-panel__close,
+.club-page .lineup-year-btn {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.club-page .lineup-years {
+  border-bottom-color: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.club-page .lineup-content,
+.club-page .stats-panel__content {
+  scrollbar-color: color-mix(in srgb, var(--accent) 30%, transparent) transparent;
+}
+
+.club-page .lineup-content::-webkit-scrollbar-thumb,
+.club-page .stats-panel__content::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.club-page .sp-value small {
+  color: color-mix(in srgb, var(--accent) 70%, white);
+}
+
+.club-page .sp-bar {
+  background: linear-gradient(to right, color-mix(in srgb, var(--accent2) 64%, transparent), var(--accent));
+}
+
+.club--sao-paulo {
+  --black: #160b10;
+  --white: #fff5f6;
+  --corinthians-black: #2a0d16;
+  --corinthians-white: #fff0f2;
+  --accent: #e34b5b;
+  --accent2: #760f1b;
+  --text-muted: #c49ca4;
+}
+
+.club--sao-paulo .hero {
+  background: linear-gradient(135deg, #210c16 0%, #8c1828 54%, #12090d 100%);
+}
+
+.club--sao-paulo .stats-bar {
+  background: linear-gradient(135deg, #e34b5b 0%, #fff5f6 100%);
+}
+
+.club--vasco {
+  --black: #080d12;
+  --white: #f5f7fa;
+  --corinthians-black: #111820;
+  --corinthians-white: #f6f8fa;
+  --accent: #d9e5ee;
+  --accent2: #26323c;
+  --text-muted: #9eabb5;
+}
+
+.club--vasco .hero {
+  background: linear-gradient(135deg, #05080b 0%, #202d38 56%, #090d12 100%);
+}
+
+.club--vasco .stats-bar {
+  background: linear-gradient(135deg, #aab9c4 0%, #f4f7f9 100%);
+}
+
+.club--vasco .quote-section {
+  background: linear-gradient(135deg, #1e2933 0%, #070b0f 100%);
+}
+
+.club--flamengo {
+  --black: #12090c;
+  --white: #fff5f5;
+  --corinthians-black: #250b10;
+  --corinthians-white: #fff0f0;
+  --accent: #ef4b50;
+  --accent2: #7b0f17;
+  --text-muted: #b99b9f;
+}
+
+.club--flamengo .hero {
+  background: linear-gradient(135deg, #1a080c 0%, #9b111b 54%, #10070a 100%);
+}
+
+.club--flamengo .stats-bar {
+  background: linear-gradient(135deg, #e63d46 0%, #fff1f1 100%);
+}
