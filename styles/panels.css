@@ -283,6 +283,11 @@
   padding: 1rem 1.25rem;
 }
 
+/* Sem fonte para as substituições: a caixa some em vez de ficar vazia */
+.lineup-bench:empty {
+  display: none;
+}
+
 .lp-bench-title {
   font-family: var(--ff-display);
   font-size: 0.75rem;

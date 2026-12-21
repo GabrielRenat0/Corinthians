@@ -48,7 +48,7 @@ export async function loadClub(slug) {
  * @property {IdolEntry[]} idols
  * @property {SlideEntry[]} carousel
  * @property {Object<number, LineupEntry>} lineups - Escalações por ano
- * @property {Object<string, StatCategory>} stats  - Abas: scorers, assists, games, saves
+ * @property {Object<string, StatCategory>} stats  - Uma aba por categoria, na ordem escrita (ex.: scorers, assists, games, saves)
  *
  * @typedef {Object} TimelineEntry
  * @property {string} year
@@ -94,6 +94,7 @@ export async function loadClub(slug) {
  * @property {Source} [source]
  *
  * @typedef {Object} StatCategory
+ * @property {string} [tab] - Nome da aba (padrão: Artilheiros, Assistências, Jogos ou Pênaltis, pela chave)
  * @property {string} title
  * @property {string} subtitle
  * @property {string} unit

@@ -27,6 +27,26 @@ const NAV_LINKS = [
   ['#moments',  'Momentos'],
 ];
 
+/** Nome da aba para as categorias que não definem `tab`. */
+const STAT_TAB_LABELS = {
+  scorers: 'Artilheiros',
+  assists: 'Assistências',
+  games:   'Jogos',
+  saves:   'Pênaltis',
+};
+
+/**
+ * Gera uma aba para cada categoria de estatística do clube, na ordem dos dados.
+ * @param {Object<string, import('../data/clubs/index.js').StatCategory>} [stats]
+ * @returns {string}
+ */
+function renderStatTabs(stats = {}) {
+  return Object.entries(stats).map(([key, category], index) => {
+    const label = category.tab || STAT_TAB_LABELS[key] || category.title;
+    return `<button class="stats-tab${index === 0 ? ' active' : ''}" data-tab="${escapeHtml(key)}">${escapeHtml(category.icon || '')} ${escapeHtml(label)}</button>`;
+  }).join('');
+}
+
 /**
  * Gera o HTML da página. Os campos `subtitle` e `quote` aceitam HTML
  * (ex.: <br>, <em>); todos os outros são escapados.
@@ -178,10 +198,7 @@ function renderClubShell(data) {
         <button class="lineup-panel__close" id="statsClose" aria-label="Fechar">✕</button>
       </div>
       <div class="stats-panel__tabs" id="statsTabs">
-        <button class="stats-tab active" data-tab="scorers">⚽ Artilheiros</button>
-        <button class="stats-tab" data-tab="assists">🎯 Assistências</button>
-        <button class="stats-tab" data-tab="games">👕 Jogos</button>
-        <button class="stats-tab" data-tab="saves">🧤 Pênaltis</button>
+        ${renderStatTabs(data.stats)}
       </div>
       <div class="stats-panel__content" id="statsPanelContent"></div>
     </aside>

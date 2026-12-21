@@ -17,7 +17,7 @@ export class StatsPanel extends Panel {
 
     // Estado interno encapsulado
     this._stats     = stats;
-    this._activeTab = 'scorers';
+    this._activeTab = Object.keys(stats)[0] || 'scorers';
 
     // Elementos internos do painel
     this._tabs    = document.querySelectorAll('.stats-tab');
@@ -50,7 +50,7 @@ export class StatsPanel extends Panel {
 
   /**
    * Renderiza o conteúdo de uma categoria de estatística
-   * @param {string} tabKey - Chave da categoria (scorers | assists | games | saves)
+   * @param {string} tabKey - Chave da categoria (ex.: scorers, games)
    */
   _renderTab(tabKey) {
     if (!this._content) return;
