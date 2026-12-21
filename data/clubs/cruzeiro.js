@@ -12,124 +12,144 @@ export default {
   crest: "https://crests.football-data.org/1771.png",
   theme: "club--cruzeiro",
   heroLines: ["Cruzeiro", "Esporte", "Clube"],
-  subtitle: "A história do Maior de Minas,<br>bicampeão da América e orgulho da Nação Azul.",
+  subtitle: "A história da Raposa, bicampeã da América<br>e maior campeã da Copa do Brasil.",
   heroStats: [
     { target: 4, label: "Títulos Brasileiros" },
     { target: 2, label: "Libertadores" },
     { target: 6, label: "Copas do Brasil" },
-    { target: 20000000, label: "Torcedores no Brasil" }
+    { target: 39, label: "Campeonatos Mineiros" }
   ],
   timelineIntro: "Mais de um século de glória, luta e paixão celeste.",
   idolsIntro: "Os que vestiram o azul e viraram religião.",
   momentsIntro: "Cenas que ficaram para sempre na memória da Nação Azul.",
   quote: '"Ser cruzeirense é carregar o <em>azul</em> na alma.<br>É acreditar na Raposa mesmo quando o céu escurece."',
+  featuredLineup: 1976,
+  // Fatos da linha do tempo conferidos em dez/2026 na Wikipédia (pt.wikipedia.org/wiki/Cruzeiro_Esporte_Clube),
+  // Trivela (1966), Wikipédia (finais da Libertadores de 1976 e 1997, Copa do Brasil de 1993 e 2018),
+  // Lance! (2003) e Gazeta Esportiva (Mineiro de 2026).
   timeline: [
     {
       year: "1921",
       title: "Fundação",
-      text: "Em 2 de janeiro de 1921, imigrantes italianos de Belo Horizonte fundaram a Societá Sportiva Palestra Itália. As cores eram as da bandeira italiana: verde, vermelho e branco. O clube nasceu do orgulho de uma comunidade e cresceu para se tornar o gigante de Minas."
+      text: "Em 2 de janeiro de 1921, desportistas da colônia italiana de Belo Horizonte fundaram a Società Sportiva Palestra Itália, com as cores verde, vermelho e branco. O clube nasceu do orgulho de uma comunidade e cresceu para se tornar um gigante de Minas."
     },
     {
       year: "1942",
       title: "Nasce o Cruzeiro",
-      text: "Com a Segunda Guerra Mundial, o governo Vargas proibiu nomes de nações inimigas. O Palestra Itália adotou definitivamente o nome Cruzeiro Esporte Clube, em homenagem à constelação Cruzeiro do Sul, símbolo máximo do Brasil. O azul e branco substituíram o verde e vermelho."
+      text: "Durante a Segunda Guerra, um decreto do governo Vargas proibiu nomes ligados aos países do Eixo. O Palestra Itália passou a se chamar Palestra Mineiro, depois Ypiranga e, em 7 de outubro de 1942, Cruzeiro Esporte Clube, em homenagem à constelação do Cruzeiro do Sul. O azul e branco substituíram as cores italianas."
     },
     {
       year: "1966",
       title: "Campeão Brasileiro",
-      text: "Liderado por Tostão, o maior jogador da história do clube, o Cruzeiro conquistou a Taça Brasil de 1966 ao vencer o lendário Santos de Pelé. Foi o primeiro título nacional da Raposa, que ainda completou o pentacampeonato mineiro naquela década dourada."
+      text: "Com Tostão, Dirceu Lopes e Piazza, o Cruzeiro goleou o Santos de Pelé por 6 a 2 no Mineirão e venceu também a volta, por 3 a 2, no Pacaembu. Foi o título da Taça Brasil, hoje reconhecido como o primeiro Campeonato Brasileiro do clube, no meio do pentacampeonato mineiro de 1965 a 1969."
     },
     {
       year: "1976",
       title: "Primeira Libertadores",
-      text: "No Mineirão lotado, o Cruzeiro conquistou sua primeira Copa Libertadores da América. Palhinha foi o artilheiro da competição com 13 gols, e Joãozinho marcou o gol do título. Um feito histórico que colocou Minas Gerais no mapa do futebol continental."
+      text: "Depois de 4 a 1 no Mineirão e derrota por 2 a 1 em Buenos Aires, a final contra o River Plate foi para um jogo-desempate em Santiago. Joãozinho cobrou falta no fim e deu a vitória por 3 a 2. Palhinha foi o artilheiro da competição, com 13 gols."
     },
     {
       year: "1993",
-      title: "Era das Copas do Brasil",
-      text: "O Cruzeiro iniciou uma era de domínio na Copa do Brasil, conquistando o primeiro título em 1993. A competição se tornaria a marca registrada da Raposa: seis títulos no total, mais do que qualquer outro clube na história do torneio."
+      title: "A primeira Copa do Brasil",
+      text: "Depois do 0 a 0 no Olímpico, o Cruzeiro venceu o Grêmio por 2 a 1 no Mineirão e ganhou sua primeira Copa do Brasil. Vieram depois os títulos de 1996, 2000, 2003, 2017 e 2018: seis no total, recorde da competição."
     },
     {
       year: "1997",
-      title: "Segunda Libertadores",
-      text: "Vinte e um anos após o primeiro título continental, o Cruzeiro voltou a ser campeão da Libertadores. Marcelo Ramos e a geração de ouro de 1997 encantaram a América do Sul. O título consagrou o Cruzeiro como um dos maiores clubes do continente."
+      title: "Bicampeão da América",
+      text: "Depois do 0 a 0 em Lima, o Cruzeiro venceu o Sporting Cristal por 1 a 0 no Mineirão, com gol de Elivélton, e conquistou a segunda Libertadores. O técnico era Paulo Autuori, e o goleiro, Dida."
     },
     {
       year: "2003",
       title: "A Tríplice Coroa",
-      text: "O maior ano da história do Cruzeiro. Sob o comando de Luxemburgo e com Alex e Aristizábal brilhando, o clube conquistou o Campeonato Mineiro, a Copa do Brasil e o Campeonato Brasileiro — 100 pontos, 31 vitórias. A primeira tríplice coroa nacional do futebol brasileiro."
+      text: "Com Vanderlei Luxemburgo no comando e Alex como camisa 10, o Cruzeiro ganhou o Mineiro, a Copa do Brasil e o Brasileirão no mesmo ano. No primeiro Brasileirão por pontos corridos, fez 100 pontos, com 31 vitórias e 102 gols."
     },
     {
       year: "2013",
-      title: "Bi-campeão Brasileiro",
-      text: "Com Fábio no gol e uma geração vitoriosa, o Cruzeiro conquistou o Campeonato Brasileiro de 2013 e repetiu o feito em 2014, tornando-se bicampeão consecutivo. O time de Minas mostrou que a Raposa ainda era um gigante do futebol nacional."
+      title: "Bicampeão Brasileiro",
+      text: "O time de Marcelo Oliveira, com Fábio, Éverton Ribeiro e Ricardo Goulart, ganhou o Brasileirão de 2013 e repetiu o título em 2014, com duas rodadas de antecedência. Foram o terceiro e o quarto títulos brasileiros do clube."
+    },
+    {
+      year: "2018",
+      title: "Hexa da Copa do Brasil",
+      text: "Campeão em 2017 nos pênaltis contra o Flamengo, o Cruzeiro venceu o Corinthians na final de 2018 e chegou à sexta Copa do Brasil. Foi o primeiro clube a ganhar o torneio dois anos seguidos."
     },
     {
       year: "2019",
       title: "O Rebaixamento",
-      text: "Após uma crise financeira sem precedentes, o Cruzeiro foi rebaixado pela primeira vez em sua história para a Série B. Um momento de dor para a Nação Azul, que viu seu gigante cair. Mas a história do Cruzeiro sempre foi de superação."
+      text: "Em meio a uma grave crise financeira, o Cruzeiro foi rebaixado para a Série B pela primeira vez em sua história, no fim do Brasileirão de 2019. Um momento de dor para a Nação Azul."
     },
     {
       year: "2021",
-      title: "Ronaldo assume a SAF",
-      text: "Em dezembro de 2021, Ronaldo Fenômeno — que foi revelado pelo próprio Cruzeiro — adquiriu 90% das ações da SAF do clube. O ex-atacante trouxe nova esperança e gestão profissional. Em 2022, o clube voltou à Série A com o título da Série B."
+      title: "Ronaldo e a SAF",
+      text: "Em dezembro de 2021, Ronaldo, que começou a carreira profissional no Cruzeiro, anunciou a compra de 90% da SAF do clube; o contrato foi assinado em abril de 2022. No mesmo ano, o Cruzeiro foi campeão da Série B e voltou à elite."
     },
     {
       year: "2024",
-      title: "Nova Era",
-      text: "Com Pedro Lourenço assumindo o controle da SAF, o Cruzeiro inicia uma nova era de investimentos e ambições. A Nação Azul acredita que o clube está no caminho certo para voltar a brigar pelos maiores títulos do futebol brasileiro e sul-americano."
+      title: "Nova dona da SAF",
+      text: "Em abril de 2024, Ronaldo vendeu a SAF ao empresário Pedro Lourenço. No fim daquele ano, o Cruzeiro chegou à final da Copa Sul-Americana, perdida para o Racing."
+    },
+    {
+      year: "2026",
+      title: "Campeão mineiro outra vez",
+      text: "Com gol de Kaio Jorge, o Cruzeiro venceu o Atlético por 1 a 0 na final do Mineiro, em 8 de março, e voltou a ganhar o estadual depois de sete anos. Foi o 39º título mineiro do clube, no ano em que a primeira Libertadores completou 50 anos."
     }
   ],
   titles: [
     { count: 4, name: "Campeonato Brasileiro", years: "1966 · 2003 · 2013 · 2014" },
-    { count: 38, name: "Campeonato Mineiro", years: "1926 · 1928 ... · 2014 · 2019" },
+    { count: 39, name: "Campeonato Mineiro", years: "1926 · 1928 · 1929 ... · 2018 · 2019 · 2026" },
     { count: 6, name: "Copa do Brasil", years: "1993 · 1996 · 2000 · 2003 · 2017 · 2018" },
     { count: 2, name: "Copa Libertadores", years: "1976 · 1997" },
     { count: 2, name: "Supercopa Libertadores", years: "1991 · 1992" },
     { count: 1, name: "Recopa Sul-Americana", years: "1998" }
   ],
+  // Números dos ídolos (jogos e gols pelo Cruzeiro), conferidos em dez/2026:
+  // - Jogos de Fábio, Dirceu Lopes e Piazza: ranking do clube publicado pelo Lance! (ago/2026)
+  // - Tostão 383 jogos/245 gols, Dirceu Lopes 228 gols e Marcelo Ramos 365 jogos/163 gols: Estado de Minas (dez/2020)
+  // - Fábio: 34 pênaltis defendidos (NETFLU, jan/2022); Ronaldo: 47 jogos e 44 gols (Goal, abr/2020)
+  // - Piazza 40 gols e Sorín 126 jogos/18 gols: Lancepédia do Lance! (2026)
+  // - Alex: 123 jogos e 63 gols (Wikipédia em inglês; outras fontes falam em 118 a 121 jogos e 64 gols)
   idols: [
     {
       name: "Tostão",
       position: "Atacante",
-      period: "1964 – 1972",
+      period: "1963 – 1972",
       number: "9",
-      games: 378,
-      goals: 249,
-      quote: "O futebol é uma arte coletiva. Mas às vezes um homem faz a diferença.",
+      games: 383,
+      goals: 245,
+      highlight: "Maior artilheiro da história do clube, foi campeão da Taça Brasil de 1966 e pentacampeão mineiro de 1965 a 1969.",
       color: "#003DA5",
       accent: "#FFFFFF",
       initials: "TO",
-      badge: "Maior Ídolo da História",
+      badge: "Maior artilheiro do clube",
       photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Tost%C3%A3o%20(Eduardo%20Gon%C3%A7alves%20de%20Andrade,%201970).jpg"
     },
     {
       name: "Dirceu Lopes",
       position: "Meia",
-      period: "1963 – 1977",
+      period: "1963 – 1977 · 1979",
       number: "10",
-      games: 608,
-      goals: 223,
-      quote: "Vesti essa camisa com o coração. O Cruzeiro é minha vida.",
+      games: 605,
+      goals: 228,
+      highlight: "Fez três gols nos 6 a 2 sobre o Santos na final da Taça Brasil de 1966 e é o segundo maior artilheiro do clube.",
       color: "#002080",
       accent: "#FFFFFF",
       initials: "DL",
-      badge: "O Príncipe",
+      badge: "Herói da Taça Brasil 1966",
       photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Dirceu%20Lopes%20M%C3%A9xico%2070.png"
     },
     {
       name: "Fábio",
       position: "Goleiro",
-      period: "2005 – 2022",
+      period: "2000 · 2005 – 2021",
       number: "1",
       games: 976,
       goals: 0,
-      secondaryStat: { value: 38, label: "pênaltis def." },
-      quote: "Cada defesa era pela Nação Azul. Dei tudo que tinha por esse clube.",
+      secondaryStat: { value: 34, label: "pênaltis def." },
+      highlight: "Recordista de jogos pelo clube, ganhou os Brasileirões de 2013 e 2014 e as Copas do Brasil de 2017 e 2018.",
       color: "#001560",
       accent: "#FFFFFF",
       initials: "FA",
-      badge: "Maior Goleiro da História",
+      badge: "Recordista de jogos",
       photo: "https://conteudo.imguol.com.br/c/esporte/27/2020/01/16/goleiro-fabio-em-treinamento-do-cruzeiro-na-toca-da-raposa-1579199903172_v2_1600x1067.jpg"
     },
     {
@@ -139,7 +159,7 @@ export default {
       number: "9",
       games: 47,
       goals: 44,
-      quote: "O Cruzeiro me deu a vida. Agora eu devolvo esse amor ao clube.",
+      highlight: "Estreou como profissional no Cruzeiro aos 16 anos e foi vendido ao PSV em 1994. Em 2021, anunciou a compra da SAF do clube.",
       color: "#1a2a5e",
       accent: "#FFFFFF",
       initials: "R9",
@@ -149,11 +169,11 @@ export default {
     {
       name: "Alex",
       position: "Meia",
-      period: "1997 – 2004",
+      period: "2001 – 2004",
       number: "10",
-      games: 274,
-      goals: 89,
-      quote: "A Tríplice Coroa foi o momento mais bonito da minha carreira.",
+      games: 123,
+      goals: 63,
+      highlight: "Camisa 10 da Tríplice Coroa de 2003: Mineiro, Copa do Brasil e Brasileirão no mesmo ano.",
       color: "#0a1a4a",
       accent: "#FFFFFF",
       initials: "AL",
@@ -163,11 +183,11 @@ export default {
     {
       name: "Piazza",
       position: "Volante / Zagueiro",
-      period: "1964 – 1975",
+      period: "1964 – 1977",
       number: "5",
-      games: 566,
-      goals: 42,
-      quote: "Jogar pelo Cruzeiro e pela Seleção foi o maior privilégio da minha vida.",
+      games: 560,
+      goals: 40,
+      highlight: "Capitão na Taça Brasil de 1966 e na Libertadores de 1976, ganhou dez Campeonatos Mineiros pelo clube.",
       color: "#0d2b6b",
       accent: "#FFFFFF",
       initials: "PI",
@@ -177,29 +197,29 @@ export default {
     {
       name: "Sorín",
       position: "Lateral-esquerdo",
-      period: "2001 – 2004",
+      period: "2000 – 2002 · 2004 · 2008 – 2009",
       number: "6",
-      games: 138,
-      goals: 12,
-      quote: "A torcida celeste é a mais apaixonada que já vi. Me conquistou para sempre.",
+      games: 126,
+      goals: 18,
+      highlight: "Argentino, foi campeão da Copa do Brasil de 2000 e de duas Copas Sul-Minas em três passagens pelo clube.",
       color: "#152d6e",
       accent: "#FFFFFF",
       initials: "SO",
-      badge: "Herói da Tríplice Coroa",
+      badge: "Ídolo argentino",
       photo: "https://www.diarioceleste.com.br/wp-content/uploads/2024/04/juan-pablo-sorin-idolo-do-cruzeiro-780x470.jpg.webp"
     },
     {
       name: "Marcelo Ramos",
       position: "Centroavante",
-      period: "1994 – 2001",
+      period: "1995 – 2003",
       number: "9",
-      games: 248,
-      goals: 162,
-      quote: "Marcar pelo Cruzeiro era sempre uma emoção diferente. Amor eterno.",
+      games: 365,
+      goals: 163,
+      highlight: "Sexto maior artilheiro do clube, ganhou 14 títulos, entre eles a Libertadores de 1997 e o Brasileirão de 2003.",
       color: "#0c2060",
       accent: "#FFFFFF",
       initials: "MR",
-      badge: "Herói da Libertadores 1997",
+      badge: "Flecha Azul",
       photo: "https://s2.glbimg.com/fthD2cUrWUDp4kmUOeGTsHiYSm4%3D/340x229%3A1846x1080/690x390/s.glbimg.com/es/ge/f/original/2016/04/29/dsc080341.jpg"
     }
   ],
@@ -235,115 +255,137 @@ export default {
       caption: "Depois do título de 2013, a Raposa conquista o Brasileirão de novo e confirma uma das melhores gerações de sua história."
     }
   ],
+  // Escalações dos jogos decisivos de cada título, com a fonte de cada uma.
   lineups: {
     1966: {
       title: "Campeão Brasileiro 1966",
-      coach: "Técnico: Procópio Cardoso",
-      formation: "4-3-3",
-      context: "Venceu o Santos de Pelé e conquistou a Taça Brasil, primeiro título nacional.",
+      coach: "Técnico: Aírton Moreira",
+      formation: "3-2-5 (escrita da época)",
+      context: "Primeiro jogo da final da Taça Brasil: Cruzeiro 6 x 2 Santos, no Mineirão, com três gols de Dirceu Lopes. Na volta, o Cruzeiro venceu por 3 a 2 no Pacaembu.",
       rows: [
         ["Raul"],
-        ["Pedro Paulo", "Procópio", "Piazza", "Nonato"],
-        ["Zé Carlos", "Dirceu Lopes", "Jairzinho"],
-        ["Joãozinho", "Tostão", "Niginho"]
+        ["Pedro Paulo", "William", "Neco"],
+        ["Piazza", "Procópio"],
+        ["Natal", "Tostão", "Evaldo", "Dirceu Lopes", "Hilton Oliveira"]
       ],
-      bench: ["Aldair", "Eduardo Amorim", "Natal", "Palhinha", "Bengala"]
+      source: { name: "Trivela", url: "https://trivela.com.br/brasil/no-grande-cruzeiro-x-santos-o-time-de-tostao-ignorou-o-de-pele-e-levou-a-taca-brasil-de-1966/" }
     },
     1976: {
       title: "Campeão da Libertadores 1976",
-      coach: "Técnico: Ênio Andrade",
+      coach: "Técnico: Zezé Moreira",
       formation: "4-3-3",
-      context: "Primeiro título continental. Palhinha artilheiro com 13 gols na competição.",
+      context: "Jogo-desempate da final: Cruzeiro 3 x 2 River Plate, no Estádio Nacional de Santiago, em 30 de julho de 1976. Gols de Nelinho, Eduardo e Joãozinho, de falta, no fim.",
       rows: [
         ["Raul"],
-        ["Nelinho", "Perfumo", "Piazza", "Rodrigues Neto"],
-        ["Zé Carlos", "Eduardo Amorim", "Dirceu Lopes"],
-        ["Joãozinho", "Palhinha", "Jairzinho"]
+        ["Nelinho", "Morais", "Darci Menezes", "Vanderlei"],
+        ["Piazza", "Zé Carlos", "Eduardo"],
+        ["Ronaldo", "Palhinha", "Joãozinho"]
       ],
-      bench: ["Aldair", "Chico", "Nonato", "Marcelo", "Paulo Isidoro"]
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/1976_Copa_Libertadores_finals" }
     },
     1997: {
       title: "Campeão da Libertadores 1997",
-      coach: "Técnico: Vanderlei Luxemburgo",
-      formation: "4-4-2",
-      context: "Segundo título continental. Marcelo Ramos e Aristizábal foram os artilheiros.",
+      coach: "Técnico: Paulo Autuori",
+      formation: "4-2-3-1",
+      context: "Segundo jogo da final: Cruzeiro 1 x 0 Sporting Cristal, no Mineirão, em 13 de agosto de 1997, com gol de Elivélton. Na ida, em Lima, 0 a 0.",
       rows: [
         ["Dida"],
-        ["Rogério", "Luisão", "Paulo André", "Nonato"],
-        ["Ricardinho", "Zé Elias", "Marcelinho", "Sorín"],
-        ["Marcelo Ramos", "Aristizábal"]
+        ["Vítor", "Gélson Baresi", "Wilson Gottardo", "Nonato"],
+        ["Donizete Oliveira", "Fabinho"],
+        ["Ricardinho", "Palhinha", "Elivélton"],
+        ["Marcelo Ramos"]
       ],
-      bench: ["Flávio", "Maicon", "Eduardo Amorim", "Alex", "Deivid"]
+      subs: ["Da Silva"],
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/1997_Copa_Libertadores_finals" }
     },
     2003: {
       title: "Tríplice Coroa 2003",
       coach: "Técnico: Vanderlei Luxemburgo",
       formation: "4-4-2",
-      context: "O maior ano da história: Mineiro, Copa do Brasil e Brasileirão. 100 pontos.",
+      context: "Cruzeiro 5 x 2 Fluminense, no Mineirão, na 45ª rodada, com o título já garantido: dois gols de Alex. A campanha terminou com 100 pontos, 31 vitórias e 102 gols.",
       rows: [
-        ["Fábio"],
-        ["Maicon", "Luizão", "Rodrigo Burity", "Sorín"],
-        ["Ricardinho", "Zé Elias", "Alex", "Everton Ribeiro"],
-        ["Aristizábal", "Deivid"]
+        ["Gomes"],
+        ["Maurinho", "Edu Dracena", "Cris", "Leandro"],
+        ["Augusto Recife", "Maldonado", "Wendel", "Alex"],
+        ["Mota", "Márcio Nobre"]
       ],
-      bench: ["Flávio", "Nonato", "Maldonado", "Marcelo Ramos", "Montillo"]
+      source: { name: "Lance!", url: "https://www.lance.com.br/lancepedia/cruzeiro-5-x-2-fluminense-brasileirao-2003.html" }
     },
     2013: {
       title: "Campeão Brasileiro 2013",
       coach: "Técnico: Marcelo Oliveira",
       formation: "4-2-3-1",
-      context: "Primeiro de dois títulos consecutivos do Brasileirão com Fábio capitão.",
+      context: "Vitória 1 x 3 Cruzeiro, no Barradão, em 13 de novembro de 2013: a vitória garantiu o título antes do fim do campeonato. Gols de Willian, Júlio Baptista, que saiu do banco, e Ricardo Goulart.",
       rows: [
         ["Fábio"],
-        ["Mayke", "Bruno Rodrigo", "Dedé", "Egídio"],
-        ["Henrique", "Willian"],
-        ["Everton Ribeiro", "Montillo", "Raniel"],
-        ["Dagoberto"]
+        ["Mayke", "Dedé", "Léo", "Egídio"],
+        ["Leandro Guerreiro", "Lucas Silva"],
+        ["Willian", "Ricardo Goulart", "Dagoberto"],
+        ["Borges"]
       ],
-      bench: ["Giovanni", "Ceará", "Léo", "Anselmo Ramon", "Rafael Marques"]
+      source: { name: "ESPN", url: "https://www.espn.co.uk/football/lineups/_/gameId/365490" }
+    },
+    2014: {
+      title: "Campeão Brasileiro 2014",
+      coach: "Técnico: Marcelo Oliveira",
+      formation: "4-4-2",
+      context: "Cruzeiro 2 x 1 Goiás, no Mineirão, em 23 de novembro de 2014: o bicampeonato veio com duas rodadas de antecedência. Gols de Ricardo Goulart e Éverton Ribeiro.",
+      rows: [
+        ["Fábio"],
+        ["Mayke", "Léo", "Bruno Rodrigo", "Egídio"],
+        ["Lucas Silva", "Henrique", "Éverton Ribeiro", "Willian"],
+        ["Ricardo Goulart", "Marcelo Moreno"]
+      ],
+      subs: ["Eurico", "Nilton", "Júlio Baptista"],
+      source: { name: "Conexão Tocantins", url: "https://conexaoto.com.br/2014/11/24/cruzeiro-vence-e-conquista-brasileirao-2014-com-duas-rodadas-de-antecedencia" }
+    },
+    2017: {
+      title: "Campeão da Copa do Brasil 2017",
+      coach: "Técnico: Mano Menezes",
+      formation: "4-2-3-1",
+      context: "Segundo jogo da final: Cruzeiro 0 x 0 Flamengo, no Mineirão, em 27 de setembro de 2017. Título nos pênaltis, por 5 a 3, com gols de Henrique, Léo, Hudson, Diogo Barbosa e Thiago Neves.",
+      rows: [
+        ["Fábio"],
+        ["Ezequiel", "Léo", "Murilo", "Diogo Barbosa"],
+        ["Henrique", "Hudson"],
+        ["Robinho", "Thiago Neves", "Alisson"],
+        ["Raniel"]
+      ],
+      subs: ["Arrascaeta", "Rafinha", "Élber"],
+      source: { name: "Gazeta Esportiva", url: "https://www.gazetaesportiva.com/campeonatos/copa-do-brasil/cruzeiro-bate-o-flamengo-nos-penaltis-e-e-campeao-da-copa-do-brasil/" }
     },
     2018: {
-      title: "Hexacampeão Copa do Brasil 2018",
+      title: "Hexacampeão da Copa do Brasil 2018",
       coach: "Técnico: Mano Menezes",
-      formation: "4-1-4-1",
-      context: "Primeiro bicampeão consecutivo da Copa do Brasil. Fábio capitão lendário.",
+      formation: "4-2-3-1",
+      context: "Segundo jogo da final: Corinthians 1 x 2 Cruzeiro, na Arena Corinthians, em 17 de outubro de 2018, com gols de Robinho e Arrascaeta. O Cruzeiro foi o primeiro bicampeão seguido do torneio.",
       rows: [
         ["Fábio"],
-        ["Edilson", "Léo", "Murilo", "Diogo Barbosa"],
-        ["Henrique"],
-        ["Robinho", "Lucas Silva", "Thiago Neves", "Rafinha"],
-        ["Fred"]
+        ["Edílson", "Dedé", "Léo", "Lucas Romero"],
+        ["Henrique", "Ariel Cabral"],
+        ["Robinho", "Thiago Neves", "Rafinha"],
+        ["Barcos"]
       ],
-      bench: ["Rafael Cabral", "Ezequiel", "Ariel Cabral", "Sassá", "David"]
+      subs: ["Arrascaeta", "Raniel", "Lucas Silva"],
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/2018_Copa_do_Brasil_finals" }
     },
-    2022: {
-      title: "Campeão da Série B 2022",
-      coach: "Técnico: Paulo Pezzolano",
-      formation: "4-3-3",
-      context: "Retorno à elite com Ronaldo Fenômeno como dono do clube. Acesso conquistado.",
-      rows: [
-        ["Rafael Cabral"],
-        ["Rafa Silva", "Luciano Castán", "Eduardo Brock", "Zé Ivaldo"],
-        ["Willian Oliveira", "Rodrigo Dourado", "Filipe Machado"],
-        ["Matheus Pereira", "Bruno José", "Edu"]
-      ],
-      bench: ["Waguininho", "Giovanni", "Bissoli"]
-    },
-    2024: {
-      title: "Geração 2024 — Nova Era",
-      coach: "Técnico: Fernando Diniz",
-      formation: "4-2-3-1",
-      context: "Pedro Lourenço assume a SAF. Cássio chega e Kaio Jorge lidera o ataque.",
+    2026: {
+      title: "Campeão Mineiro 2026",
+      coach: "Técnico: Tite",
+      formation: "4-4-2",
+      context: "Final em jogo único: Cruzeiro 1 x 0 Atlético-MG, no Mineirão, em 8 de março de 2026, com gol de Kaio Jorge no segundo tempo. Foi o primeiro título estadual desde 2019.",
       rows: [
         ["Cássio"],
-        ["William", "Zé Ivaldo", "João Marcelo", "Marlon"],
-        ["Lucas Silva", "Walace"],
-        ["Matheus Pereira", "Ramiro", "Rafa Silva"],
-        ["Kaio Jorge"]
+        ["William", "Fabrício Bruno", "Villalba", "Kaiki"],
+        ["Christian", "Lucas Silva", "Lucas Romero", "Gerson"],
+        ["Kaio Jorge", "Matheus Pereira"]
       ],
-      bench: ["Anderson", "Neris", "Villalba", "Barreal", "Arthur Gomes"]
+      subs: ["Bruno Rodrigues", "Matheus Henrique", "Wanderson"],
+      source: { name: "Gazeta Esportiva", url: "https://www.gazetaesportiva.com/minuto-a-minuto/mineiro-2026/cruzeiro-x-atletico-mg/237452/" }
     }
   },
+  // Não há ranking publicado de assistências nem de pênaltis defendidos do Cruzeiro;
+  // no lugar delas fica o ranking de goleiros por jogos.
   stats: {
     scorers: {
       title: "Top 10 Artilheiros",
@@ -351,71 +393,57 @@ export default {
       unit: "gols",
       icon: "⚽",
       items: [
-        { name: "Tostão", value: 249, detail: "1964–1972" },
-        { name: "Dirceu Lopes", value: 223, detail: "1963–1977" },
-        { name: "Niginho", value: 208, detail: "1930s–1940s" },
-        { name: "Bengala", value: 172, detail: "1930s–1940s" },
-        { name: "Marcelo Ramos", value: 162, detail: "1994–2001" },
+        { name: "Tostão", value: 245, detail: "1963–1972" },
+        { name: "Dirceu Lopes", value: 228, detail: "1963–1979" },
+        { name: "Niginho", value: 210, detail: "1929–1947" },
+        { name: "Bengala", value: 171, detail: "1927–1939" },
+        { name: "Ninão", value: 168, detail: "1923–1938" },
+        { name: "Marcelo Ramos", value: 163, detail: "1995–2003" },
         { name: "Palhinha", value: 156, detail: "1968–1984" },
-        { name: "Ninão", value: 145, detail: "1940s–1950s" },
-        { name: "Joãozinho", value: 118, detail: "1969–1984" },
-        { name: "Alex", value: 89, detail: "1997–2004" },
-        { name: "Aristizábal", value: 85, detail: "1997–2004" }
-      ]
-    },
-    assists: {
-      title: "Top 10 Assistentes",
-      subtitle: "Assistências registradas na história do clube",
-      unit: "assistências",
-      icon: "🎯",
-      items: [
-        { name: "Alex", value: 134, detail: "1997–2004" },
-        { name: "Dirceu Lopes", value: 118, detail: "1963–1977" },
-        { name: "Everton Ribeiro", value: 92, detail: "2011–2013" },
-        { name: "Ricardinho", value: 88, detail: "1995–2003" },
-        { name: "Montillo", value: 76, detail: "2009–2014" },
-        { name: "Thiago Neves", value: 68, detail: "2015–2019" },
-        { name: "Sorín", value: 54, detail: "2001–2004" },
-        { name: "Matheus Pereira", value: 47, detail: "2022–atual" },
-        { name: "Nilton", value: 43, detail: "2010–2014" },
-        { name: "Zé Carlos", value: 41, detail: "1966–1977" }
-      ]
+        { name: "Alcides", value: 150, detail: "1931–1948" },
+        { name: "Joãozinho", value: 119, detail: "1973–1986" },
+        { name: "Evaldo", value: 116, detail: "1966–1975" }
+      ],
+      source: { name: "Goal (out/2023)", url: "https://www.goal.com/br/listas/os-maiores-artilheiros-da-historia-do-cruzeiro/blt44200643d053160d" }
     },
     games: {
       title: "Top 10 com Mais Jogos",
-      subtitle: "Partidas disputadas com a camisa celeste",
+      subtitle: "Contagem oficial do clube, divulgada em 2026",
       unit: "jogos",
       icon: "👕",
       items: [
-        { name: "Fábio", value: 976, detail: "Goleiro · 2005–2022" },
-        { name: "Nonato", value: 617, detail: "Lateral-esq · 1960s–1970s" },
-        { name: "Dirceu Lopes", value: 608, detail: "Meia · 1963–1977" },
-        { name: "Piazza", value: 566, detail: "Volante · 1964–1975" },
-        { name: "Eduardo Amorim", value: 556, detail: "Volante · 1970–1981" },
-        { name: "Zé Carlos", value: 541, detail: "Volante · 1966–1977" },
-        { name: "Joãozinho", value: 485, detail: "Atacante · 1969–1984" },
-        { name: "Nelinho", value: 411, detail: "Lateral-dir · 1973–1982" },
-        { name: "Alex", value: 274, detail: "Meia · 1997–2004" },
-        { name: "Marcelo Ramos", value: 248, detail: "Atacante · 1994–2001" }
-      ]
+        { name: "Fábio", value: 976, detail: "2000 · 2005–2021" },
+        { name: "Zé Carlos", value: 627, detail: "1965–1977" },
+        { name: "Dirceu Lopes", value: 605, detail: "1963–1977 · 1979" },
+        { name: "Piazza", value: 560, detail: "1964–1977" },
+        { name: "Eduardo Amorim", value: 555, detail: "1970–1981" },
+        { name: "Raul Plassmann", value: 551, detail: "1966–1978" },
+        { name: "Vanderlei", value: 536, detail: "1969–1978" },
+        { name: "Henrique", value: 525, detail: "2008–2011 · 2013–2019 · 2020" },
+        { name: "Joãozinho", value: 483, detail: "1972–1982 · 1983–1986" },
+        { name: "Palhinha", value: 452, detail: "1968–1976 · 1983–1984" }
+      ],
+      source: { name: "Lance! (ago/2026)", url: "https://www.lance.com.br/cruzeiro/lucas-silva-bate-marca-historica-no-cruzeiro.html" }
     },
-    saves: {
-      title: "Top 10 Pegadores de Pênaltis",
-      subtitle: "Cobranças defendidas na história do clube",
-      unit: "pênaltis",
+    keepers: {
+      tab: "Goleiros",
+      title: "Goleiros com Mais Jogos",
+      subtitle: "Contagem da CruzeiroPédia, atualizada em agosto de 2024",
+      unit: "jogos",
       icon: "🧤",
       items: [
-        { name: "Fábio", value: 38, detail: "976 jogos · 2005–2022" },
-        { name: "Raul", value: 22, detail: "Goleiro · 1960s–1970s" },
-        { name: "Rafael Cabral", value: 14, detail: "2018–2024" },
-        { name: "Dida", value: 11, detail: "1995–2000" },
-        { name: "Cássio", value: 6, detail: "2024–atual" },
-        { name: "Giovanni", value: 5, detail: "2010–2016" },
-        { name: "Flávio", value: 4, detail: "1995–2004" },
-        { name: "Anderson", value: 3, detail: "2022–atual" },
-        { name: "Altair", value: 2, detail: "1980s" },
-        { name: "Jayme", value: 2, detail: "1950s" }
-      ]
+        { name: "Fábio", value: 976, detail: "Recordista de jogos do clube" },
+        { name: "Raul Plassmann", value: 557, detail: "Campeão da Libertadores de 1976" },
+        { name: "Geraldo II", value: 388, detail: "" },
+        { name: "Dida", value: 304, detail: "Campeão da Libertadores de 1997" },
+        { name: "Paulo César Borges", value: 257, detail: "" },
+        { name: "Geraldo I", value: 255, detail: "" },
+        { name: "Luiz Antônio", value: 236, detail: "" },
+        { name: "Hélio", value: 193, detail: "" },
+        { name: "Vítor de Paula", value: 175, detail: "" },
+        { name: "Rossi", value: 167, detail: "" }
+      ],
+      source: { name: "Trivela (ago/2024)", url: "https://trivela.com.br/brasil/cassio-21-goleiro-cruzeiro-seculo-xxi-veja-rankings/" }
     }
   }
 };
