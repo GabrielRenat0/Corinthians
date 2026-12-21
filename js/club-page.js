@@ -125,7 +125,7 @@ function renderClubShell(data) {
     </section>
 
     <footer class="footer">
-      <p>© 2025 — Página histórica não-oficial sobre o ${data.name}</p>
+      <p>© 2026 — Página histórica não-oficial sobre o ${data.name}</p>
     </footer>
 
     <div class="fab-menu" id="fabMenu">

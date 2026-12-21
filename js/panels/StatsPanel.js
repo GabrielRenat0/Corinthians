@@ -53,9 +53,18 @@ export class StatsPanel extends Panel {
     if (!this._content) return;
 
     const data = statsData[tabKey];
-    const max  = data.items[0].value;
 
-    const itemsHTML = data.items.map((item, i) => {
+    if (!data || !data.items || data.items.length === 0) {
+      this._content.innerHTML = '<p class="sp-empty">Estatística ainda não disponível para este clube.</p>';
+      return;
+    }
+
+    // Ordena pelo valor para que medalha e barra reflitam o ranking real,
+    // independentemente da ordem em que os dados foram escritos.
+    const items = [...data.items].sort((a, b) => b.value - a.value);
+    const max   = items[0].value || 1;
+
+    const itemsHTML = items.map((item, i) => {
       const pct   = Math.round((item.value / max) * 100);
       const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1) + 'º';
 

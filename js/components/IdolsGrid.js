@@ -36,10 +36,14 @@ export class IdolsGrid {
    * @returns {HTMLElement}
    */
   _buildCard(idol, i) {
-    // Decide o stat secundário: gols para jogadores de linha, pênaltis para Cássio
-    const secondaryStat = idol.goals > 0
-      ? '<div class="idol-stat"><span class="idol-stat__val">' + idol.goals + '</span><span class="idol-stat__lbl">gols</span></div>'
-      : '<div class="idol-stat"><span class="idol-stat__val">32</span><span class="idol-stat__lbl">pênaltis def.</span></div>';
+    // Stat secundário: gols quando houver; senão, o dado próprio do ídolo
+    // (ex.: goleiros usam secondaryStat: { value, label }); sem dado, não exibe.
+    const secondary = idol.goals > 0
+      ? { value: idol.goals, label: 'gols' }
+      : idol.secondaryStat;
+    const secondaryStat = secondary
+      ? '<div class="idol-stat"><span class="idol-stat__val">' + secondary.value + '</span><span class="idol-stat__lbl">' + secondary.label + '</span></div>'
+      : '';
 
     const card = document.createElement('div');
     card.className = 'idol-card';

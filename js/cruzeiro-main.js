@@ -10,7 +10,7 @@ import { StatsPanel  } from './panels/StatsPanel.js';
 
 // Dados do Cruzeiro
 import { cruzeirTimelineData }                                        from '../data/cruzeiro-timeline.js';
-import { cruzeirTitlesData, cruzeirIdolsData,
+import { cruzeirTitlesData, cruzeirIdolsData, cruzeirCarouselData,
          cruzeirLineupsData, cruzeirStatsData } from '../data/cruzeiro-data.js';
 
 // Sobrescreve os módulos de dados antes de instanciar os componentes
@@ -23,6 +23,7 @@ import { cruzeirTitlesData, cruzeirIdolsData,
 import { timelineData } from '../data/timeline.js';
 import { titlesData   } from '../data/titles.js';
 import { idolsData    } from '../data/idols.js';
+import { carouselData } from '../data/carousel.js';
 import { lineupData   } from '../data/lineups.js';
 import { statsData    } from '../data/stats.js';
 
@@ -30,6 +31,7 @@ import { statsData    } from '../data/stats.js';
 timelineData.splice(0, timelineData.length, ...cruzeirTimelineData);
 titlesData.splice(0,   titlesData.length,   ...cruzeirTitlesData);
 idolsData.splice(0,    idolsData.length,    ...cruzeirIdolsData);
+carouselData.splice(0, carouselData.length, ...cruzeirCarouselData);
 Object.keys(lineupData).forEach(k => delete lineupData[k]);
 Object.assign(lineupData, cruzeirLineupsData);
 Object.keys(statsData).forEach(k => delete statsData[k]);

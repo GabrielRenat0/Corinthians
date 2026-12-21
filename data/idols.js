@@ -13,6 +13,7 @@
  * @property {string} initials - Iniciais para o avatar
  * @property {string} badge    - Apelido/título
  * @property {string} photo    - Foto da lenda
+ * @property {{value: number, label: string}} [secondaryStat] - Número exibido quando goals = 0 (ex.: goleiros)
  */
 
 export const idolsData = [
@@ -62,6 +63,7 @@ export const idolsData = [
     number: "12",
     games: 712,
     goals: 0,
+    secondaryStat: { value: 32, label: "pênaltis def." },
     quote: "Esse clube me deu tudo. Dei minha vida por essa camisa.",
     color: "#1a0a0a",
     initials: "CA",

@@ -43,6 +43,7 @@ export const cruzeirIdolsData = [
     number: "1",
     games: 976,
     goals: 0,
+    secondaryStat: { value: 38, label: "pênaltis def." },
     quote: "Cada defesa era pela Nação Azul. Dei tudo que tinha por esse clube.",
     color: "#001560",
     accent: "#FFFFFF",
@@ -210,11 +211,11 @@ export const cruzeirLineupsData = {
     context: "Retorno à elite com Ronaldo Fenômeno como dono do clube. Acesso conquistado.",
     rows: [
       ["Rafael Cabral"],
-      ["Rafa Silva", "Luciano Castán", "Eduardo Brock", "Filipe Machado"],
-      ["Neymar Jr (emprestado)", "Rodrigo Dourado", "Filipe Machado"],
+      ["Rafa Silva", "Luciano Castán", "Eduardo Brock", "Zé Ivaldo"],
+      ["Willian Oliveira", "Rodrigo Dourado", "Filipe Machado"],
       ["Matheus Pereira", "Bruno José", "Edu"]
     ],
-    bench: ["Fábio", "Zé Ivaldo", "Waguininho", "Giovanni", "Bissoli"]
+    bench: ["Waguininho", "Giovanni", "Bissoli"]
   },
   2024: {
     title: "Geração 2024 — Nova Era",
@@ -232,6 +233,40 @@ export const cruzeirLineupsData = {
   }
 };
 
+// Imagens genéricas provisórias (Unsplash); trocar por fotos reais na revisão de conteúdo.
+export const cruzeirCarouselData = [
+  {
+    img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
+    year: "1966",
+    title: "Taça Brasil",
+    caption: "Tostão e Dirceu Lopes comandam a goleada de 6 a 2 sobre o Santos de Pelé no Mineirão, a caminho do primeiro título nacional."
+  },
+  {
+    img: "https://images.unsplash.com/photo-1521731978332-9e9e714bdd20?w=1200&q=80",
+    year: "1976",
+    title: "A primeira Libertadores",
+    caption: "No jogo-desempate em Santiago, Joãozinho marca de falta e o Cruzeiro vence o River Plate por 3 a 2."
+  },
+  {
+    img: "https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1200&q=80",
+    year: "1997",
+    title: "Bicampeão da América",
+    caption: "Elivélton marca o gol da vitória por 1 a 0 sobre o Sporting Cristal e o Mineirão celebra a segunda Libertadores."
+  },
+  {
+    img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80",
+    year: "2003",
+    title: "A Tríplice Coroa",
+    caption: "Mineiro, Copa do Brasil e Brasileirão no mesmo ano, com Alex como maestro de um time histórico."
+  },
+  {
+    img: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&q=80",
+    year: "2014",
+    title: "Bicampeão Brasileiro",
+    caption: "Depois do título de 2013, a Raposa conquista o Brasileirão de novo e confirma uma das melhores gerações de sua história."
+  }
+];
+
 export const cruzeirStatsData = {
   scorers: {
     title: "Top 10 Artilheiros",
@@ -246,8 +281,8 @@ export const cruzeirStatsData = {
       { name: "Marcelo Ramos",   value: 162, detail: "1994–2001" },
       { name: "Palhinha",        value: 156, detail: "1968–1984" },
       { name: "Ninão",           value: 145, detail: "1940s–1950s" },
-      { name: "Alex",            value:  89, detail: "1997–2004" },
       { name: "Joãozinho",       value: 118, detail: "1969–1984" },
+      { name: "Alex",            value:  89, detail: "1997–2004" },
       { name: "Aristizábal",     value:  85, detail: "1997–2004" }
     ]
   },
@@ -278,13 +313,13 @@ export const cruzeirStatsData = {
       { name: "Fábio",           value: 976, detail: "Goleiro · 2005–2022" },
       { name: "Nonato",          value: 617, detail: "Lateral-esq · 1960s–1970s" },
       { name: "Dirceu Lopes",    value: 608, detail: "Meia · 1963–1977" },
-      { name: "Eduardo Amorim",  value: 556, detail: "Volante · 1970–1981" },
       { name: "Piazza",          value: 566, detail: "Volante · 1964–1975" },
+      { name: "Eduardo Amorim",  value: 556, detail: "Volante · 1970–1981" },
       { name: "Zé Carlos",       value: 541, detail: "Volante · 1966–1977" },
       { name: "Joãozinho",       value: 485, detail: "Atacante · 1969–1984" },
       { name: "Nelinho",         value: 411, detail: "Lateral-dir · 1973–1982" },
-      { name: "Marcelo Ramos",   value: 248, detail: "Atacante · 1994–2001" },
-      { name: "Alex",            value: 274, detail: "Meia · 1997–2004" }
+      { name: "Alex",            value: 274, detail: "Meia · 1997–2004" },
+      { name: "Marcelo Ramos",   value: 248, detail: "Atacante · 1994–2001" }
     ]
   },
   saves: {
