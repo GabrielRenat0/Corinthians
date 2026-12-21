@@ -2,7 +2,8 @@ export const standingsData = {
   "season": "2026",
   "league": "Brasileirão Betano – Série A",
   "round": 38,
-  "updated": "21/12/2026",
+  "updated": "21/12/2026 às 14:49",
+  "updatedAt": "2026-12-21T17:49:43.553Z",
   "source": "football-data.org",
   "teams": [
     {
@@ -20,7 +21,13 @@ export const standingsData = {
       "ga": 33,
       "points": 82,
       "zone": "libertadores-g",
-      "form": []
+      "form": [
+        "W",
+        "W",
+        "D",
+        "D",
+        "D"
+      ]
     },
     {
       "id": "palmeiras",
@@ -37,7 +44,13 @@ export const standingsData = {
       "ga": 30,
       "points": 75,
       "zone": "libertadores-g",
-      "form": []
+      "form": [
+        "W",
+        "L",
+        "D",
+        "L",
+        "D"
+      ]
     },
     {
       "id": "cruzeiro",
@@ -54,7 +67,13 @@ export const standingsData = {
       "ga": 52,
       "points": 72,
       "zone": "libertadores-g",
-      "form": []
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
     },
     {
       "id": "fluminense",
@@ -71,7 +90,13 @@ export const standingsData = {
       "ga": 45,
       "points": 63,
       "zone": "libertadores-g",
-      "form": []
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "L"
+      ]
     },
     {
       "id": "bahia",
@@ -88,7 +113,13 @@ export const standingsData = {
       "ga": 48,
       "points": 60,
       "zone": "libertadores-p",
-      "form": []
+      "form": [
+        "L",
+        "D",
+        "L",
+        "W",
+        "W"
+      ]
     },
     {
       "id": "athletico",
@@ -105,7 +136,13 @@ export const standingsData = {
       "ga": 51,
       "points": 58,
       "zone": "libertadores-p",
-      "form": []
+      "form": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "D"
+      ]
     },
     {
       "id": "santos",
@@ -122,7 +159,13 @@ export const standingsData = {
       "ga": 53,
       "points": 56,
       "zone": "sulamericana",
-      "form": []
+      "form": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "W"
+      ]
     },
     {
       "id": "red-bull",
@@ -139,7 +182,13 @@ export const standingsData = {
       "ga": 43,
       "points": 53,
       "zone": "sulamericana",
-      "form": []
+      "form": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "W"
+      ]
     },
     {
       "id": "vasco",
@@ -156,7 +205,13 @@ export const standingsData = {
       "ga": 52,
       "points": 53,
       "zone": "sulamericana",
-      "form": []
+      "form": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "W"
+      ]
     },
     {
       "id": "atletico-mg",
@@ -173,7 +228,13 @@ export const standingsData = {
       "ga": 45,
       "points": 52,
       "zone": "sulamericana",
-      "form": []
+      "form": [
+        "L",
+        "D",
+        "D",
+        "L",
+        "L"
+      ]
     },
     {
       "id": "sao-paulo",
@@ -190,7 +251,13 @@ export const standingsData = {
       "ga": 43,
       "points": 49,
       "zone": "sulamericana",
-      "form": []
+      "form": [
+        "D",
+        "L",
+        "D",
+        "W",
+        "D"
+      ]
     },
     {
       "id": "corinthians",
@@ -207,7 +274,13 @@ export const standingsData = {
       "ga": 44,
       "points": 47,
       "zone": "sulamericana",
-      "form": []
+      "form": [
+        "D",
+        "W",
+        "D",
+        "W",
+        "W"
+      ]
     },
     {
       "id": "coritiba",
@@ -224,7 +297,13 @@ export const standingsData = {
       "ga": 55,
       "points": 47,
       "zone": "neutro",
-      "form": []
+      "form": [
+        "L",
+        "L",
+        "W",
+        "D",
+        "D"
+      ]
     },
     {
       "id": "vitoria",
@@ -241,7 +320,13 @@ export const standingsData = {
       "ga": 60,
       "points": 44,
       "zone": "neutro",
-      "form": []
+      "form": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "L"
+      ]
     },
     {
       "id": "mirassol",
@@ -258,7 +343,13 @@ export const standingsData = {
       "ga": 50,
       "points": 44,
       "zone": "neutro",
-      "form": []
+      "form": [
+        "W",
+        "D",
+        "L",
+        "W",
+        "L"
+      ]
     },
     {
       "id": "gremio",
@@ -275,7 +366,13 @@ export const standingsData = {
       "ga": 50,
       "points": 44,
       "zone": "neutro",
-      "form": []
+      "form": [
+        "L",
+        "D",
+        "W",
+        "L",
+        "W"
+      ]
     },
     {
       "id": "botafogo",
@@ -292,7 +389,13 @@ export const standingsData = {
       "ga": 64,
       "points": 43,
       "zone": "rebaixamento",
-      "form": []
+      "form": [
+        "W",
+        "L",
+        "D",
+        "L",
+        "L"
+      ]
     },
     {
       "id": "internacional",
@@ -309,7 +412,13 @@ export const standingsData = {
       "ga": 52,
       "points": 41,
       "zone": "rebaixamento",
-      "form": []
+      "form": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "L"
+      ]
     },
     {
       "id": "remo",
@@ -326,7 +435,13 @@ export const standingsData = {
       "ga": 67,
       "points": 32,
       "zone": "rebaixamento",
-      "form": []
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "L"
+      ]
     },
     {
       "id": "chapecoense",
@@ -343,7 +458,13 @@ export const standingsData = {
       "ga": 74,
       "points": 25,
       "zone": "rebaixamento",
-      "form": []
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "D"
+      ]
     }
   ]
 };

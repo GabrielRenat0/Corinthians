@@ -1,7 +1,8 @@
 export const leagueData = {
   "round": 38,
   "nextRound": null,
-  "updated": "21/12/2026",
+  "updated": "21/12/2026 às 14:49",
+  "updatedAt": "2026-12-21T17:49:43.553Z",
   "scorers": [
     {
       "player": "Kevin Viveros",
@@ -116,6 +117,16 @@ export const leagueData = {
       "penalties": 0
     },
     {
+      "player": "Jorge Carrascal",
+      "team": "Flamengo",
+      "teamId": "flamengo",
+      "crest": "https://crests.football-data.org/1783.png",
+      "goals": 8,
+      "assists": 9,
+      "playedMatches": 31,
+      "penalties": 1
+    },
+    {
       "player": "Pedro",
       "team": "Flamengo",
       "teamId": "flamengo",
@@ -136,6 +147,26 @@ export const leagueData = {
       "penalties": 0
     },
     {
+      "player": "José Manuel López",
+      "team": "Palmeiras",
+      "teamId": "palmeiras",
+      "crest": "https://crests.football-data.org/1769.png",
+      "goals": 10,
+      "assists": 7,
+      "playedMatches": 33,
+      "penalties": 0
+    },
+    {
+      "player": "Hulk",
+      "team": "Fluminense",
+      "teamId": "fluminense",
+      "crest": "https://crests.football-data.org/1765.png",
+      "goals": 7,
+      "assists": 7,
+      "playedMatches": 30,
+      "penalties": 1
+    },
+    {
       "player": "Gabriel Barbosa",
       "team": "Santos",
       "teamId": "santos",
@@ -146,63 +177,33 @@ export const leagueData = {
       "penalties": 2
     },
     {
-      "player": "Kevin Viveros",
-      "team": "Athletico-PR",
-      "teamId": "athletico",
-      "crest": "https://crests.football-data.org/1768.png",
-      "goals": 21,
-      "assists": 3,
+      "player": "Luciano Acosta",
+      "team": "Fluminense",
+      "teamId": "fluminense",
+      "crest": "https://crests.football-data.org/1765.png",
+      "goals": 6,
+      "assists": 5,
       "playedMatches": 32,
-      "penalties": 4
-    },
-    {
-      "player": "Kaio Jorge",
-      "team": "Cruzeiro",
-      "teamId": "cruzeiro",
-      "crest": "https://crests.football-data.org/1771.png",
-      "goals": 16,
-      "assists": 3,
-      "playedMatches": 31,
-      "penalties": 4
-    },
-    {
-      "player": "Carlos Renê",
-      "team": "Vitória",
-      "teamId": "vitoria",
-      "crest": "https://crests.football-data.org/1782.png",
-      "goals": 12,
-      "assists": 3,
-      "playedMatches": 29,
       "penalties": 0
     },
     {
-      "player": "Jonathan Calleri",
-      "team": "São Paulo",
-      "teamId": "sao-paulo",
-      "crest": "https://crests.football-data.org/1776.png",
-      "goals": 12,
-      "assists": 2,
-      "playedMatches": 33,
-      "penalties": 2
-    },
-    {
-      "player": "Carlos Vinícius",
-      "team": "Grêmio",
-      "teamId": "gremio",
-      "crest": "https://crests.football-data.org/1767.png",
-      "goals": 11,
-      "assists": 2,
+      "player": "Alerrandro",
+      "team": "Internacional",
+      "teamId": "internacional",
+      "crest": "https://crests.football-data.org/6684.png",
+      "goals": 6,
+      "assists": 5,
       "playedMatches": 36,
-      "penalties": 2
+      "penalties": 1
     },
     {
-      "player": "Luciano Juba",
-      "team": "Bahia",
-      "teamId": "bahia",
-      "crest": "https://crests.football-data.org/1777.png",
-      "goals": 11,
-      "assists": 2,
-      "playedMatches": 35,
+      "player": "Neymar",
+      "team": "Santos",
+      "teamId": "santos",
+      "crest": "https://crests.football-data.org/6685.png",
+      "goals": 10,
+      "assists": 4,
+      "playedMatches": 19,
       "penalties": 5
     }
   ],
