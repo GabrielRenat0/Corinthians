@@ -2,6 +2,10 @@
  * Script para atualizar data/standings.js e data/league-data.js
  * diretamente da API football-data.org.
  * Execute com: npm run update-standings
+ *
+ * A chave da API vem da variável de ambiente FOOTBALL_DATA_API_KEY.
+ * Localmente, coloque-a no arquivo .env (veja .env.example);
+ * no GitHub Actions, use um secret com o mesmo nome.
  */
 
 import fs from 'node:fs';
@@ -13,7 +17,12 @@ const __dirname = path.dirname(__filename);
 const standingsPath = path.resolve(__dirname, '../data/standings.js');
 const leagueDataPath = path.resolve(__dirname, '../data/league-data.js');
 
-const API_KEY = 'c8790ec04daf44cc9dcc4223b74945f0';
+const API_KEY = process.env.FOOTBALL_DATA_API_KEY;
+if (!API_KEY) {
+  console.error('❌ Defina a variável FOOTBALL_DATA_API_KEY (crie um arquivo .env a partir de .env.example).');
+  process.exit(1);
+}
+
 const BASE_URL = 'https://api.football-data.org/v4';
 const COMPETITION = 'BSA';
 

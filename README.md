@@ -43,11 +43,13 @@ As páginas de São Paulo, Vasco e Flamengo estão na versão 1 (v1). Elas já p
 
 ## Dados e atualização
 
-Os dados da tabela, estatísticas e partidas são carregados pelo `StandingsService`.
+Os dados da tabela, estatísticas e partidas ficam em arquivos locais da pasta `data/`, gerados a partir da API do [football-data.org](https://www.football-data.org/). O site não chama a API pelo navegador: assim a chave de acesso nunca fica exposta.
 
-O serviço tenta consultar a API do [football-data.org](https://www.football-data.org/) e utiliza os arquivos locais como fallback quando a API não está disponível diretamente no navegador.
+Para sincronizar os dados:
 
-Para sincronizar os dados salvos localmente:
+1. Crie uma conta gratuita na football-data.org e copie a sua chave.
+2. Copie o arquivo `.env.example` para `.env` e preencha `FOOTBALL_DATA_API_KEY` com a chave. O `.env` não é enviado ao GitHub.
+3. Rode (requer Node.js 22.9 ou mais recente):
 
 ```bash
 npm run update-standings

@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "Projeto Brasileirão e SCCP",
   "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
   "scripts": {
-    "update-standings": "node scripts/update-standings.mjs"
+    "update-standings": "node --env-file-if-exists=.env scripts/update-standings.mjs"
   }
 }
-

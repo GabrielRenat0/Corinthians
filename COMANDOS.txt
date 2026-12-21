@@ -9,7 +9,9 @@ Brasileirão com a rodada mais recente da API football-data.org:
 
     npm run update-standings
 
-    (ou diretamente: node scripts/update-standings.mjs)
+    Antes da primeira vez: copie ".env.example" para ".env" e coloque
+    a sua chave da football-data.org em FOOTBALL_DATA_API_KEY.
+    O arquivo .env NUNCA vai para o GitHub.
 
 Isso busca automaticamente:
   - Classificação completa e escudos oficiais dos 20 clubes
@@ -62,3 +64,4 @@ Para salvar suas alterações e enviar para o GitHub:
 - styles/home.css              -> Estilos visuais da página inicial
 
 ====================================================================
+
