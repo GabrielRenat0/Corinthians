@@ -45,7 +45,21 @@ As páginas de São Paulo, Vasco e Flamengo estão na versão 1 (v1). Elas já p
 
 Os dados da tabela, estatísticas e partidas ficam em arquivos locais da pasta `data/`, gerados a partir da API do [football-data.org](https://www.football-data.org/). O site não chama a API pelo navegador: assim a chave de acesso nunca fica exposta.
 
-Para sincronizar os dados:
+### Atualização automática
+
+O workflow [`.github/workflows/update-data.yml`](.github/workflows/update-data.yml) roda todo dia às 03:00 (horário de Brasília). Ele busca os dados, faz um commit quando algo mudou e pede a republicação do site. Para funcionar, a chave precisa estar cadastrada no GitHub:
+
+1. No repositório, abra **Settings → Secrets and variables → Actions**.
+2. Clique em **New repository secret**, use o nome `FOOTBALL_DATA_API_KEY` e cole a chave.
+3. Para testar na hora, abra **Actions → Atualizar dados do Brasileirão → Run workflow**.
+
+Como o robô faz commits na `main`, rode `git pull --rebase origin main` antes de enviar as suas alterações.
+
+O GitHub desativa agendamentos de repositórios públicos depois de 60 dias sem nenhuma atividade (o que pode acontecer entre temporadas). Se isso ocorrer, reative o workflow na aba **Actions**.
+
+### Atualização manual
+
+Para sincronizar os dados no seu computador:
 
 1. Crie uma conta gratuita na football-data.org e copie a sua chave.
 2. Copie o arquivo `.env.example` para `.env` e preencha `FOOTBALL_DATA_API_KEY` com a chave. O `.env` não é enviado ao GitHub.
@@ -57,8 +71,10 @@ npm run update-standings
 
 O script atualiza:
 
-- `data/standings.js` — classificação e escudos;
+- `data/standings.js` — classificação, escudos e forma (últimos 5 jogos);
 - `data/league-data.js` — artilharia, assistências, ataques, defesas e partidas.
+
+Os horários são sempre os de Brasília, e os arquivos só são regravados quando os dados mudam. A temporada vem da API, então o ano exibido no site acompanha a virada sozinho. Para forçar uma temporada, defina `FOOTBALL_DATA_SEASON` (ex.: `FOOTBALL_DATA_SEASON=2026`) no `.env`.
 
 ## Como adicionar um clube
 

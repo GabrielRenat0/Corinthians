@@ -10,12 +10,12 @@
 <body>
 
   <nav class="home-nav">
-    <span class="home-nav__brand">BR26</span>
-    <span class="home-nav__sub">Brasileirão Série A · 2026</span>
+    <span class="home-nav__brand">BR<span data-season-short>26</span></span>
+    <span class="home-nav__sub">Brasileirão Série A · <span data-season>2026</span></span>
   </nav>
 
   <header class="home-hero">
-    <p class="home-hero__eyebrow">Temporada 2026</p>
+    <p class="home-hero__eyebrow">Temporada <span data-season>2026</span></p>
     <h1 class="home-hero__title">Brasileirão<br><em>Série A</em></h1>
     <p class="home-hero__sub">
       Acompanhe a classificação do campeonato<br>e explore a história dos clubes.
@@ -26,8 +26,8 @@
 
   <section class="standings-section">
     <div class="standings-section__header">
-      <h2>Tabela & <em>Panorama 2026</em></h2>
-      <p>Classificação ao vivo, destaques individuais e o calendário de jogos da Série A.</p>
+      <h2>Tabela & <em>Panorama <span data-season>2026</span></em></h2>
+      <p>Classificação, destaques individuais e o calendário de jogos da Série A, atualizados todos os dias.</p>
     </div>
 
     <div class="league-layout-grid">
@@ -38,8 +38,8 @@
         <div class="api-callout">
           <span class="api-callout__icon">⚡</span>
           <span>
-            Dados do <strong>Brasileirão Série A</strong> sincronizados a partir da API da football-data.org.
-            Atualize a qualquer momento executando <code>npm run update-standings</code> no terminal.
+            Dados do <strong>Brasileirão Série A</strong> sincronizados automaticamente todos os dias
+            a partir da API da football-data.org.
           </span>
         </div>
       </div>

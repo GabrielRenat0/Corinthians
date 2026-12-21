@@ -5,6 +5,15 @@ import { escapeHtml } from '../utils/html.js';
  * @classdesc Central de Jogos do Brasileirão: exibe últimos resultados com placares e datas,
  * e próximos confrontos com horários. Jogos de clubes com página ficam destacados.
  */
+/** Situações sem placar que merecem um rótulo próprio no lugar do horário. */
+const STATUS_LABELS = {
+  IN_PLAY:   'Ao vivo',
+  PAUSED:    'Intervalo',
+  POSTPONED: 'Adiado',
+  SUSPENDED: 'Suspenso',
+  CANCELLED: 'Cancelado',
+};
+
 export class MatchesWidget {
   /**
    * @param {string}   containerId - ID do container no HTML
@@ -67,7 +76,7 @@ export class MatchesWidget {
         <div class="match-card ${homeFeatured || awayFeatured ? 'match-card--highlight' : ''}">
           <div class="match-card__header">
             <span class="match-date">📅 ${m.weekday ? `${escapeHtml(m.weekday)}, ` : ''}${escapeHtml(m.date)}</span>
-            <span class="match-time">${hasScore ? 'Encerrado' : `⏰ ${escapeHtml(m.time)}`}</span>
+            <span class="match-time">${this._statusLabel(m, hasScore)}</span>
           </div>
 
           <div class="match-card__teams">
@@ -95,7 +104,7 @@ export class MatchesWidget {
 
         <div class="matches-nav-tabs">
           <button id="tabRecentMatches" class="matches-tab-btn ${isRecent ? 'is-active' : ''}">
-            Últimos (${escapeHtml(data.round)}ª Rodada)
+            ${data.round ? `Últimos (${escapeHtml(data.round)}ª Rodada)` : 'Últimos'}
           </button>
           <button id="tabNextMatches" class="matches-tab-btn ${!isRecent ? 'is-active' : ''}">
             ${data.nextRound ? `Próximos (${escapeHtml(data.nextRound)}ª Rodada)` : 'Próximos'}
@@ -107,6 +116,18 @@ export class MatchesWidget {
         </div>
       </div>
     `;
+  }
+
+  /**
+   * Texto do canto do card: situação especial, "Encerrado" ou o horário.
+   * @param {Object} match
+   * @param {boolean} hasScore
+   * @returns {string}
+   */
+  _statusLabel(match, hasScore) {
+    if (STATUS_LABELS[match.status]) return STATUS_LABELS[match.status];
+    if (hasScore) return 'Encerrado';
+    return `⏰ ${escapeHtml(match.time)}`;
   }
 
   /**

@@ -1,11 +1,17 @@
 /**
- * Script para atualizar data/standings.js e data/league-data.js
- * diretamente da API football-data.org.
+ * Atualiza data/standings.js e data/league-data.js com a API football-data.org.
  * Execute com: npm run update-standings
  *
  * A chave da API vem da variável de ambiente FOOTBALL_DATA_API_KEY.
  * Localmente, coloque-a no arquivo .env (veja .env.example);
- * no GitHub Actions, use um secret com o mesmo nome.
+ * no GitHub Actions, ela vem do secret de mesmo nome.
+ *
+ * Opcional: FOOTBALL_DATA_SEASON=2026 força uma temporada específica.
+ * Sem ela, a API devolve a temporada atual e o ano exibido no site
+ * acompanha a virada de temporada sozinho.
+ *
+ * Os arquivos só são regravados quando os dados mudam, para que a
+ * execução diária não gere commits vazios.
  */
 
 import fs from 'node:fs';
@@ -13,9 +19,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CLUB_META } from '../data/clubs-meta.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const standingsPath = path.resolve(__dirname, '../data/standings.js');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const standingsPath  = path.resolve(__dirname, '../data/standings.js');
 const leagueDataPath = path.resolve(__dirname, '../data/league-data.js');
 
 const API_KEY = process.env.FOOTBALL_DATA_API_KEY;
@@ -24,9 +29,14 @@ if (!API_KEY) {
   process.exit(1);
 }
 
-const BASE_URL = 'https://api.football-data.org/v4';
+const SEASON      = process.env.FOOTBALL_DATA_SEASON || '';
+const BASE_URL    = 'https://api.football-data.org/v4';
 const COMPETITION = 'BSA';
-const LAST_MATCHDAY = 38;
+const TIME_ZONE   = 'America/Sao_Paulo';
+const FORM_SIZE   = 5;   // jogos considerados na coluna "Forma"
+const TOP_PLAYERS = 10;  // jogadores guardados em cada ranking
+
+// ── Utilitários ─────────────────────────────────────────────────────
 
 function getZone(pos) {
   if (pos <= 4)  return 'libertadores-g';
@@ -36,30 +46,181 @@ function getZone(pos) {
   return 'neutro';
 }
 
-async function apiFetch(endpoint) {
-  const res = await fetch(`${BASE_URL}${endpoint}`, {
+function withSeason(endpoint) {
+  if (!SEASON) return endpoint;
+  return endpoint + (endpoint.includes('?') ? '&' : '?') + `season=${SEASON}`;
+}
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function apiFetch(endpoint, attempt = 1) {
+  const res = await fetch(`${BASE_URL}${withSeason(endpoint)}`, {
     headers: { 'X-Auth-Token': API_KEY }
   });
+  // Plano gratuito: 10 pedidos por minuto. Se estourar, espera o tempo indicado e tenta de novo.
+  if (res.status === 429 && attempt < 3) {
+    const wait = Math.min(Number(res.headers.get('X-RequestCounter-Reset')) || 60, 90);
+    console.log(`⏳ Limite de pedidos da API atingido. Tentando de novo em ${wait}s...`);
+    await sleep(wait * 1000);
+    return apiFetch(endpoint, attempt + 1);
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status} em ${endpoint}`);
   return res.json();
 }
 
-async function syncAll() {
-  console.log('🔄 Sincronizando dados completos do Brasileirão Série A 2026...');
+/** Formata datas sempre no horário de Brasília, seja qual for o fuso da máquina. */
+function formatDate(date, options) {
+  return new Intl.DateTimeFormat('pt-BR', { timeZone: TIME_ZONE, ...options }).format(date);
+}
 
-  // 1. Tabela de Classificação
+function formatUpdated(date) {
+  const day  = formatDate(date, { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const time = formatDate(date, { hour: '2-digit', minute: '2-digit' });
+  return `${day} às ${time}`;
+}
+
+/** Times que a API devolve mas que faltam em data/clubs-meta.js (ex.: recém-promovidos). */
+const missingMeta = new Set();
+
+function metaFor(team) {
+  const sName = team.shortName || team.name;
+  const meta = CLUB_META[sName] || CLUB_META[team.name];
+  if (!meta) missingMeta.add(sName);
+  return { sName, meta: meta || {} };
+}
+
+function normalizeTeamRef(team) {
+  const { sName, meta } = metaFor(team);
+  return {
+    id: meta.id || null,
+    name: meta.name || sName,
+    short: meta.short || team.tla || sName.slice(0, 3).toUpperCase(),
+    crest: team.crest || null
+  };
+}
+
+function normalizeMatch(m) {
+  const date = new Date(m.utcDate);
+  return {
+    id: m.id,
+    status: m.status, // FINISHED, TIMED, SCHEDULED, IN_PLAY, PAUSED, POSTPONED, SUSPENDED, CANCELLED
+    matchday: m.matchday,
+    date: formatDate(date, { day: '2-digit', month: '2-digit' }),
+    time: formatDate(date, { hour: '2-digit', minute: '2-digit' }),
+    weekday: formatDate(date, { weekday: 'short' }).replace('.', ''),
+    homeTeam: normalizeTeamRef(m.homeTeam),
+    awayTeam: normalizeTeamRef(m.awayTeam),
+    score: {
+      home: m.score?.fullTime?.home ?? null,
+      away: m.score?.fullTime?.away ?? null
+    }
+  };
+}
+
+const byDate = (a, b) => new Date(a.utcDate) - new Date(b.utcDate);
+
+/**
+ * Rodada "disputada": a maior rodada com pelo menos metade dos jogos encerrados.
+ * Assim um jogo antecipado não avança a rodada, e um jogo adiado não a segura.
+ * @returns {number|null} null antes do primeiro jogo da temporada
+ */
+function findPlayedRound(matches) {
+  const rounds = new Map();
+  for (const m of matches) {
+    const r = rounds.get(m.matchday) || { total: 0, finished: 0 };
+    r.total += 1;
+    if (m.status === 'FINISHED') r.finished += 1;
+    rounds.set(m.matchday, r);
+  }
+  let played = null;
+  for (const [matchday, r] of rounds) {
+    if (r.finished * 2 >= r.total && (played === null || matchday > played)) played = matchday;
+  }
+  return played;
+}
+
+/**
+ * Últimos resultados de cada time (W/D/L), do mais antigo para o mais recente.
+ * @returns {Map<number, string[]>} chave: id do time na API
+ */
+function buildForm(matches) {
+  const form = new Map();
+  const push = (teamId, result) => {
+    if (!form.has(teamId)) form.set(teamId, []);
+    form.get(teamId).push(result);
+  };
+  matches
+    .filter(m => m.status === 'FINISHED' && m.score?.winner)
+    .sort(byDate)
+    .forEach(m => {
+      const winner = m.score.winner; // HOME_TEAM | AWAY_TEAM | DRAW
+      push(m.homeTeam.id, winner === 'DRAW' ? 'D' : winner === 'HOME_TEAM' ? 'W' : 'L');
+      push(m.awayTeam.id, winner === 'DRAW' ? 'D' : winner === 'AWAY_TEAM' ? 'W' : 'L');
+    });
+  for (const [id, results] of form) form.set(id, results.slice(-FORM_SIZE));
+  return form;
+}
+
+/** Lê os dados atuais de um arquivo gerado por este script (ou null se não existir). */
+function readCurrent(filePath) {
+  try {
+    const text = fs.readFileSync(filePath, 'utf-8');
+    return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+  } catch {
+    return null;
+  }
+}
+
+/** Compara os dados ignorando os campos de data da atualização. */
+function sameData(a, b) {
+  const strip = obj => obj && JSON.stringify({ ...obj, updated: null, updatedAt: null });
+  return strip(a) === strip(b);
+}
+
+// ── Sincronização ───────────────────────────────────────────────────
+
+async function syncAll() {
+  console.log(`🔄 Sincronizando o Brasileirão Série A ${SEASON || '(temporada atual)'}...`);
+
+  // 1. Tabela de classificação
   console.log('📊 1/3 Buscando tabela de classificação...');
   const standingsJson = await apiFetch(`/competitions/${COMPETITION}/standings`);
-  const table = standingsJson.standings[0].table;
-  const currentMatchday = standingsJson.season.currentMatchday || 26;
+  // A API nem sempre devolve os empatados na mesma ordem: reordena pelo critério
+  // da CBF (pontos → vitórias → saldo → gols pró). Em empate total, vale a ordem da API.
+  const table = [...(standingsJson.standings?.[0]?.table || [])].sort((a, b) =>
+    b.points - a.points ||
+    b.won - a.won ||
+    b.goalDifference - a.goalDifference ||
+    b.goalsFor - a.goalsFor
+  );
+  const season = SEASON || String(standingsJson.season?.startDate || '').slice(0, 4);
+
+  if (table.length === 0) {
+    // Entre temporadas a API pode devolver a tabela vazia: mantém o que já está no site.
+    console.log('⏸️  A API ainda não tem tabela para esta temporada. Dados atuais mantidos.');
+    return;
+  }
+
+  // 2. Artilharia (50 primeiros, para montar também o ranking de assistências)
+  console.log('⚽ 2/3 Buscando artilheiros e assistências...');
+  const scorersJson = await apiFetch(`/competitions/${COMPETITION}/scorers?limit=50`);
+
+  // 3. Todos os jogos da temporada (rodadas, forma e jogos adiados)
+  console.log('📅 3/3 Buscando os jogos da temporada...');
+  const matchesJson = await apiFetch(`/competitions/${COMPETITION}/matches`);
+  const matches = matchesJson.matches || [];
+
+  const lastMatchday = matches.reduce((max, m) => Math.max(max, m.matchday || 0), 0);
+  const playedRound  = findPlayedRound(matches);
+  const nextRound    = playedRound === null
+    ? (matches.length ? Math.min(...matches.map(m => m.matchday)) : null)
+    : (playedRound < lastMatchday ? playedRound + 1 : null);
+  const form = buildForm(matches);
 
   const teams = table.map((item, idx) => {
-    const pos = idx + 1;
-    const sName = item.team.shortName || item.team.name;
-    const meta = CLUB_META[sName] || CLUB_META[item.team.name] || {};
-
+    const { sName, meta } = metaFor(item.team);
     return {
-      id: meta.id || sName.toLowerCase().replace(/[^a-z0-9]/g, '-'),
+      id: meta.id || sName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-'),
       name: meta.name || sName,
       short: meta.short || item.team.tla || sName.slice(0, 3).toUpperCase(),
       crest: item.team.crest || null,
@@ -72,31 +233,18 @@ async function syncAll() {
       gf: item.goalsFor,
       ga: item.goalsAgainst,
       points: item.points,
-      zone: getZone(pos),
-      form: []
+      zone: getZone(idx + 1),
+      form: form.get(item.team.id) || []
     };
   });
 
-  const standingsData = {
-    season: '2026',
-    league: 'Brasileirão Betano – Série A',
-    round: currentMatchday,
-    updated: new Date().toLocaleDateString('pt-BR'),
-    source: 'football-data.org',
-    teams
-  };
-
-  // 2. Artilharia e Estatísticas
-  console.log('⚽ 2/3 Buscando artilheiros e estatísticas...');
-  const scorersJson = await apiFetch(`/competitions/${COMPETITION}/scorers`);
-  const scorersList = (scorersJson.scorers || []).map(s => {
-    const tName = s.team.shortName || s.team.name;
-    const meta = CLUB_META[tName] || CLUB_META[s.team.name] || {};
+  const players = (scorersJson.scorers || []).map(s => {
+    const team = normalizeTeamRef(s.team);
     return {
       player: s.player.name,
-      team: meta.name || tName,
-      teamId: meta.id || null,
-      crest: s.team.crest || null,
+      team: team.name,
+      teamId: team.id,
+      crest: team.crest,
       goals: s.goals,
       assists: s.assists || 0,
       playedMatches: s.playedMatches,
@@ -104,103 +252,65 @@ async function syncAll() {
     };
   });
 
-  // Melhores defesas (calculadas a partir da tabela)
-  const bestDefenses = [...teams]
-    .sort((a, b) => a.ga - b.ga)
+  const teamRanking = (key, direction) => [...teams]
+    .sort((a, b) => direction * (a[key] - b[key]))
     .slice(0, 5)
     .map(t => ({
       name: t.name,
       id: t.id,
       crest: t.crest,
-      ga: t.ga,
+      [key]: t[key],
       played: t.played,
-      average: (t.ga / (t.played || 1)).toFixed(2)
+      average: (t[key] / (t.played || 1)).toFixed(2)
     }));
 
-  // Melhores ataques
-  const bestAttacks = [...teams]
-    .sort((a, b) => b.gf - a.gf)
-    .slice(0, 5)
-    .map(t => ({
-      name: t.name,
-      id: t.id,
-      crest: t.crest,
-      gf: t.gf,
-      played: t.played,
-      average: (t.gf / (t.played || 1)).toFixed(2)
-    }));
+  const now = new Date();
+  const updated = formatUpdated(now);
 
-  // 3. Jogos Recentes e Próximos Jogos
-  console.log('📅 3/3 Buscando rodada atual e próxima rodada...');
-  const recentMatchday = currentMatchday;
-  // Na última rodada não existe "próxima": evita pedir uma rodada inexistente à API.
-  const nextMatchday = currentMatchday < LAST_MATCHDAY ? currentMatchday + 1 : null;
-
-  const [recentMatchesJson, nextMatchesJson] = await Promise.all([
-    apiFetch(`/competitions/${COMPETITION}/matches?matchday=${recentMatchday}`),
-    nextMatchday
-      ? apiFetch(`/competitions/${COMPETITION}/matches?matchday=${nextMatchday}`)
-      : Promise.resolve({ matches: [] })
-  ]);
-
-  function normalizeMatch(m) {
-    const homeName = m.homeTeam.shortName || m.homeTeam.name;
-    const awayName = m.awayTeam.shortName || m.awayTeam.name;
-    const homeMeta = CLUB_META[homeName] || CLUB_META[m.homeTeam.name] || {};
-    const awayMeta = CLUB_META[awayName] || CLUB_META[m.awayTeam.name] || {};
-
-    const dateObj = new Date(m.utcDate);
-    const dateFormatted = dateObj.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-    const timeFormatted = dateObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    const weekdayFormatted = dateObj.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
-
-    return {
-      id: m.id,
-      status: m.status, // FINISHED, TIMED, IN_PLAY, etc.
-      matchday: m.matchday,
-      date: dateFormatted,
-      time: timeFormatted,
-      weekday: weekdayFormatted,
-      homeTeam: {
-        id: homeMeta.id || null,
-        name: homeMeta.name || homeName,
-        short: homeMeta.short || m.homeTeam.tla || homeName.slice(0, 3).toUpperCase(),
-        crest: m.homeTeam.crest || null
-      },
-      awayTeam: {
-        id: awayMeta.id || null,
-        name: awayMeta.name || awayName,
-        short: awayMeta.short || m.awayTeam.tla || awayName.slice(0, 3).toUpperCase(),
-        crest: m.awayTeam.crest || null
-      },
-      score: {
-        home: m.score?.fullTime?.home ?? null,
-        away: m.score?.fullTime?.away ?? null
-      }
-    };
-  }
+  const standingsData = {
+    season,
+    league: 'Brasileirão Betano – Série A',
+    round: playedRound,
+    updated,
+    updatedAt: now.toISOString(),
+    source: 'football-data.org',
+    teams
+  };
 
   const leagueData = {
-    round: currentMatchday,
-    nextRound: nextMatchday,
-    updated: new Date().toLocaleDateString('pt-BR'),
-    scorers: scorersList,
-    assists: [...scorersList].filter(s => s.assists > 0).sort((a, b) => b.assists - a.assists),
-    bestDefenses,
-    bestAttacks,
-    recentMatches: (recentMatchesJson.matches || []).map(normalizeMatch),
-    nextMatches: (nextMatchesJson.matches || []).map(normalizeMatch)
+    round: playedRound,
+    nextRound,
+    updated,
+    updatedAt: now.toISOString(),
+    scorers: players.slice(0, TOP_PLAYERS),
+    assists: players
+      .filter(p => p.assists > 0)
+      .sort((a, b) => b.assists - a.assists || b.goals - a.goals)
+      .slice(0, TOP_PLAYERS),
+    bestDefenses: teamRanking('ga', 1),
+    bestAttacks: teamRanking('gf', -1),
+    recentMatches: matches.filter(m => m.matchday === playedRound).sort(byDate).map(normalizeMatch),
+    nextMatches: matches.filter(m => m.matchday === nextRound).sort(byDate).map(normalizeMatch)
   };
+
+  if (missingMeta.size) {
+    console.warn(`⚠️  Sem cores/nome em data/clubs-meta.js: ${[...missingMeta].join(', ')}`);
+  }
+
+  if (sameData(standingsData, readCurrent(standingsPath)) && sameData(leagueData, readCurrent(leagueDataPath))) {
+    console.log('✅ Nada mudou desde a última atualização. Arquivos mantidos.');
+    return;
+  }
 
   // Grava os dois arquivos só no final: se alguma chamada falhar,
   // nenhum arquivo fica pela metade (tabela nova com jogos antigos).
   fs.writeFileSync(standingsPath, `export const standingsData = ${JSON.stringify(standingsData, null, 2)};\n`, 'utf-8');
-  console.log('✅ data/standings.js salvo com sucesso.');
+  console.log('✅ data/standings.js salvo.');
   fs.writeFileSync(leagueDataPath, `export const leagueData = ${JSON.stringify(leagueData, null, 2)};\n`, 'utf-8');
-  console.log('✅ data/league-data.js salvo com sucesso.');
-  console.log(nextMatchday
-    ? `🎉 Concluído com sucesso! Rodadas ${currentMatchday} e ${nextMatchday} sincronizadas.`
-    : `🎉 Concluído com sucesso! Rodada final (${currentMatchday}) sincronizada — temporada encerrada.`);
+  console.log('✅ data/league-data.js salvo.');
+  console.log(nextRound
+    ? `🎉 Temporada ${season}: rodada ${playedRound ?? '—'} disputada, próxima é a ${nextRound}ª.`
+    : `🎉 Temporada ${season}: rodada final (${playedRound}) disputada — temporada encerrada.`);
 }
 
 syncAll().catch(err => {

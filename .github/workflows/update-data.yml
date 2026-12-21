@@ -1,0 +1,59 @@
+# Atualiza a tabela, a artilharia e os jogos do Brasileirão todos os dias.
+#
+# Requer o secret FOOTBALL_DATA_API_KEY em
+# Settings → Secrets and variables → Actions.
+# Também pode ser rodado na hora pela aba Actions → "Run workflow".
+
+name: Atualizar dados do Brasileirão
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # todo dia às 06:00 UTC (03:00 em Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commitar os dados novos
+  pages: write      # pedir a republicação do site
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Buscar dados na football-data.org
+        run: npm run update-standings
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+
+      - name: Commitar se os dados mudaram
+        id: commit
+        run: |
+          git add data/standings.js data/league-data.js
+          if git diff --staged --quiet; then
+            echo "Nenhuma mudança nos dados."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(data): atualiza dados do Brasileirão"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Commits feitos com o GITHUB_TOKEN não disparam o build do GitHub Pages,
+      # então o build é pedido pela API.
+      - name: Republicar o site
+        if: steps.commit.outputs.changed == 'true'
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -4,8 +4,13 @@
 
 1. ATUALIZAR TABELA, ARTILHARIA E JOGOS COM A API OFICIAL
 --------------------------------------------------------------------
-Sempre que quiser atualizar as posições, placares e artilharia do 
-Brasileirão com a rodada mais recente da API football-data.org:
+Isso já acontece sozinho todo dia às 03:00 (Brasília), pelo GitHub
+Actions (.github/workflows/update-data.yml), usando o secret
+FOOTBALL_DATA_API_KEY cadastrado em Settings → Secrets and variables
+→ Actions. Para rodar na hora pelo site: Actions → "Atualizar dados
+do Brasileirão" → Run workflow.
+
+Se quiser atualizar no seu computador:
 
     npm run update-standings
 
@@ -36,6 +41,9 @@ Opção B (Via Terminal com servidor local leve):
 --------------------------------------------------------------------
 Para salvar suas alterações e enviar para o GitHub:
 
+0) Antes de começar, traga os commits do robô de atualização:
+    git pull --rebase origin main
+
 1) Ver o que foi modificado:
     git status
 
@@ -48,6 +56,10 @@ Para salvar suas alterações e enviar para o GitHub:
 4) Enviar para o GitHub:
     git push origin main
 
+   Se o push for recusado ("fetch first"), é porque o robô
+   atualizou os dados enquanto isso. Rode e tente de novo:
+    git pull --rebase origin main
+
 5) Puxar alterações do GitHub (caso edite direto no site do GitHub):
     git pull origin main
 
@@ -55,11 +67,13 @@ Para salvar suas alterações e enviar para o GitHub:
 4. ARQUIVOS IMPORTANTES DO PROJETO
 --------------------------------------------------------------------
 - index.html                   -> Página principal com tabela, artilharia e jogos
-- corinthians.html             -> Página temática e história do Corinthians
-- cruzeiro.html                -> Página do Cruzeiro
+- corinthians.html, cruzeiro.html, sao-paulo.html, vasco.html,
+  flamengo.html                -> Páginas dos clubes (montadas por js/club-page.js)
+- data/clubs/                  -> Conteúdo histórico de cada clube
 - data/standings.js            -> Dados da tabela de classificação
 - data/league-data.js          -> Dados de artilharia, assistências e partidas
 - scripts/update-standings.mjs -> Script de sincronização com a API
+- .github/workflows/           -> Atualização automática diária dos dados
 - js/components/               -> Componentes visuais em JavaScript
 - styles/home.css              -> Estilos visuais da página inicial
 

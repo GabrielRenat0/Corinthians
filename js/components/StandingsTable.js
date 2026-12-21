@@ -9,6 +9,13 @@ const ZONE_COLORS = {
   'rebaixamento':   '#cc2222',
 };
 
+/** Resultado na API (W/D/L) → letra exibida e descrição. */
+const FORM_LABELS = {
+  W: ['V', 'Vitória'],
+  D: ['E', 'Empate'],
+  L: ['D', 'Derrota'],
+};
+
 const ZONE_LABELS = {
   'libertadores-g': 'Libertadores (Grupos)',
   'libertadores-p': 'Libertadores (Preliminar)',
@@ -93,10 +100,10 @@ export class StandingsTable {
           '</a>'
         : '<span class="team-name-text">' + name + '</span>';
 
-      // Forma
-      const formHTML = (team.form || []).map(r => {
-        const result = escapeHtml(r);
-        return '<span class="form-badge form-badge--' + result.toLowerCase() + '">' + result + '</span>';
+      // Forma (do jogo mais antigo para o mais recente)
+      const formHTML = (team.form || []).filter(r => FORM_LABELS[r]).map(r => {
+        const [letter, label] = FORM_LABELS[r];
+        return '<span class="form-badge form-badge--' + r.toLowerCase() + '" title="' + label + '">' + letter + '</span>';
       }).join('');
 
       const trClass = [
@@ -126,7 +133,7 @@ export class StandingsTable {
 
     this._container.innerHTML =
       '<div class="standings-meta">' +
-        '<span class="standings-round">🗓 ' + escapeHtml(data.round) + 'ª Rodada</span>' +
+        '<span class="standings-round">🗓 ' + (data.round ? escapeHtml(data.round) + 'ª Rodada' : 'Temporada ' + escapeHtml(data.season)) + '</span>' +
         '<span class="standings-updated">Atualizado em ' + escapeHtml(data.updated) + '</span>' +
       '</div>' +
       '<div class="standings-table-wrap">' +
@@ -144,7 +151,7 @@ export class StandingsTable {
             '<th class="col-num" title="Gols Contra">GC</th>' +
             '<th class="col-num col-sg" title="Saldo de Gols">SG</th>' +
             '<th class="col-pts" title="Pontos">PTS</th>' +
-            '<th class="col-form">Forma</th>' +
+            '<th class="col-form" title="Últimos 5 jogos, do mais antigo para o mais recente">Forma</th>' +
           '</tr></thead>' +
           '<tbody>' + rows + '</tbody>' +
         '</table>' +
