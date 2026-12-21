@@ -671,3 +671,8 @@
     opacity: 1;
   }
 }
+
+/* Destaque descritivo do ídolo (sem aspas): usado quando não há citação com fonte */
+.idol-card__quote--plain {
+  font-style: normal;
+}

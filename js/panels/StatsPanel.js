@@ -1,5 +1,6 @@
 import { Panel }     from './Panel.js';
 import { escapeHtml } from '../utils/html.js';
+import { sourceHtml } from '../utils/source.js';
 
 /**
  * @class StatsPanel
@@ -91,6 +92,7 @@ export class StatsPanel extends Panel {
           '<p class="sp-sub">' + escapeHtml(data.subtitle) + '</p>' +
         '</div>' +
       '</div>' +
-      '<div class="sp-list">' + itemsHTML + '</div>';
+      '<div class="sp-list">' + itemsHTML + '</div>' +
+      sourceHtml(data.source, 'sp-source');
   }
 }

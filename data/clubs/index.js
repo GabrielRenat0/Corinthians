@@ -68,7 +68,9 @@ export async function loadClub(slug) {
  * @property {number} games
  * @property {number} goals
  * @property {{value: number, label: string}} [secondaryStat] - Exibido quando goals = 0 (ex.: goleiros)
- * @property {string} quote
+ * @property {string} [highlight]   - Destaque factual, exibido sem aspas (preferido)
+ * @property {string} [quote]       - Citação real, entre aspas; só com quoteSource
+ * @property {Source} [quoteSource] - De onde a citação foi tirada
  * @property {string} color    - Cor de fundo do card
  * @property {string} initials - Usadas quando não há foto
  * @property {string} badge    - Apelido/título
@@ -87,7 +89,9 @@ export async function loadClub(slug) {
  * @property {string} formation
  * @property {string} context
  * @property {string[][]} rows - Linhas do goleiro ao ataque (índice 0 = goleiro)
- * @property {string[]} bench
+ * @property {string[]} [subs]  - Quem entrou durante o jogo ("Entraram no jogo")
+ * @property {string[]} [bench] - Banco de reservas completo, quando houver fonte
+ * @property {Source} [source]
  *
  * @typedef {Object} StatCategory
  * @property {string} title
@@ -95,4 +99,9 @@ export async function loadClub(slug) {
  * @property {string} unit
  * @property {string} icon
  * @property {{name: string, value: number, detail: string}[]} items
+ * @property {Source} [source]
+ *
+ * @typedef {Object} Source
+ * @property {string} name  - Nome exibido (ex.: "Wikipédia", "Lance!")
+ * @property {string} [url] - Link para a página consultada
  */

@@ -307,3 +307,28 @@
   font-style: italic;
 }
 
+
+/* ── Fonte dos dados (escalações e rankings) ── */
+.lp-source,
+.sp-source {
+  font-family: var(--ff-body);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: -0.75rem 0 1.25rem;
+}
+
+.sp-source {
+  margin: 1.25rem 0 0;
+}
+
+.lp-source a,
+.sp-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lp-source a:hover,
+.sp-source a:hover {
+  color: var(--accent);
+}

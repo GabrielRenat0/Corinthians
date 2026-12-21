@@ -1,5 +1,6 @@
 import { Panel }      from './Panel.js';
 import { escapeHtml } from '../utils/html.js';
+import { sourceHtml } from '../utils/source.js';
 
 /**
  * @class LineupPanel
@@ -89,7 +90,7 @@ export class LineupPanel extends Panel {
 
     this._renderMeta(data);
     this._renderField(data.rows);
-    this._renderBench(data.bench);
+    this._renderBench(data);
   }
 
   /**
@@ -101,7 +102,8 @@ export class LineupPanel extends Panel {
     this._metaEl.innerHTML =
       '<h3 class="lp-title">' + escapeHtml(data.title) + '</h3>' +
       '<p class="lp-coach">' + escapeHtml(data.coach) + ' &nbsp;·&nbsp; <span>' + escapeHtml(data.formation) + '</span></p>' +
-      '<p class="lp-context">' + escapeHtml(data.context) + '</p>';
+      '<p class="lp-context">' + escapeHtml(data.context) + '</p>' +
+      sourceHtml(data.source, 'lp-source');
   }
 
   /**
@@ -134,14 +136,19 @@ export class LineupPanel extends Panel {
   }
 
   /**
-   * Renderiza a lista do banco de reservas
-   * @param {string[]} bench
+   * Renderiza quem entrou no jogo (`subs`) ou, na falta disso, o banco (`bench`).
+   * @param {{subs?: string[], bench?: string[]}} data
    */
-  _renderBench(bench = []) {
+  _renderBench(data) {
     if (!this._benchEl) return;
-    const players = bench.map(n => '<span class="lp-bench-player">' + escapeHtml(n) + '</span>').join('');
+    const list = data.subs || data.bench || [];
+    if (list.length === 0) {
+      this._benchEl.innerHTML = '';
+      return;
+    }
+    const players = list.map(n => '<span class="lp-bench-player">' + escapeHtml(n) + '</span>').join('');
     this._benchEl.innerHTML =
-      '<p class="lp-bench-title">Banco de reservas</p>' +
+      '<p class="lp-bench-title">' + (data.subs ? 'Entraram no jogo' : 'Banco de reservas') + '</p>' +
       '<div class="lp-bench-list">' + players + '</div>';
   }
 }

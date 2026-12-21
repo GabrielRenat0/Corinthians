@@ -77,10 +77,26 @@ export class IdolsGrid {
           '</div>' +
           secondaryStat +
         '</div>' +
-        '<blockquote class="idol-card__quote">"' + escapeHtml(idol.quote) + '"</blockquote>' +
+        this._quoteHtml(idol) +
       '</div>';
 
     return card;
+  }
+
+  /**
+   * Frase do card: citação real entre aspas (`quote`, com `quoteSource`)
+   * ou um destaque descritivo, sem aspas (`highlight`).
+   * @param {Object} idol
+   * @returns {string}
+   */
+  _quoteHtml(idol) {
+    if (idol.quote) {
+      return '<blockquote class="idol-card__quote">"' + escapeHtml(idol.quote) + '"</blockquote>';
+    }
+    if (idol.highlight) {
+      return '<p class="idol-card__quote idol-card__quote--plain">' + escapeHtml(idol.highlight) + '</p>';
+    }
+    return '';
   }
 
   /** Anima cada card ao entrar na viewport */
