@@ -28,67 +28,67 @@ export default {
     {
       year: "1910",
       title: "Fundação",
-      text: "Em 1º de setembro de 1910, trabalhadores do bairro do Bom Retiro, em São Paulo, fundaram o Sport Club Corinthians Paulista. O clube nasceu do povo, inspirado no Corinthian FC inglês que visitava o Brasil na época."
+      text: "Em 1º de setembro de 1910, operários do bairro do Bom Retiro, em São Paulo, fundaram o Sport Club Corinthians Paulista. O nome homenageia o Corinthian FC, time inglês que excursionava pelo Brasil naquele ano."
     },
     {
-      year: "1922",
-      title: "Primeiro campeonato",
-      text: "O Corinthians conquista seu primeiro título estadual em 1922, iniciando uma trajetória gloriosa no futebol paulistano e marcando o clube como força permanente no esporte nacional."
+      year: "1914",
+      title: "Primeiro título",
+      text: "Apenas quatro anos depois da fundação, o Corinthians conquista o seu primeiro Campeonato Paulista. Seria o primeiro de mais de 30 títulos estaduais."
     },
     {
-      year: "1939",
-      title: "Invasão da Argentina",
-      text: "O time realiza uma histórica turnê pela Argentina, vencendo partidas e ganhando respeito continental. A fama de campeão atravessa fronteiras e o escudo do Corinthians passa a ser reconhecido no continente."
-    },
-    {
-      year: "1950",
-      title: "Era Dourada",
-      text: "Nas décadas de 40 e 50, o Corinthians domina o futebol paulista, acumulando campeonatos estaduais consecutivos e formando ídolos eternos para a Fiel Torcida."
+      year: "1954",
+      title: "Campeão do IV Centenário",
+      text: "O Corinthians vence o Paulista de 1954, ano em que a cidade de São Paulo completou 400 anos. Depois dessa conquista, o clube passaria quase 23 anos sem o título estadual."
     },
     {
       year: "1977",
+      title: "Fim do jejum",
+      text: "Em 13 de outubro de 1977, o gol de Basílio contra a Ponte Preta, no Morumbi, encerra a fila de quase 23 anos sem o Campeonato Paulista."
+    },
+    {
+      year: "1982",
       title: "Democracia Corinthiana",
-      text: "Entre 1977 e 1984, o clube adota o modelo inovador de Democracia Corinthiana, onde jogadores, comissão técnica e funcionários participavam igualmente das decisões. Sócrates, Wladimir e Casagrande são os grandes nomes desse período revolucionário."
+      text: "No início dos anos 1980, jogadores como Sócrates, Wladimir e Casagrande lideram a Democracia Corinthiana, movimento em que elenco e funcionários votavam as decisões do futebol. O time foi campeão paulista em 1982 e 1983."
     },
     {
       year: "1990",
-      title: "Título Brasileiro",
-      text: "Em 1990, sob o comando de Neto, Tupãzinho e companhia, o Corinthians conquista o Campeonato Brasileiro, encerrando um jejum e mostrando que o povo que mais sofre é também o povo que mais se levanta."
+      title: "Primeiro Brasileiro",
+      text: "Com Neto em grande fase, o Corinthians conquista o seu primeiro Campeonato Brasileiro. Na final, venceu o São Paulo duas vezes; no jogo decisivo, no Morumbi, o gol foi de Tupãzinho."
     },
     {
       year: "1995",
       title: "Copa do Brasil",
-      text: "O Timão conquista sua primeira Copa do Brasil, confirmando-se como potência nacional. A campanha empolgante unifica os 30 milhões de corinthianos no país inteiro."
+      text: "O Corinthians vence o Grêmio nos dois jogos da final, 2 a 1 no Pacaembu e 1 a 0 em Porto Alegre, com gol de Marcelinho Carioca, e conquista a sua primeira Copa do Brasil."
     },
     {
       year: "2000",
       title: "Campeão Mundial",
-      text: "Em dezembro de 2000, no estádio do Maracanã lotado, o Corinthians vence o Manchester United e o Vasco da Gama e ergue a taça do primeiro Mundial de Clubes da FIFA."
+      text: "Em janeiro de 2000, no Maracanã, o Corinthians empata em 0 a 0 com o Vasco na final e vence nos pênaltis por 4 a 3, conquistando o primeiro Mundial de Clubes da FIFA."
     },
     {
-      year: "2009",
-      title: "Retorno à Série A",
-      text: "Após uma queda para a Série B em 2007, o Corinthians retorna à elite com Ronaldo Fenômeno no elenco, em uma campanha épica que uniu toda a nação corinthiana."
-    },
-    {
-      year: "2011",
-      title: "Copa Libertadores",
-      text: "O Timão conquista pela primeira vez a Libertadores da América, vencendo o Boca Juniors na decisão. Paolo Guerrero e Emerson Sheik são os heróis daquela noite histórica no Pacaembu."
+      year: "2008",
+      title: "A volta por cima",
+      text: "Rebaixado em 2007, o Corinthians é campeão da Série B de 2008. Em 2009, já com Ronaldo, conquista o Campeonato Paulista e a Copa do Brasil."
     },
     {
       year: "2012",
-      title: "Bi-campeão Mundial",
-      text: "Em Yokohama, Japão, o Corinthians derrota o Chelsea de Didier Drogba e conquista seu segundo título Mundial. Cássio e Paolo Guerrero são ovacionados."
+      title: "Libertadores invicta",
+      text: "O Corinthians conquista a sua primeira Libertadores sem perder nenhum jogo. Na final, empatou com o Boca Juniors na Bombonera (gol de Romarinho) e venceu por 2 a 0 no Pacaembu, com dois gols de Emerson Sheik."
     },
     {
-      year: "2015",
+      year: "2012",
+      title: "Bicampeão Mundial",
+      text: "Em Yokohama, no Japão, o Corinthians vence o Chelsea por 1 a 0, com gol de Paolo Guerrero, e conquista o segundo Mundial. Cássio é eleito o melhor jogador do torneio."
+    },
+    {
+      year: "2014",
       title: "Arena Corinthians",
-      text: "A Neo Química Arena, em Itaquera, se torna o novo lar do Corinthians. O estádio, que sediou a abertura da Copa do Mundo de 2014, é símbolo da grandeza do clube."
+      text: "O estádio do clube, em Itaquera, é inaugurado e recebe a abertura da Copa do Mundo de 2014. Desde 2020 ele se chama Neo Química Arena."
     },
     {
-      year: "2023",
-      title: "Novas Gerações",
-      text: "O Corinthians segue construindo seu futuro com a forte base do Parque São Jorge, revelando talentos que levam a camisa com orgulho e mantendo viva a chama de mais de um século de paixão e glória."
+      year: "2025",
+      title: "Tetra da Copa do Brasil",
+      text: "Campeão paulista em 2025, o Corinthians fecha o ano com a quarta Copa do Brasil: 0 a 0 com o Vasco na Neo Química Arena e 2 a 1 no Maracanã, com gols de Yuri Alberto e Memphis Depay."
     }
   ],
   titles: [
@@ -103,6 +103,11 @@ export default {
     { count: 2, name: "Mundial de Clubes FIFA", years: "2000 · 2012" },
     { count: 1, name: "Recopa Sul-Americana", years: "2013" }
   ],
+  // Números dos ídolos (jogos e gols pelo Corinthians), conferidos em dez/2026:
+  // - Sócrates e Marcelinho: gols do ranking do Lance! (lance.com.br/corinthians/artilheiros-corinthians.html)
+  // - Wladimir e Cássio: jogos do ranking do Lance! (set/2026); Wladimir 32 gols e Rivellino 474 jogos/144 gols: Meu Timão
+  // - Cássio: 32 pênaltis defendidos (Goal, mai/2024); saiu para o Cruzeiro em 2024
+  // - Guerrero: 130 jogos e 54 gols (Meu Timão; o Trivela fala em 55); Jadson: 245 jogos e 50 gols (Meu Timão)
   idols: [
     {
       name: "Sócrates",
@@ -111,7 +116,7 @@ export default {
       number: "8",
       games: 297,
       goals: 172,
-      quote: "Vencer não é o mais importante. O mais importante é ser digno da vitória.",
+      highlight: "Líder da Democracia Corinthiana, foi campeão paulista em 1979, 1982 e 1983.",
       color: "#1a3a1a",
       initials: "DR",
       badge: "Democracia Corinthiana",
@@ -121,13 +126,13 @@ export default {
       name: "Marcelinho Carioca",
       position: "Meia-atacante",
       period: "1994 – 2001 · 2006",
-      number: "10",
+      number: "7",
       games: 433,
       goals: 206,
-      quote: "O Corinthians é minha vida. Aqui eu nasci para o futebol.",
+      highlight: "Fez o gol do título da Copa do Brasil de 1995 e foi campeão brasileiro em 1998 e 1999.",
       color: "#1a1a2e",
       initials: "MC",
-      badge: "Ídolo da Fiel",
+      badge: "Pé de Anjo",
       photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Marcelinho%20Carioca.JPG"
     },
     {
@@ -137,7 +142,7 @@ export default {
       number: "9",
       games: 69,
       goals: 35,
-      quote: "Escolhi o Corinthians porque queria ganhar. E ganhamos.",
+      highlight: "Em 2009, ajudou o Corinthians a conquistar o Campeonato Paulista e a Copa do Brasil.",
       color: "#1f1a00",
       initials: "R9",
       badge: "O Fenômeno",
@@ -146,15 +151,15 @@ export default {
     {
       name: "Cássio",
       position: "Goleiro",
-      period: "2012 – 2023",
+      period: "2012 – 2024",
       number: "12",
       games: 712,
       goals: 0,
       secondaryStat: { value: 32, label: "pênaltis def." },
-      quote: "Esse clube me deu tudo. Dei minha vida por essa camisa.",
+      highlight: "Eleito o melhor jogador do Mundial de 2012, é o goleiro que mais defendeu pênaltis pelo clube.",
       color: "#1a0a0a",
       initials: "CA",
-      badge: "Maior Goleiro da História",
+      badge: "Melhor do Mundial 2012",
       photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Cassio-Corinthians-jul-2022.jpg"
     },
     {
@@ -162,12 +167,12 @@ export default {
       position: "Centroavante",
       period: "2012 – 2015",
       number: "9",
-      games: 174,
-      goals: 100,
-      quote: "No Corinthians aprendi o que é ser campeão de verdade.",
+      games: 130,
+      goals: 54,
+      highlight: "Marcou o gol do título mundial contra o Chelsea, em Yokohama, em 2012.",
       color: "#1a0d00",
       initials: "PG",
-      badge: "Herói da Libertadores",
+      badge: "Herói do Mundial 2012",
       photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Paolo%20Guerrero%20with%20Corinthians%20celebrate%20FIFA%20Club%20World%20Cup%20win%20%28cropped%29.jpg"
     },
     {
@@ -175,12 +180,12 @@ export default {
       position: "Meia",
       period: "1965 – 1974",
       number: "10",
-      games: 473,
-      goals: 133,
-      quote: "O Corinthians é o maior clube do mundo. E eu tive a honra de jogar aqui.",
+      games: 474,
+      goals: 144,
+      highlight: "Craque da Seleção tricampeã mundial em 1970, defendeu o Corinthians por quase uma década.",
       color: "#0a1a2a",
       initials: "RI",
-      badge: "Gênio do Futebol",
+      badge: "Reizinho do Parque",
       photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Rivellino%201970.jpg"
     },
     {
@@ -189,260 +194,225 @@ export default {
       period: "1972 – 1985 · 1987",
       number: "6",
       games: 806,
-      goals: 23,
-      quote: "Democracia Corinthiana foi a experiência mais bonita que vivi no esporte.",
+      goals: 32,
+      highlight: "É o jogador que mais vestiu a camisa do clube e foi um dos líderes da Democracia Corinthiana.",
       color: "#001a1a",
       initials: "WL",
-      badge: "Recordista de Jogos",
-      photo: "https://static.gazetaesportiva.com/uploads/imagem/2021/06/01/Wladimir.jpeg"
+      badge: "Recordista de jogos"
     },
     {
       name: "Jadson",
       position: "Meia",
-      period: "2014 – 2022",
+      period: "2014 – 2015 · 2017 – 2019",
       number: "10",
-      games: 358,
-      goals: 72,
-      quote: "A Fiel me deu amor que não recebi em nenhum outro lugar.",
+      games: 245,
+      goals: 50,
+      highlight: "Campeão brasileiro em 2015 e 2017; no jogo do título de 2017, marcou o terceiro gol contra o Fluminense.",
       color: "#1a1500",
       initials: "JD",
-      badge: "Maestro do Timão",
+      badge: "Bicampeão brasileiro",
       photo: "https://commons.wikimedia.org/wiki/Special:FilePath/JadsonRodriguesCorinthians.png"
     }
   ],
   carousel: [
     {
-      img: "https://images.unsplash.com/photo-1521731978332-9e9e714bdd20?w=1200&q=80",
-      year: "2000",
-      title: "Campeão Mundial",
-      caption: "No Maracanã lotado, o Corinthians vence o Manchester United e conquista o primeiro Mundial de Clubes da FIFA."
-    },
-    {
-      img: "https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1200&q=80",
-      year: "2012",
-      title: "Libertadores da América",
-      caption: "Paolo Guerrero e Emerson Sheik são os heróis da conquista inédita da Libertadores contra o Boca Juniors."
-    },
-    {
-      img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80",
-      year: "2012",
-      title: "Bi-campeão Mundial",
-      caption: "Em Yokohama, Cássio defende o pênalti e o Corinthians derrota o Chelsea para ser bicampeão do mundo."
-    },
-    {
       img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
-      year: "1977",
+      year: "1982",
       title: "Democracia Corinthiana",
-      caption: "Sócrates, Wladimir e Casagrande lideram o movimento que revolucionou o futebol brasileiro e o mundo do esporte."
-    },
-    {
-      img: "https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1200&q=80",
-      year: "2014",
-      title: "Arena Corinthians",
-      caption: "A Neo Química Arena abre suas portas e sedia a abertura da Copa do Mundo. O novo lar da Fiel Torcida."
+      caption: "Sócrates, Wladimir e Casagrande lideram o movimento em que o elenco votava as decisões do clube, campeão paulista em 1982 e 1983."
     },
     {
       img: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&q=80",
       year: "1990",
-      title: "Título Brasileiro",
-      caption: "Após anos de espera, o Corinthians conquista o Campeonato Brasileiro e o povo corinthiano vai às ruas celebrar."
+      title: "Primeiro Brasileiro",
+      caption: "O gol de Tupãzinho contra o São Paulo, no Morumbi, dá ao Corinthians o seu primeiro título brasileiro."
+    },
+    {
+      img: "https://images.unsplash.com/photo-1521731978332-9e9e714bdd20?w=1200&q=80",
+      year: "2000",
+      title: "Campeão Mundial",
+      caption: "No Maracanã, o Corinthians empata com o Vasco na final e conquista nos pênaltis o primeiro Mundial de Clubes da FIFA."
     },
     {
       img: "https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=1200&q=80",
       year: "2009",
       title: "Fenômeno na Fiel",
-      caption: "Ronaldo Fenômeno veste a camisa do Corinthians e lidera o time de volta à Série A, unindo gerações de torcedores."
+      caption: "Ronaldo chega ao Corinthians e conquista o Campeonato Paulista e a Copa do Brasil de 2009."
+    },
+    {
+      img: "https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1200&q=80",
+      year: "2012",
+      title: "Libertadores da América",
+      caption: "Com dois gols de Emerson Sheik no Pacaembu, o Corinthians vence o Boca Juniors e conquista a Libertadores invicto."
+    },
+    {
+      img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80",
+      year: "2012",
+      title: "Bicampeão Mundial",
+      caption: "Em Yokohama, o gol de Paolo Guerrero e as defesas de Cássio garantem o 1 a 0 sobre o Chelsea e o bicampeonato mundial."
+    },
+    {
+      img: "https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1200&q=80",
+      year: "2014",
+      title: "Arena Corinthians",
+      caption: "O estádio do clube, em Itaquera, é inaugurado e recebe a abertura da Copa do Mundo. Hoje se chama Neo Química Arena."
     }
   ],
+  // Escalações dos jogos decisivos de cada título, com a fonte de cada uma.
   lineups: {
     1990: {
       title: "Campeão Brasileiro 1990",
       coach: "Técnico: Nelsinho Baptista",
       formation: "4-4-2",
-      context: "O título que encerrou um jejum de 10 anos no Brasileirão.",
+      context: "Jogo decisivo da final: São Paulo 0 x 1 Corinthians, no Morumbi, com gol de Tupãzinho. Primeiro título brasileiro do clube.",
       rows: [
-        ["Ronaldo Giovanelli"],
-        ["Betinho", "Zé Maria", "Índio", "Gilson"],
-        ["Tupãzinho", "Neto", "Amarildo", "Edu Marangon"],
-        ["Viola", "Müller"]
+        ["Ronaldo"],
+        ["Giba", "Marcelo Djian", "Guinei", "Jacenir"],
+        ["Márcio", "Wilson Mano", "Neto", "Fabinho"],
+        ["Tupãzinho", "Mauro"]
       ],
-      bench: ["Zé Carlos", "Mauro Silva", "Marcelinho", "Luisinho", "Rinaldo"]
-    },
-    1995: {
-      title: "Copa do Brasil 1995",
-      coach: "Técnico: Cuca",
-      formation: "4-3-3",
-      context: "Primeira Copa do Brasil da história do clube.",
-      rows: [
-        ["Ronaldo Giovanelli"],
-        ["Cléber", "Zé Maria", "Índio", "Roberto Carlos"],
-        ["Djalminha", "Neto", "Souza"],
-        ["Marcelinho Carioca", "Viola", "Palhinha"]
-      ],
-      bench: ["Guilherme", "Betinho", "Rinaldo", "Luisinho", "Edu"]
+      subs: ["Ezequiel", "Paulo Sérgio"],
+      source: { name: "Wikipédia", url: "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_1990_-_S%C3%A9rie_A" }
     },
     1998: {
       title: "Campeão Brasileiro 1998",
-      coach: "Técnico: Oswaldo de Oliveira",
+      coach: "Técnico: Vanderlei Luxemburgo",
       formation: "4-4-2",
-      context: "Bicampeonato em sequência com Marcelinho Carioca em grande fase.",
+      context: "Terceiro jogo da final: Corinthians 2 x 0 Cruzeiro, no Morumbi, com gols de Edílson e Marcelinho Carioca.",
       rows: [
-        ["Dida"],
-        ["Rogério", "Gamarra", "Antônio Carlos", "Silvinho"],
-        ["Marcelinho Carioca", "Souza", "Rincón", "Dinei"],
-        ["Edilson", "Lúcio Flávio"]
+        ["Nei"],
+        ["Índio", "Batata", "Gamarra", "Sylvinho"],
+        ["Vampeta", "Rincón", "Ricardinho", "Marcelinho Carioca"],
+        ["Mirandinha", "Edílson"]
       ],
-      bench: ["Guilherme", "Anderson Pico", "Rinaldo", "Paulo Sérgio", "Vampeta"]
+      subs: ["Cris", "Amaral", "Dinei"],
+      source: { name: "Wikipédia", url: "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_1998_-_S%C3%A9rie_A" }
     },
     1999: {
-      title: "Tricampeão Brasileiro 1999",
-      coach: "Técnico: Vanderlei Luxemburgo",
-      formation: "4-3-3",
-      context: "Tri consecutivo, com Vampeta e Edilson no auge.",
+      title: "Campeão Brasileiro 1999",
+      coach: "Técnico: Oswaldo de Oliveira",
+      formation: "4-4-2",
+      context: "Terceiro jogo da final: 0 a 0 com o Atlético-MG, no Morumbi. Segundo Brasileiro seguido do clube.",
       rows: [
         ["Dida"],
-        ["Rogério", "Gamarra", "Antônio Carlos", "Silvinho"],
-        ["Vampeta", "Rincón", "Warley"],
-        ["Marcelinho Carioca", "Edilson", "Luizão"]
+        ["Índio", "João Carlos", "Márcio Costa", "Kléber"],
+        ["Gilmar", "Vampeta", "Rincón", "Ricardinho"],
+        ["Marcelinho Carioca", "Edílson"]
       ],
-      bench: ["Guilherme", "Anderson Pico", "Souza", "Paulo Sérgio", "Lúcio Flávio"]
+      subs: ["Edu", "Marcos Senna", "Dinei"],
+      source: { name: "Wikipédia", url: "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_1999_-_S%C3%A9rie_A" }
     },
     2000: {
       title: "Campeão Mundial 2000",
       coach: "Técnico: Oswaldo de Oliveira",
       formation: "4-4-2",
-      context: "Venceu o primeiro Mundial de Clubes da FIFA, derrotando o Manchester United.",
+      context: "Final do primeiro Mundial de Clubes da FIFA, em 14 de janeiro de 2000, no Maracanã: 0 a 0 com o Vasco e 4 a 3 nos pênaltis.",
       rows: [
         ["Dida"],
-        ["Rogério", "Gamarra", "Antônio Carlos", "Silvinho"],
-        ["Vampeta", "Rincón", "Cocâo", "Warley"],
-        ["Edilson", "Luizão"]
+        ["Índio", "Adílson Batista", "Fábio Luciano", "Kléber"],
+        ["Vampeta", "Rincón", "Marcelinho Carioca", "Ricardinho"],
+        ["Edílson", "Luizão"]
       ],
-      bench: ["Guilherme", "Anderson Pico", "Dinei", "Paulo Sérgio", "Marcelinho"]
+      subs: ["Edu", "Gilmar Fubá", "Fernando Baiano"],
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/2000_FIFA_Club_World_Championship_final" }
     },
     2002: {
       title: "Copa do Brasil 2002",
-      coach: "Técnico: Paulo César Carpegiani",
-      formation: "4-4-2",
-      context: "Segunda Copa do Brasil com Tevita e Fabinho Capixaba em destaque.",
+      coach: "Técnico: Carlos Alberto Parreira",
+      formation: "4-3-3",
+      context: "Jogo de ida da final: Corinthians 2 x 1 Brasiliense, no Morumbi, com dois gols de Deivid. Na volta, 1 a 1 em Taguatinga.",
       rows: [
-        ["Marcos"],
-        ["Rogério", "Antônio Carlos", "Anderson Polga", "Fábio Luciano"],
-        ["Capixaba", "Souza", "Tevita", "Ricardinho"],
-        ["Deivid", "Gil"]
+        ["Dida"],
+        ["Rogério", "Anderson", "Fábio Luciano", "Kléber"],
+        ["Fabrício", "Vampeta", "Ricardinho"],
+        ["Leandro", "Gil", "Deivid"]
       ],
-      bench: ["Guilherme", "Betão", "Renato", "Alessandro", "Lúcio Flávio"]
-    },
-    2005: {
-      title: "Campeão Brasileiro 2005",
-      coach: "Técnico: Tite",
-      formation: "4-2-3-1",
-      context: "Tite inicia sua era vitoriosa no clube, dominando o Brasileirão.",
-      rows: [
-        ["Fábio Costa"],
-        ["Alessandro", "Betão", "Gustavo", "Fábio Luciano"],
-        ["Souza", "Carlos Alberto"],
-        ["Roger", "Tevita", "Ricardinho"],
-        ["Carlos Tevez"]
-      ],
-      bench: ["Guilherme", "Anderson Polga", "Edu Dracena", "Wendell", "Gil"]
+      source: { name: "Gazeta Esportiva", url: "https://www.gazetaesportiva.com/times/corinthians/ha-18-anos-corinthians-vencia-jogo-de-ida-da-final-e-encaminhava-titulo-da-copa-do-brasil/" }
     },
     2009: {
-      title: "Retorno à Série A — 2009",
+      title: "Copa do Brasil 2009",
       coach: "Técnico: Mano Menezes",
       formation: "4-2-3-1",
-      context: "Ronaldo Fenômeno lidera o acesso épico de volta à elite.",
+      context: "Time-base da campanha. Na final, 2 a 0 no Internacional no Pacaembu e 2 a 2 no Beira-Rio, com gols de Jorge Henrique e André Santos.",
       rows: [
-        ["Júlio César"],
-        ["Alessandro", "Chicão", "Leandro Castán", "Fábio Santos"],
-        ["Paulinho", "Souza"],
-        ["Jorge Henrique", "Dentinho", "Liedson"],
+        ["Felipe"],
+        ["Alessandro", "Chicão", "William", "André Santos"],
+        ["Cristian", "Elias"],
+        ["Jorge Henrique", "Douglas", "Dentinho"],
         ["Ronaldo"]
       ],
-      bench: ["Felipe", "Edu Dracena", "Émerson", "Elias", "Willian"]
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/2009_Copa_do_Brasil" }
     },
     2011: {
       title: "Campeão Brasileiro 2011",
       coach: "Técnico: Tite",
-      formation: "4-2-3-1",
-      context: "Hexa Brasileiro com Tite, Paulinho e Romarinho brilhando.",
+      formation: "4-3-3",
+      context: "Jogo do título, na última rodada: 0 a 0 com o Palmeiras, no Pacaembu. Quinto Brasileiro do clube.",
       rows: [
-        ["Cássio"],
-        ["Alessandro", "Chicão", "Leandro Castán", "Fábio Santos"],
-        ["Ralf", "Paulinho"],
-        ["Jorge Henrique", "Willian", "Romarinho"],
-        ["Liedson"]
+        ["Júlio César"],
+        ["Alessandro", "Paulo André", "Leandro Castán", "Fábio Santos"],
+        ["Paulinho", "Wallace", "Alex"],
+        ["Willian", "Liedson", "Jorge Henrique"]
       ],
-      bench: ["Felipe", "Edu Dracena", "Élton", "Émerson", "Dentinho"]
+      source: { name: "Jornal de Brasília", url: "https://jornaldebrasilia.com.br/futebol/corinthians-segura-o-0-a-0-e-e-pentacampeao-no-brasileiro/" }
     },
     2012: {
-      title: "Campeão da Libertadores e Mundial 2012",
+      title: "Campeão Mundial 2012",
       coach: "Técnico: Tite",
       formation: "4-2-3-1",
-      context: "O ano mais glorioso da história: Libertadores e Mundial no mesmo ano.",
+      context: "Final do Mundial, em Yokohama: 1 a 0 no Chelsea, gol de Paolo Guerrero. No mesmo ano, o time conquistou a Libertadores invicto.",
       rows: [
         ["Cássio"],
-        ["Alessandro", "Chicão", "Leandro Castán", "Fábio Santos"],
+        ["Alessandro", "Chicão", "Paulo André", "Fábio Santos"],
         ["Ralf", "Paulinho"],
-        ["Jorge Henrique", "Willian", "Emerson Sheik"],
+        ["Jorge Henrique", "Danilo", "Emerson Sheik"],
         ["Paolo Guerrero"]
       ],
-      bench: ["Felipe", "Edu Dracena", "Élton", "Romarinho", "Danilo"]
+      subs: ["Juan Manuel Martínez", "Wallace"],
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/2012_FIFA_Club_World_Cup_final" }
     },
     2015: {
       title: "Campeão Brasileiro 2015",
       coach: "Técnico: Tite",
-      formation: "4-1-4-1",
-      context: "Heptacampeonato com Renato Augusto e Jadson em grande fase.",
+      formation: "4-4-2",
+      context: "Jogo do título: 1 a 1 com o Vasco, em São Januário, gol de Vagner Love. Sexto Brasileiro do clube.",
       rows: [
         ["Cássio"],
-        ["Fagner", "Gil", "Balbuena", "Fábio Santos"],
-        ["Ralf"],
-        ["Renato Augusto", "Elias", "Jadson", "Malcom"],
-        ["Lucca"]
+        ["Edílson", "Felipe", "Gil", "Guilherme Arana"],
+        ["Ralf", "Elias", "Jadson", "Renato Augusto"],
+        ["Malcom", "Vagner Love"]
       ],
-      bench: ["Walter", "Edu Dracena", "Léo Príncipe", "Guilherme Arana", "Bruno Henrique"]
+      subs: ["Bruno Henrique", "Lucca", "Rodriguinho"],
+      source: { name: "Lance!", url: "https://www.lance.com.br/brasileirao/hexa-corinthians-empata-com-vasco-garante-sexto-titulo-brasileiroa.html" }
     },
     2017: {
       title: "Campeão Brasileiro 2017",
       coach: "Técnico: Fábio Carille",
-      formation: "4-1-4-1",
-      context: "Octacampeonato com Jadson e Romero brilhando sob o comando de Carille.",
+      formation: "4-2-3-1",
+      context: "Jogo do título: Corinthians 3 x 1 Fluminense, na Arena, com dois gols de Jô e um de Jadson. Sétimo Brasileiro do clube.",
       rows: [
-        ["Cássio"],
-        ["Fagner", "Balbuena", "Pablo", "Guilherme Arana"],
-        ["Gabriel"],
-        ["Camacho", "Rodriguinho", "Jadson", "Clayson"],
+        ["Caíque França"],
+        ["Fagner", "Pedro Henrique", "Pablo", "Guilherme Arana"],
+        ["Gabriel", "Camacho"],
+        ["Rodriguinho", "Clayson", "Romero"],
         ["Jô"]
       ],
-      bench: ["Walter", "Léo Príncipe", "Maycon", "Romero", "Marlone"]
-    },
-    2023: {
-      title: "Geração 2023",
-      coach: "Técnico: Mano Menezes",
-      formation: "4-2-3-1",
-      context: "Jovens talentos como Yuri Alberto e Mateus Vital assumem protagonismo.",
-      rows: [
-        ["Cássio"],
-        ["Fagner", "Gil", "Murillo", "Fábio Santos"],
-        ["Fausto Vera", "Renato Augusto"],
-        ["Giuliano", "Mateus Vital", "Romero"],
-        ["Yuri Alberto"]
-      ],
-      bench: ["Carlos Miguel", "Rafael Ramos", "Adson", "Du Queiroz", "Wesley"]
+      subs: ["Jadson"],
+      source: { name: "Lance!", url: "https://www.lance.com.br/brasileirao/corinthians-fluminense-brasileiro-titulo.html" }
     },
     2025: {
-      title: "Tetracampeão Copa do Brasil 2025",
-      coach: "Técnico: Ramón Díaz / Dorival Júnior",
+      title: "Copa do Brasil 2025",
+      coach: "Técnico: Dorival Júnior",
       formation: "4-4-2",
-      context: "Venceu o Vasco por 2 a 1 no Maracanã. Yuri Alberto e Memphis marcaram.",
+      context: "Jogo de volta da final: Vasco 1 x 2 Corinthians, no Maracanã, com gols de Yuri Alberto e Memphis Depay. Quarta Copa do Brasil do clube.",
       rows: [
         ["Hugo Souza"],
         ["Matheuzinho", "André Ramalho", "Gustavo Henrique", "Matheus Bidu"],
-        ["José Martínez", "Raniele", "Maycon", "Breno Bidon"],
-        ["Memphis Depay", "Yuri Alberto"]
+        ["Raniele", "José Martínez", "Maycon", "Breno Bidon"],
+        ["Yuri Alberto", "Memphis Depay"]
       ],
-      bench: ["Matheus Donelli", "Fagner", "Cacá", "Hugo", "Carrillo", "Rodrigo Garro", "Pedro Raul"]
+      subs: ["André Carrillo", "Rodrigo Garro", "André", "Fabrizio Angileri", "João Pedro"],
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/2025_Copa_do_Brasil_finals" }
     }
   },
   stats: {
@@ -452,35 +422,37 @@ export default {
       unit: "gols",
       icon: "⚽",
       items: [
-        { name: "Cláudio Christóvam", value: 306, detail: "1945–1957" },
-        { name: "Baltazar", value: 270, detail: "1945–1957" },
-        { name: "Teleco", value: 257, detail: "1934–1944" },
+        { name: "Cláudio", value: 306, detail: "1945–1957" },
+        { name: "Baltazar", value: 270, detail: "Anos 1940 e 1950" },
+        { name: "Teleco", value: 257, detail: "Anos 1930 e 1940" },
         { name: "Neco", value: 242, detail: "1913–1930" },
-        { name: "Marcelinho Carioca", value: 206, detail: "1994–2001 · 2006" },
-        { name: "Servílio", value: 200, detail: "1930–1948" },
-        { name: "Luizinho", value: 175, detail: "1946–1960" },
+        { name: "Marcelinho Carioca", value: 206, detail: "Anos 1990 e 2000" },
+        { name: "Servílio", value: 200, detail: "Anos 1930 e 1940" },
+        { name: "Luizinho", value: 174, detail: "Anos 1950 e 1960" },
         { name: "Sócrates", value: 172, detail: "1978–1984" },
-        { name: "Flávio Minuano", value: 170, detail: "1964–1969" },
-        { name: "Paulo Pisaneschi", value: 147, detail: "1954–1960" }
-      ]
+        { name: "Flávio", value: 170, detail: "Anos 1960" },
+        { name: "Paulo", value: 147, detail: "Anos 1950" }
+      ],
+      source: { name: "Lance! (set/2024)", url: "https://www.lance.com.br/corinthians/artilheiros-corinthians.html" }
     },
     assists: {
-      title: "Top 10 Assistentes",
-      subtitle: "Assistências registradas na história do clube",
+      title: "Assistências no Século XXI",
+      subtitle: "Levantamento de 2000 até maio de 2020 (não há registro confiável antes disso)",
       unit: "assistências",
       icon: "🎯",
       items: [
-        { name: "Marcelinho Carioca", value: 192, detail: "433 jogos · 1994–2001 · 2006" },
-        { name: "Cláudio Christóvam", value: 191, detail: "1945–1957 (estimado)" },
-        { name: "Servílio", value: 118, detail: "1930–1948" },
-        { name: "Teleco", value: 110, detail: "1934–1944 (estimado)" },
-        { name: "Jadson", value: 98, detail: "2014–2022" },
-        { name: "Rivellino", value: 87, detail: "1965–1974" },
-        { name: "Sócrates", value: 82, detail: "1978–1984" },
-        { name: "Fagner", value: 72, detail: "2006–2007 · 2014–atual" },
-        { name: "Willian", value: 58, detail: "2011–2013" },
-        { name: "Paulinho", value: 54, detail: "2010–2013 · 2019–2022" }
-      ]
+        { name: "Jadson", value: 63, detail: "Meia" },
+        { name: "Gil", value: 43, detail: "Atacante · 263 jogos" },
+        { name: "Fagner", value: 43, detail: "Lateral-direito · 349 jogos até 2020" },
+        { name: "Kléber", value: 41, detail: "Lateral-esquerdo" },
+        { name: "Danilo", value: 40, detail: "Meia" },
+        { name: "Douglas", value: 31, detail: "Meia" },
+        { name: "Renato Augusto", value: 30, detail: "Meia" },
+        { name: "Elias", value: 30, detail: "Volante" },
+        { name: "Ricardinho", value: 27, detail: "Meia" },
+        { name: "Rogério", value: 26, detail: "Lateral-direito" }
+      ],
+      source: { name: "Goal (mai/2020)", url: "https://www.goal.com/br/not%C3%ADcias/corinthians-os-jogadores-lideres-em-assistencias-no-seculo/ygwmnscuv6dv1207a64qqcf46" }
     },
     games: {
       title: "Top 10 com Mais Jogos",
@@ -488,35 +460,32 @@ export default {
       unit: "jogos",
       icon: "👕",
       items: [
-        { name: "Wladimir", value: 806, detail: "Lateral-esq · 1972–1985 · 1987" },
-        { name: "Cássio", value: 712, detail: "Goleiro · 2012–2023" },
-        { name: "Luizinho", value: 608, detail: "Meia · 1946–1960" },
-        { name: "Ronaldo Giovanelli", value: 602, detail: "Goleiro · 1982–1995" },
-        { name: "Zé Maria", value: 598, detail: "Lateral-dir · 1970–1983" },
-        { name: "Biro-Biro", value: 589, detail: "Volante · 1978–1988" },
-        { name: "Fagner", value: 576, detail: "Lateral-dir · 2006–atual" },
-        { name: "Vaguinho", value: 551, detail: "Ponta-dir · 1971–1980" },
-        { name: "Cláudio Christóvam", value: 551, detail: "Ponta · 1945–1957" },
-        { name: "Olavo", value: 508, detail: "Zagueiro · 1952–1961" }
-      ]
+        { name: "Wladimir", value: 806, detail: "Lateral-esquerdo · 1972–1985 · 1987" },
+        { name: "Cássio", value: 712, detail: "Goleiro · 2012–2024" },
+        { name: "Luizinho", value: 607, detail: "Atacante" },
+        { name: "Ronaldo Giovanelli", value: 602, detail: "Goleiro · 1988–1998" },
+        { name: "Zé Maria", value: 598, detail: "Lateral-direito" },
+        { name: "Biro-Biro", value: 590, detail: "Meio-campista" },
+        { name: "Fagner", value: 578, detail: "Lateral-direito · saiu em 2026" },
+        { name: "Vaguinho", value: 551, detail: "Ponta-direita · 1971–1981" },
+        { name: "Cláudio", value: 550, detail: "Ponta · 1945–1957" },
+        { name: "Olavo", value: 507, detail: "Zagueiro" }
+      ],
+      source: { name: "Lance! (set/2026)", url: "https://www.lance.com.br/corinthians/corinthians-116-anos-os-10-atletas-com-mais-partidas.html" }
     },
     saves: {
-      title: "Top 10 Pegadores de Pênaltis",
-      subtitle: "Cobranças defendidas · Atualizado fev/2026",
+      title: "Maiores Pegadores de Pênaltis",
+      subtitle: "Inclui defesas em disputas de pênaltis · Hugo Souza atualizado até o Paulista de 2026 (Goal)",
       unit: "pênaltis",
       icon: "🧤",
       items: [
-        { name: "Cássio", value: 32, detail: "712 jogos · 2012–2023" },
-        { name: "Ronaldo Giovanelli", value: 27, detail: "602 jogos · 1982–1995" },
-        { name: "Hugo Souza", value: 14, detail: "102 jogos · 2024–atual" },
-        { name: "Gylmar", value: 11, detail: "397 jogos · 1952–1963" },
-        { name: "Dida", value: 7, detail: "95 jogos · 1997–2000" },
-        { name: "Cabeção", value: 6, detail: "326 jogos · 1958–1970" },
-        { name: "Fábio Costa", value: 5, detail: "118 jogos · 2003–2009" },
-        { name: "Júlio César", value: 4, detail: "140 jogos · 2014–2016" },
-        { name: "Carlos Miguel", value: 3, detail: "2022–2024" },
-        { name: "Marcos", value: 2, detail: "Passagem 2001–2002" }
-      ]
+        { name: "Cássio", value: 32, detail: "Goleiro · 2012–2024" },
+        { name: "Ronaldo Giovanelli", value: 27, detail: "Goleiro · 1988–1998" },
+        { name: "Hugo Souza", value: 14, detail: "Goleiro · desde 2024" },
+        { name: "Gylmar", value: 11, detail: "Goleiro" },
+        { name: "Dida", value: 7, detail: "Goleiro · 1999–2002" }
+      ],
+      source: { name: "Soccerway (2025)", url: "https://br.soccerway.com/noticias/futebol-copa-do-brasil-sub-17-hugo-souza-ultrapassa-dida-em-penaltis-defendidos-no-corinthians-veja-top-5/lxFJ7Npf" }
     }
   }
 };
