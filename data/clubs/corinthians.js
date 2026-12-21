@@ -17,7 +17,7 @@ export default {
     { target: 7, label: "Títulos Brasileiros" },
     { target: 1, label: "Libertadores" },
     { target: 2, label: "Mundiais" },
-    { target: 35000000, label: "Torcedores no Brasil" }
+    { target: 4, label: "Copas do Brasil" }
   ],
   timelineIntro: "Mais de um século de glória, luta e paixão.",
   idolsIntro: "Os que vestiram a camisa e viraram religião.",
