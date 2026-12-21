@@ -40,7 +40,10 @@ export class MatchesWidget {
   _render() {
     const isRecent = this._activeTab === 'recent';
     const matches = isRecent ? (leagueData.recentMatches || []) : (leagueData.nextMatches || []);
-    const roundNumber = isRecent ? leagueData.round : leagueData.nextRound;
+    const seasonOver = !leagueData.nextRound;
+    const emptyMessage = !isRecent && seasonOver
+      ? 'Temporada encerrada — não há próximos jogos.'
+      : 'Nenhuma partida encontrada.';
 
     const matchesHTML = matches.map(m => {
       const isCorinthians = m.homeTeam.id === 'corinthians' || m.awayTeam.id === 'corinthians';
@@ -93,12 +96,12 @@ export class MatchesWidget {
             Últimos (${leagueData.round}ª Rodada)
           </button>
           <button id="tabNextMatches" class="matches-tab-btn ${!isRecent ? 'is-active' : ''}">
-            Próximos (${leagueData.nextRound}ª Rodada)
+            ${leagueData.nextRound ? `Próximos (${leagueData.nextRound}ª Rodada)` : 'Próximos'}
           </button>
         </div>
 
         <div class="matches-list">
-          ${matchesHTML.length > 0 ? matchesHTML : '<p class="matches-empty">Nenhuma partida encontrada.</p>'}
+          ${matchesHTML.length > 0 ? matchesHTML : `<p class="matches-empty">${emptyMessage}</p>`}
         </div>
       </div>
     `;

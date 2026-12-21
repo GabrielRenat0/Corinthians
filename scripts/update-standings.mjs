@@ -25,6 +25,7 @@ if (!API_KEY) {
 
 const BASE_URL = 'https://api.football-data.org/v4';
 const COMPETITION = 'BSA';
+const LAST_MATCHDAY = 38;
 
 const CLUB_META = {
   'Flamengo':      { id: 'flamengo',    name: 'Flamengo',            short: 'FLA', color: '#CC0000', accent: '#111111', hasPage: true,  pageUrl: 'flamengo.html' },
@@ -109,9 +110,6 @@ async function syncAll() {
     teams
   };
 
-  fs.writeFileSync(standingsPath, `export const standingsData = ${JSON.stringify(standingsData, null, 2)};\n`, 'utf-8');
-  console.log('✅ data/standings.js salvo com sucesso.');
-
   // 2. Artilharia e Estatísticas
   console.log('⚽ 2/3 Buscando artilheiros e estatísticas...');
   const scorersJson = await apiFetch(`/competitions/${COMPETITION}/scorers`);
@@ -159,11 +157,14 @@ async function syncAll() {
   // 3. Jogos Recentes e Próximos Jogos
   console.log('📅 3/3 Buscando rodada atual e próxima rodada...');
   const recentMatchday = currentMatchday;
-  const nextMatchday = currentMatchday + 1;
+  // Na última rodada não existe "próxima": evita pedir uma rodada inexistente à API.
+  const nextMatchday = currentMatchday < LAST_MATCHDAY ? currentMatchday + 1 : null;
 
   const [recentMatchesJson, nextMatchesJson] = await Promise.all([
     apiFetch(`/competitions/${COMPETITION}/matches?matchday=${recentMatchday}`),
-    apiFetch(`/competitions/${COMPETITION}/matches?matchday=${nextMatchday}`)
+    nextMatchday
+      ? apiFetch(`/competitions/${COMPETITION}/matches?matchday=${nextMatchday}`)
+      : Promise.resolve({ matches: [] })
   ]);
 
   function normalizeMatch(m) {
@@ -215,9 +216,15 @@ async function syncAll() {
     nextMatches: (nextMatchesJson.matches || []).map(normalizeMatch)
   };
 
+  // Grava os dois arquivos só no final: se alguma chamada falhar,
+  // nenhum arquivo fica pela metade (tabela nova com jogos antigos).
+  fs.writeFileSync(standingsPath, `export const standingsData = ${JSON.stringify(standingsData, null, 2)};\n`, 'utf-8');
+  console.log('✅ data/standings.js salvo com sucesso.');
   fs.writeFileSync(leagueDataPath, `export const leagueData = ${JSON.stringify(leagueData, null, 2)};\n`, 'utf-8');
   console.log('✅ data/league-data.js salvo com sucesso.');
-  console.log(`🎉 Concluído com sucesso! Rodada ${currentMatchday} e ${nextMatchday} sincronizadas.`);
+  console.log(nextMatchday
+    ? `🎉 Concluído com sucesso! Rodadas ${currentMatchday} e ${nextMatchday} sincronizadas.`
+    : `🎉 Concluído com sucesso! Rodada final (${currentMatchday}) sincronizada — temporada encerrada.`);
 }
 
 syncAll().catch(err => {
