@@ -1,71 +1,74 @@
-/* Temas das páginas históricas adicionais. */
-.club-page {
-  --black: #12090c;
-  --white: #fff5f5;
-  --corinthians-black: #250b10;
-  --corinthians-white: #fff0f0;
-  --accent: #ef4b50;
-  --accent2: #7b0f17;
-  --text-muted: #b99b9f;
+/* ==============================
+   TEMAS DAS PÁGINAS DE CLUBE
+   ------------------------------
+   Cada página recebe no <body> a classe do tema do clube (.club--<slug>).
+   - Corinthians usa o tema base de base.css (sem regras aqui).
+   - Cruzeiro tem um tema próprio, escrito à mão (final do arquivo).
+   - Os demais usam o tema automático (.auto-theme): basta definir as
+     variáveis de cor em .club--<slug> e o resto é derivado delas.
+============================== */
+
+/* ── Tema automático ─────────────────────────────────────────── */
+.auto-theme {
   background: var(--black);
 }
 
-.club-page .hero {
-  background: linear-gradient(135deg, var(--corinthians-black) 0%, var(--accent2) 54%, var(--black) 100%);
+.auto-theme .hero {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--accent2) 54%, var(--black) 100%);
 }
 
-.club-page .hero__crest {
+.auto-theme .hero__crest {
   filter: none;
 }
 
-.club-page .hero__title .accent {
+.auto-theme .hero__title .accent {
   text-shadow: 0 0 80px color-mix(in srgb, var(--accent) 38%, transparent);
 }
 
-.club-page .stats-bar {
+.auto-theme .stats-bar {
   background: linear-gradient(135deg, var(--accent) 0%, var(--white) 100%);
 }
 
-.club-page .stat__label {
+.auto-theme .stat__label {
   color: rgba(20, 5, 8, 0.72);
 }
 
-.club-page .timeline-section {
-  background: color-mix(in srgb, var(--corinthians-black) 90%, black);
+.auto-theme .timeline-section {
+  background: color-mix(in srgb, var(--surface) 90%, black);
 }
 
-.club-page .idols-section {
+.auto-theme .idols-section {
   background: color-mix(in srgb, var(--black) 85%, var(--accent2));
 }
 
-.club-page .titles-section {
-  background: color-mix(in srgb, var(--corinthians-black) 90%, var(--accent2));
+.auto-theme .titles-section {
+  background: color-mix(in srgb, var(--surface) 90%, var(--accent2));
 }
 
-.club-page .carousel-section {
+.auto-theme .carousel-section {
   background: var(--black);
 }
 
-.club-page .title-card {
+.auto-theme .title-card {
   background: rgba(255, 255, 255, 0.035);
   border-color: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
-.club-page .title-card:hover {
+.auto-theme .title-card:hover {
   background: color-mix(in srgb, var(--accent2) 38%, var(--black));
   border-color: color-mix(in srgb, var(--accent) 65%, transparent);
 }
 
-.club-page .idol-card__photo {
+.auto-theme .idol-card__photo {
   opacity: 0.82;
   filter: none;
 }
 
-.club-page .idol-card:hover .idol-card__photo {
+.auto-theme .idol-card:hover .idol-card__photo {
   opacity: 0.9;
 }
 
-.club-page .idol-card::after {
+.auto-theme .idol-card::after {
   background: linear-gradient(
     to top,
     rgba(0, 0, 0, 0.92) 0%,
@@ -74,115 +77,115 @@
   );
 }
 
-.club-page .idol-card__avatar {
+.auto-theme .idol-card__avatar {
   border-color: color-mix(in srgb, var(--accent) 75%, white);
 }
 
-.club-page .idol-card__badge,
-.club-page .idol-card__quote {
+.auto-theme .idol-card__badge,
+.auto-theme .idol-card__quote {
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
-.club-page .navbar.scrolled {
+.auto-theme .navbar.scrolled {
   background: color-mix(in srgb, var(--black) 94%, transparent);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
-.club-page .navbar__mobile {
+.auto-theme .navbar__mobile {
   background: color-mix(in srgb, var(--black) 96%, transparent);
   border-top-color: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
-.club-page .navbar__mobile-link {
+.auto-theme .navbar__mobile-link {
   border-bottom-color: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
-.club-page .quote-section {
-  background: linear-gradient(135deg, var(--accent2) 0%, var(--corinthians-black) 100%);
+.auto-theme .quote-section {
+  background: linear-gradient(135deg, var(--accent2) 0%, var(--surface) 100%);
 }
 
-.club-page .quote-section::before {
+.auto-theme .quote-section::before {
   color: rgba(0, 0, 0, 0.24);
 }
 
-.club-page .carousel__btn {
+.auto-theme .carousel__btn {
   background: color-mix(in srgb, var(--black) 72%, transparent);
   border-color: color-mix(in srgb, var(--accent) 48%, transparent);
 }
 
-.club-page .carousel__btn:hover {
+.auto-theme .carousel__btn:hover {
   background: color-mix(in srgb, var(--accent) 28%, transparent);
   border-color: var(--accent);
 }
 
-.club-page .footer {
+.auto-theme .footer {
   background: color-mix(in srgb, var(--black) 90%, black);
 }
 
-.club-page .btn-voltar {
+.auto-theme .btn-voltar {
   background: color-mix(in srgb, var(--black) 88%, transparent);
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.club-page .btn-voltar:hover {
+.auto-theme .btn-voltar:hover {
   background: var(--accent);
   color: var(--black);
 }
 
-.club-page .fab-toggle {
+.auto-theme .fab-toggle {
   box-shadow: 0 4px 24px color-mix(in srgb, var(--accent) 38%, transparent);
 }
 
-.club-page .fab-toggle:hover {
+.auto-theme .fab-toggle:hover {
   background: var(--white);
   box-shadow: 0 6px 32px color-mix(in srgb, var(--accent) 46%, transparent);
 }
 
-.club-page .lineup-panel,
-.club-page .stats-panel {
-  background: color-mix(in srgb, var(--corinthians-black) 92%, black);
+.auto-theme .lineup-panel,
+.auto-theme .stats-panel {
+  background: color-mix(in srgb, var(--surface) 92%, black);
   border-color: color-mix(in srgb, var(--accent) 24%, transparent);
 }
 
-.club-page .lineup-panel__header,
-.club-page .stats-panel__tabs {
-  background: color-mix(in srgb, var(--corinthians-black) 92%, black);
+.auto-theme .lineup-panel__header,
+.auto-theme .stats-panel__tabs {
+  background: color-mix(in srgb, var(--surface) 92%, black);
   border-color: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
-.club-page .lineup-panel__close,
-.club-page .lineup-year-btn {
+.auto-theme .lineup-panel__close,
+.auto-theme .lineup-year-btn {
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
-.club-page .lineup-years {
+.auto-theme .lineup-years {
   border-bottom-color: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
-.club-page .lineup-content,
-.club-page .stats-panel__content {
+.auto-theme .lineup-content,
+.auto-theme .stats-panel__content {
   scrollbar-color: color-mix(in srgb, var(--accent) 30%, transparent) transparent;
 }
 
-.club-page .lineup-content::-webkit-scrollbar-thumb,
-.club-page .stats-panel__content::-webkit-scrollbar-thumb {
+.auto-theme .lineup-content::-webkit-scrollbar-thumb,
+.auto-theme .stats-panel__content::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-.club-page .sp-value small {
+.auto-theme .sp-value small {
   color: color-mix(in srgb, var(--accent) 70%, white);
 }
 
-.club-page .sp-bar {
+.auto-theme .sp-bar {
   background: linear-gradient(to right, color-mix(in srgb, var(--accent2) 64%, transparent), var(--accent));
 }
 
+/* ── Paletas do tema automático (uma por clube) ──────────────── */
 .club--sao-paulo {
   --black: #160b10;
   --white: #fff5f6;
-  --corinthians-black: #2a0d16;
-  --corinthians-white: #fff0f2;
+  --surface: #2a0d16;
   --accent: #e34b5b;
   --accent2: #760f1b;
   --text-muted: #c49ca4;
@@ -199,8 +202,7 @@
 .club--vasco {
   --black: #080d12;
   --white: #f5f7fa;
-  --corinthians-black: #111820;
-  --corinthians-white: #f6f8fa;
+  --surface: #111820;
   --accent: #d9e5ee;
   --accent2: #26323c;
   --text-muted: #9eabb5;
@@ -221,8 +223,7 @@
 .club--flamengo {
   --black: #12090c;
   --white: #fff5f5;
-  --corinthians-black: #250b10;
-  --corinthians-white: #fff0f0;
+  --surface: #250b10;
   --accent: #ef4b50;
   --accent2: #7b0f17;
   --text-muted: #b99b9f;
@@ -234,4 +235,191 @@
 
 .club--flamengo .stats-bar {
   background: linear-gradient(135deg, #e63d46 0%, #fff1f1 100%);
+}
+
+/* ── Cruzeiro (tema próprio) ─────────────────────────────────── */
+.club--cruzeiro {
+  --black: #03112e;
+  --white: #f4f8ff;
+  --surface: #061a45;
+  --accent: #9fd3ff;
+  --accent2: #003b91;
+  --text-muted: #a9c3e3;
+  background: #03112e;
+}
+
+.club--cruzeiro .hero {
+  background: linear-gradient(135deg, #001a6e 0%, #003da5 52%, #00123f 100%);
+}
+
+.club--cruzeiro .hero__crest {
+  filter: none;
+}
+
+.club--cruzeiro .hero__title .accent {
+  text-shadow: 0 0 80px rgba(159, 211, 255, 0.35);
+}
+
+.club--cruzeiro .stats-bar {
+  background: linear-gradient(135deg, #72b8f5 0%, #e4f3ff 100%);
+}
+
+.club--cruzeiro .stat__label {
+  color: rgba(3, 17, 46, 0.72);
+}
+
+.club--cruzeiro .timeline-section {
+  background: #061a45;
+}
+
+.club--cruzeiro .idols-section {
+  background: #041535;
+}
+
+.club--cruzeiro .titles-section {
+  background: #06204e;
+}
+
+.club--cruzeiro .carousel-section {
+  background: #03112e;
+}
+
+.club--cruzeiro .title-card {
+  background: #092658;
+  border-color: rgba(159, 211, 255, 0.16);
+}
+
+.club--cruzeiro .title-card:hover {
+  background: #0e3675;
+  border-color: rgba(159, 211, 255, 0.5);
+}
+
+.club--cruzeiro .title-card:active {
+  background: #124083;
+  border-color: rgba(159, 211, 255, 0.38);
+}
+
+.club--cruzeiro .idol-card::after {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+.club--cruzeiro .idol-card__number {
+  color: rgba(190, 225, 255, 0.1);
+}
+
+.club--cruzeiro .idol-card:hover .idol-card__number {
+  color: rgba(190, 225, 255, 0.18);
+}
+
+.club--cruzeiro .idol-card__avatar {
+  border-color: rgba(159, 211, 255, 0.65);
+  background: rgba(0, 25, 75, 0.7);
+}
+
+.club--cruzeiro .idol-card__badge {
+  border-color: rgba(159, 211, 255, 0.38);
+}
+
+.club--cruzeiro .idol-card__quote {
+  border-left-color: rgba(159, 211, 255, 0.45);
+}
+
+.club--cruzeiro .navbar.scrolled {
+  background: rgba(3, 17, 46, 0.95);
+  box-shadow: 0 1px 0 rgba(159, 211, 255, 0.16);
+}
+
+.club--cruzeiro .navbar__mobile {
+  background: rgba(3, 17, 46, 0.98);
+  border-top-color: rgba(159, 211, 255, 0.14);
+}
+
+.club--cruzeiro .navbar__mobile-link {
+  border-bottom-color: rgba(159, 211, 255, 0.1);
+}
+
+.club--cruzeiro .quote-section {
+  background: linear-gradient(135deg, #001a6e 0%, #003da5 60%, #00123f 100%);
+}
+
+.club--cruzeiro .quote-section::before {
+  color: rgba(0, 17, 63, 0.25);
+}
+
+.club--cruzeiro .carousel__btn {
+  background: rgba(3, 17, 46, 0.68);
+  border-color: rgba(159, 211, 255, 0.42);
+}
+
+.club--cruzeiro .carousel__btn:hover {
+  background: rgba(89, 170, 239, 0.28);
+  border-color: var(--accent);
+}
+
+.club--cruzeiro .footer {
+  background: #02102b;
+}
+
+.club--cruzeiro .btn-voltar {
+  background: rgba(3, 17, 46, 0.88);
+  border-color: #9fd3ff;
+  color: #9fd3ff;
+}
+
+.club--cruzeiro .btn-voltar:hover {
+  background: #9fd3ff;
+  color: #03112e;
+}
+
+.club--cruzeiro .fab-toggle {
+  box-shadow: 0 4px 24px rgba(71, 158, 235, 0.35);
+}
+
+.club--cruzeiro .fab-toggle:hover {
+  background: #c7e6ff;
+  box-shadow: 0 6px 32px rgba(71, 158, 235, 0.45);
+}
+
+.club--cruzeiro .lineup-panel,
+.club--cruzeiro .stats-panel {
+  background: #061a45;
+  border-color: rgba(159, 211, 255, 0.2);
+}
+
+.club--cruzeiro .lineup-panel__header,
+.club--cruzeiro .stats-panel__tabs {
+  background: #061a45;
+  border-color: rgba(159, 211, 255, 0.14);
+}
+
+.club--cruzeiro .lineup-panel__close,
+.club--cruzeiro .lineup-year-btn {
+  border-color: rgba(159, 211, 255, 0.35);
+}
+
+.club--cruzeiro .lineup-years {
+  border-bottom-color: rgba(159, 211, 255, 0.14);
+}
+
+.club--cruzeiro .lineup-content,
+.club--cruzeiro .stats-panel__content {
+  scrollbar-color: rgba(159, 211, 255, 0.24) transparent;
+}
+
+.club--cruzeiro .lineup-content::-webkit-scrollbar-thumb,
+.club--cruzeiro .stats-panel__content::-webkit-scrollbar-thumb {
+  background: rgba(159, 211, 255, 0.24);
+}
+
+.club--cruzeiro .sp-value small {
+  color: rgba(159, 211, 255, 0.7);
+}
+
+.club--cruzeiro .sp-bar {
+  background: linear-gradient(to right, rgba(83, 163, 235, 0.48), var(--accent));
 }

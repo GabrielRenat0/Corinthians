@@ -48,7 +48,7 @@ blockquote em {
    FOOTER
 ============================== */
 .footer {
-  background: var(--corinthians-black);
+  background: var(--surface);
   text-align: center;
   padding: 2rem 1.5rem;
   font-size: 0.8rem;
@@ -377,3 +377,19 @@ blockquote em {
 /* Empurra o hero para baixo do navbar */
 .hero { padding-top: 60px; }
 
+
+/* Mensagem quando a página do clube não pode ser montada */
+.club-error {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.club-error a {
+  color: var(--accent);
+}

@@ -1,4 +1,4 @@
-import { titlesData } from '../../data/titles.js';
+import { escapeHtml } from '../utils/html.js';
 
 /**
  * @class TitlesGrid
@@ -7,13 +7,16 @@ import { titlesData } from '../../data/titles.js';
 export class TitlesGrid {
   /**
    * @param {string} gridId - ID do elemento grid no HTML
+   * @param {import('../../data/clubs/index.js').TitleEntry[]} titles - Conquistas do clube
    */
-  constructor(gridId) {
-    this._grid = document.getElementById(gridId);
+  constructor(gridId, titles = []) {
+    this._grid   = document.getElementById(gridId);
+    this._titles = titles;
   }
 
   /** Renderiza os cards e ativa o observer */
   init() {
+    if (!this._grid) return;
     this._render();
     this._observeCards();
   }
@@ -21,15 +24,13 @@ export class TitlesGrid {
   // ── Privado ───────────────────────────────────────────────────────
 
   _render() {
-    if (!this._grid) return;
-
-    titlesData.forEach(t => {
+    this._titles.forEach(t => {
       const card = document.createElement('div');
       card.className = 'title-card';
       card.innerHTML =
-        '<div class="title-card__count">' + t.count + '</div>' +
-        '<div class="title-card__name">'  + t.name  + '</div>' +
-        '<div class="title-card__years">' + t.years + '</div>';
+        '<div class="title-card__count">' + escapeHtml(t.count) + '</div>' +
+        '<div class="title-card__name">'  + escapeHtml(t.name)  + '</div>' +
+        '<div class="title-card__years">' + escapeHtml(t.years) + '</div>';
       this._grid.appendChild(card);
     });
   }

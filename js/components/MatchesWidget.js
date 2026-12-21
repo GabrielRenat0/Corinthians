@@ -1,14 +1,20 @@
+import { escapeHtml } from '../utils/html.js';
+
 /**
  * @class MatchesWidget
  * @classdesc Central de Jogos do Brasileirão: exibe últimos resultados com placares e datas,
- * e próximos confrontos com horários.
+ * e próximos confrontos com horários. Jogos de clubes com página ficam destacados.
  */
-
-import { leagueData } from '../../data/league-data.js';
-
 export class MatchesWidget {
-  constructor(containerId) {
+  /**
+   * @param {string}   containerId - ID do container no HTML
+   * @param {Object}   data        - Conteúdo de data/league-data.js
+   * @param {string[]} featuredIds - IDs dos clubes destacados (os que têm página)
+   */
+  constructor(containerId, data = {}, featuredIds = []) {
     this._container = document.getElementById(containerId);
+    this._data      = data;
+    this._featured  = new Set(featuredIds);
     this._activeTab = 'recent'; // 'recent' | 'next'
   }
 
@@ -17,6 +23,8 @@ export class MatchesWidget {
     this._render();
     this._bindEvents();
   }
+
+  // ── Privado ───────────────────────────────────────────────────────
 
   _bindEvents() {
     const tabRecent = this._container.querySelector('#tabRecentMatches');
@@ -38,44 +46,38 @@ export class MatchesWidget {
   }
 
   _render() {
+    const data = this._data;
     const isRecent = this._activeTab === 'recent';
-    const matches = isRecent ? (leagueData.recentMatches || []) : (leagueData.nextMatches || []);
-    const seasonOver = !leagueData.nextRound;
+    const matches = isRecent ? (data.recentMatches || []) : (data.nextMatches || []);
+    const seasonOver = !data.nextRound;
     const emptyMessage = !isRecent && seasonOver
       ? 'Temporada encerrada — não há próximos jogos.'
       : 'Nenhuma partida encontrada.';
 
     const matchesHTML = matches.map(m => {
-      const isCorinthians = m.homeTeam.id === 'corinthians' || m.awayTeam.id === 'corinthians';
-      const isCruzeiro = m.homeTeam.id === 'cruzeiro' || m.awayTeam.id === 'cruzeiro';
-      const isSpecial = isCorinthians || isCruzeiro;
+      const homeFeatured = this._featured.has(m.homeTeam.id);
+      const awayFeatured = this._featured.has(m.awayTeam.id);
 
       const hasScore = m.score.home !== null && m.score.away !== null;
       const scoreBadge = hasScore
-        ? `<span class="match-score">${m.score.home} <span>×</span> ${m.score.away}</span>`
+        ? `<span class="match-score">${escapeHtml(m.score.home)} <span>×</span> ${escapeHtml(m.score.away)}</span>`
         : `<span class="match-vs">vs</span>`;
 
       return `
-        <div class="match-card ${isSpecial ? 'match-card--highlight' : ''}">
+        <div class="match-card ${homeFeatured || awayFeatured ? 'match-card--highlight' : ''}">
           <div class="match-card__header">
-            <span class="match-date">📅 ${m.weekday ? `${m.weekday}, ` : ''}${m.date}</span>
-            <span class="match-time">${hasScore ? 'Encerrado' : `⏰ ${m.time}`}</span>
+            <span class="match-date">📅 ${m.weekday ? `${escapeHtml(m.weekday)}, ` : ''}${escapeHtml(m.date)}</span>
+            <span class="match-time">${hasScore ? 'Encerrado' : `⏰ ${escapeHtml(m.time)}`}</span>
           </div>
 
           <div class="match-card__teams">
-            <div class="match-team match-team--home ${isCorinthians && m.homeTeam.id === 'corinthians' ? 'match-team--cor' : ''}">
-              ${m.homeTeam.crest ? `<img src="${m.homeTeam.crest}" alt="${m.homeTeam.name}" class="match-team__crest" />` : ''}
-              <span class="match-team__name" title="${m.homeTeam.name}">${m.homeTeam.name}</span>
-            </div>
+            ${this._team(m.homeTeam, 'home', homeFeatured)}
 
             <div class="match-center">
               ${scoreBadge}
             </div>
 
-            <div class="match-team match-team--away ${isCorinthians && m.awayTeam.id === 'corinthians' ? 'match-team--cor' : ''}">
-              ${m.awayTeam.crest ? `<img src="${m.awayTeam.crest}" alt="${m.awayTeam.name}" class="match-team__crest" />` : ''}
-              <span class="match-team__name" title="${m.awayTeam.name}">${m.awayTeam.name}</span>
-            </div>
+            ${this._team(m.awayTeam, 'away', awayFeatured)}
           </div>
         </div>
       `;
@@ -93,10 +95,10 @@ export class MatchesWidget {
 
         <div class="matches-nav-tabs">
           <button id="tabRecentMatches" class="matches-tab-btn ${isRecent ? 'is-active' : ''}">
-            Últimos (${leagueData.round}ª Rodada)
+            Últimos (${escapeHtml(data.round)}ª Rodada)
           </button>
           <button id="tabNextMatches" class="matches-tab-btn ${!isRecent ? 'is-active' : ''}">
-            ${leagueData.nextRound ? `Próximos (${leagueData.nextRound}ª Rodada)` : 'Próximos'}
+            ${data.nextRound ? `Próximos (${escapeHtml(data.nextRound)}ª Rodada)` : 'Próximos'}
           </button>
         </div>
 
@@ -106,5 +108,20 @@ export class MatchesWidget {
       </div>
     `;
   }
-}
 
+  /**
+   * Monta o bloco de um time (escudo + nome).
+   * @param {{name: string, crest?: string}} team
+   * @param {'home'|'away'} side
+   * @param {boolean} featured - Se o clube tem página (nome em destaque)
+   * @returns {string}
+   */
+  _team(team, side, featured) {
+    const name = escapeHtml(team.name);
+    return `
+            <div class="match-team match-team--${side} ${featured ? 'match-team--featured' : ''}">
+              ${team.crest ? `<img src="${escapeHtml(team.crest)}" alt="${name}" class="match-team__crest" />` : ''}
+              <span class="match-team__name" title="${name}">${name}</span>
+            </div>`;
+  }
+}

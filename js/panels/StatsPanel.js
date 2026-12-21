@@ -1,5 +1,5 @@
 import { Panel }     from './Panel.js';
-import { statsData } from '../../data/stats.js';
+import { escapeHtml } from '../utils/html.js';
 
 /**
  * @class StatsPanel
@@ -9,11 +9,13 @@ import { statsData } from '../../data/stats.js';
 export class StatsPanel extends Panel {
   /**
    * @param {string} overlayId - ID do overlay compartilhado
+   * @param {Object<string, import('../../data/clubs/index.js').StatCategory>} stats - Rankings por aba
    */
-  constructor(overlayId) {
+  constructor(overlayId, stats = {}) {
     super('statsPanel', 'statsFab', 'statsClose', overlayId);
 
     // Estado interno encapsulado
+    this._stats     = stats;
     this._activeTab = 'scorers';
 
     // Elementos internos do painel
@@ -52,7 +54,7 @@ export class StatsPanel extends Panel {
   _renderTab(tabKey) {
     if (!this._content) return;
 
-    const data = statsData[tabKey];
+    const data = this._stats[tabKey];
 
     if (!data || !data.items || data.items.length === 0) {
       this._content.innerHTML = '<p class="sp-empty">Estatística ainda não disponível para este clube.</p>';
@@ -72,10 +74,10 @@ export class StatsPanel extends Panel {
         '<div class="sp-item">' +
           '<div class="sp-item__top">' +
             '<span class="sp-rank">' + medal + '</span>' +
-            '<span class="sp-name">' + item.name + '</span>' +
-            '<span class="sp-value">' + item.value + ' <small>' + data.unit + '</small></span>' +
+            '<span class="sp-name">' + escapeHtml(item.name) + '</span>' +
+            '<span class="sp-value">' + escapeHtml(item.value) + ' <small>' + escapeHtml(data.unit) + '</small></span>' +
           '</div>' +
-          '<div class="sp-item__detail">' + item.detail + '</div>' +
+          '<div class="sp-item__detail">' + escapeHtml(item.detail) + '</div>' +
           '<div class="sp-bar-wrap"><div class="sp-bar" style="width:' + pct + '%"></div></div>' +
         '</div>'
       );
@@ -83,10 +85,10 @@ export class StatsPanel extends Panel {
 
     this._content.innerHTML =
       '<div class="sp-header">' +
-        '<span class="sp-icon">' + data.icon + '</span>' +
+        '<span class="sp-icon">' + escapeHtml(data.icon) + '</span>' +
         '<div>' +
-          '<h3 class="sp-title">' + data.title + '</h3>' +
-          '<p class="sp-sub">' + data.subtitle + '</p>' +
+          '<h3 class="sp-title">' + escapeHtml(data.title) + '</h3>' +
+          '<p class="sp-sub">' + escapeHtml(data.subtitle) + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="sp-list">' + itemsHTML + '</div>';

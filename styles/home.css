@@ -793,7 +793,7 @@ body {
   text-overflow: ellipsis;
 }
 
-.match-team--cor .match-team__name {
+.match-team--featured .match-team__name {
   font-weight: 700;
   color: #fff;
 }

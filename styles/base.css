@@ -6,8 +6,7 @@
 :root {
   --black: #0a0a0a;
   --white: #f5f2ed;
-  --corinthians-black: #111111;
-  --corinthians-white: #f0ede8;
+  --surface: #111111;
   --accent: #c8a96e;
   --accent2: #8b1a1a;
   --text-muted: #888;
@@ -38,7 +37,7 @@ body {
   /* 100dvh usa a altura real em mobile (sem a barra do browser) */
   min-height: 100dvh;
   min-height: 100vh; /* fallback */
-  background: var(--corinthians-black);
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -360,7 +359,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: var(--corinthians-black);
+  background: var(--surface);
   border: 1px solid var(--accent);
   color: var(--accent);
   font-family: var(--ff-display);
@@ -471,8 +470,4 @@ body {
 .btn-voltar:hover {
   background: #c9a84c;
   color: #000;
-}
-
-.quote-section--cruzeiro {
-  background: linear-gradient(135deg, #001a6e 0%, #003DA5 60%, #000d40 100%);
 }

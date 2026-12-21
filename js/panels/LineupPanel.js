@@ -1,5 +1,5 @@
 import { Panel }      from './Panel.js';
-import { lineupData } from '../../data/lineups.js';
+import { escapeHtml } from '../utils/html.js';
 
 /**
  * @class LineupPanel
@@ -9,15 +9,18 @@ import { lineupData } from '../../data/lineups.js';
 export class LineupPanel extends Panel {
   /**
    * @param {string} overlayId - ID do overlay compartilhado
+   * @param {Object<number, import('../../data/clubs/index.js').LineupEntry>} lineups - Escalações por ano
+   * @param {number} [featuredYear] - Ano aberto por padrão (padrão: o mais recente)
    */
-  constructor(overlayId) {
+  constructor(overlayId, lineups = {}, featuredYear) {
     // Chama o construtor da classe pai (Panel)
     super('lineupPanel', 'lineupFab', 'lineupClose', overlayId);
 
     // Estado interno encapsulado
-    this._years = Object.keys(lineupData).map(Number).sort((a, b) => a - b);
-    this._activeYear = this._years.includes(2012)
-      ? 2012
+    this._lineups = lineups;
+    this._years   = Object.keys(lineups).map(Number).sort((a, b) => a - b);
+    this._activeYear = this._years.includes(featuredYear)
+      ? featuredYear
       : this._years[this._years.length - 1];
 
     // Referências aos elementos internos do painel
@@ -33,6 +36,10 @@ export class LineupPanel extends Panel {
 
   /** Renderiza o seletor de anos e a escalação inicial */
   render() {
+    if (this._years.length === 0) {
+      if (this._metaEl) this._metaEl.innerHTML = '<p class="lp-context">Escalações ainda não disponíveis para este clube.</p>';
+      return;
+    }
     this._renderYearButtons();
     this._renderLineup(this._activeYear);
   }
@@ -77,7 +84,7 @@ export class LineupPanel extends Panel {
    * @param {number} year
    */
   _renderLineup(year) {
-    const data = lineupData[year];
+    const data = this._lineups[year];
     if (!data) return;
 
     this._renderMeta(data);
@@ -92,9 +99,9 @@ export class LineupPanel extends Panel {
   _renderMeta(data) {
     if (!this._metaEl) return;
     this._metaEl.innerHTML =
-      '<h3 class="lp-title">' + data.title + '</h3>' +
-      '<p class="lp-coach">' + data.coach + ' &nbsp;·&nbsp; <span>' + data.formation + '</span></p>' +
-      '<p class="lp-context">' + data.context + '</p>';
+      '<h3 class="lp-title">' + escapeHtml(data.title) + '</h3>' +
+      '<p class="lp-coach">' + escapeHtml(data.coach) + ' &nbsp;·&nbsp; <span>' + escapeHtml(data.formation) + '</span></p>' +
+      '<p class="lp-context">' + escapeHtml(data.context) + '</p>';
   }
 
   /**
@@ -103,7 +110,7 @@ export class LineupPanel extends Panel {
    * exibir o ataque no topo do campo (visualmente mais natural).
    * @param {string[][]} rows
    */
-  _renderField(rows) {
+  _renderField(rows = []) {
     if (!this._fieldEl) return;
     this._fieldEl.innerHTML = '';
 
@@ -117,8 +124,8 @@ export class LineupPanel extends Panel {
         const player   = document.createElement('div');
         player.className = 'lp-player';
         player.innerHTML =
-          '<div class="lp-player__circle">' + initials + '</div>' +
-          '<span class="lp-player__name">' + name + '</span>';
+          '<div class="lp-player__circle">' + escapeHtml(initials) + '</div>' +
+          '<span class="lp-player__name">' + escapeHtml(name) + '</span>';
         rowEl.appendChild(player);
       });
 
@@ -130,9 +137,9 @@ export class LineupPanel extends Panel {
    * Renderiza a lista do banco de reservas
    * @param {string[]} bench
    */
-  _renderBench(bench) {
+  _renderBench(bench = []) {
     if (!this._benchEl) return;
-    const players = bench.map(n => '<span class="lp-bench-player">' + n + '</span>').join('');
+    const players = bench.map(n => '<span class="lp-bench-player">' + escapeHtml(n) + '</span>').join('');
     this._benchEl.innerHTML =
       '<p class="lp-bench-title">Banco de reservas</p>' +
       '<div class="lp-bench-list">' + players + '</div>';

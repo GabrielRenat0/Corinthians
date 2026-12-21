@@ -1,19 +1,22 @@
-import { timelineData } from '../../data/timeline.js';
+import { escapeHtml } from '../utils/html.js';
 
 /**
  * @class Timeline
- * @classdesc Renderiza e anima a linha do tempo histórica do Corinthians.
+ * @classdesc Renderiza e anima a linha do tempo histórica de um clube.
  */
 export class Timeline {
   /**
    * @param {string} containerId - ID do container no HTML
+   * @param {import('../../data/clubs/index.js').TimelineEntry[]} items - Momentos da linha do tempo
    */
-  constructor(containerId) {
+  constructor(containerId, items = []) {
     this._container = document.getElementById(containerId);
+    this._items     = items;
   }
 
   /** Renderiza os itens e ativa o observer de animação */
   init() {
+    if (!this._container) return;
     this._render();
     this._observeItems();
   }
@@ -22,16 +25,14 @@ export class Timeline {
 
   /** Cria e insere os elementos da timeline no DOM */
   _render() {
-    if (!this._container) return;
-
-    timelineData.forEach(item => {
+    this._items.forEach(item => {
       const el = document.createElement('div');
       el.className = 'timeline-item';
       el.innerHTML =
         '<div class="item-content">' +
-          '<div class="item-year">'  + item.year  + '</div>' +
-          '<div class="item-title">' + item.title + '</div>' +
-          '<p class="item-text">'    + item.text  + '</p>'  +
+          '<div class="item-year">'  + escapeHtml(item.year)  + '</div>' +
+          '<div class="item-title">' + escapeHtml(item.title) + '</div>' +
+          '<p class="item-text">'    + escapeHtml(item.text)  + '</p>'  +
         '</div>' +
         '<div class="item-dot"><span></span></div>' +
         '<div class="item-empty"></div>';

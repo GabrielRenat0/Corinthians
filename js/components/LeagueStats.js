@@ -1,77 +1,53 @@
+import { escapeHtml } from '../utils/html.js';
+
 /**
  * @class LeagueStats
  * @classdesc Renderiza o painel de estatísticas do Brasileirão (artilharia, assistências, ataques e defesas).
  */
-
-import { leagueData } from '../../data/league-data.js';
-
 export class LeagueStats {
-  constructor(containerId) {
+  /**
+   * @param {string} containerId - ID do container no HTML
+   * @param {Object} data - Conteúdo de data/league-data.js
+   */
+  constructor(containerId, data = {}) {
     this._container = document.getElementById(containerId);
+    this._data      = data;
   }
 
   init() {
     if (!this._container) return;
-    this._render(leagueData);
+    this._render(this._data);
   }
 
+  // ── Privado ───────────────────────────────────────────────────────
+
   _render(data) {
-    const scorers = data.scorers || [];
-    const assists = data.assists || [];
+    const scorers  = data.scorers || [];
+    const assists  = data.assists || [];
     const defenses = data.bestDefenses || [];
-    const attacks = data.bestAttacks || [];
+    const attacks  = data.bestAttacks || [];
 
     const topScorer = scorers[0] || {};
-    const topAssist = assists[0] || {};
-    const bestDefense = defenses[0] || {};
 
-    const scorersHTML = scorers.slice(0, 5).map((s, idx) => `
-      <div class="stat-player-row">
-        <span class="stat-player-rank">${idx + 1}</span>
-        ${s.crest ? `<img src="${s.crest}" alt="${s.team}" class="stat-team-crest" />` : ''}
-        <div class="stat-player-info">
-          <span class="stat-player-name">${s.player}</span>
-          <span class="stat-player-team">${s.team} · ${s.playedMatches}j</span>
-        </div>
-        <span class="stat-player-metric"><strong>${s.goals}</strong> <em>gols</em></span>
-      </div>
-    `).join('');
+    const scorersHTML = scorers.slice(0, 5).map((s, idx) => this._row({
+      rank: idx + 1, crest: s.crest, crestAlt: s.team, name: s.player,
+      detail: `${s.team} · ${s.playedMatches}j`, value: s.goals, unit: 'gols',
+    })).join('');
 
-    const assistsHTML = assists.slice(0, 5).map((s, idx) => `
-      <div class="stat-player-row">
-        <span class="stat-player-rank">${idx + 1}</span>
-        ${s.crest ? `<img src="${s.crest}" alt="${s.team}" class="stat-team-crest" />` : ''}
-        <div class="stat-player-info">
-          <span class="stat-player-name">${s.player}</span>
-          <span class="stat-player-team">${s.team}</span>
-        </div>
-        <span class="stat-player-metric"><strong>${s.assists}</strong> <em>ast</em></span>
-      </div>
-    `).join('');
+    const assistsHTML = assists.slice(0, 5).map((s, idx) => this._row({
+      rank: idx + 1, crest: s.crest, crestAlt: s.team, name: s.player,
+      detail: s.team, value: s.assists, unit: 'ast',
+    })).join('');
 
-    const attackHTML = attacks.slice(0, 4).map((a, idx) => `
-      <div class="stat-player-row">
-        <span class="stat-player-rank">${idx + 1}</span>
-        ${a.crest ? `<img src="${a.crest}" alt="${a.name}" class="stat-team-crest" />` : ''}
-        <div class="stat-player-info">
-          <span class="stat-player-name">${a.name}</span>
-          <span class="stat-player-team">${a.played} jogos · média ${a.average}</span>
-        </div>
-        <span class="stat-player-metric"><strong>${a.gf}</strong> <em>gols</em></span>
-      </div>
-    `).join('');
+    const attackHTML = attacks.slice(0, 4).map((a, idx) => this._row({
+      rank: idx + 1, crest: a.crest, crestAlt: a.name, name: a.name,
+      detail: `${a.played} jogos · média ${a.average}`, value: a.gf, unit: 'gols',
+    })).join('');
 
-    const defenseHTML = defenses.slice(0, 4).map((d, idx) => `
-      <div class="stat-player-row">
-        <span class="stat-player-rank">${idx + 1}</span>
-        ${d.crest ? `<img src="${d.crest}" alt="${d.name}" class="stat-team-crest" />` : ''}
-        <div class="stat-player-info">
-          <span class="stat-player-name">${d.name}</span>
-          <span class="stat-player-team">${d.played} jogos · média ${d.average}</span>
-        </div>
-        <span class="stat-player-metric"><strong>${d.ga}</strong> <em>gols</em></span>
-      </div>
-    `).join('');
+    const defenseHTML = defenses.slice(0, 4).map((d, idx) => this._row({
+      rank: idx + 1, crest: d.crest, crestAlt: d.name, name: d.name,
+      detail: `${d.played} jogos · média ${d.average}`, value: d.ga, unit: 'gols',
+    })).join('');
 
     this._container.innerHTML = `
       <div class="sidebar-card">
@@ -85,15 +61,15 @@ export class LeagueStats {
 
         <div class="stat-highlight-card">
           <div class="stat-highlight-crest">
-            ${topScorer.crest ? `<img src="${topScorer.crest}" alt="${topScorer.team}" />` : ''}
+            ${topScorer.crest ? `<img src="${escapeHtml(topScorer.crest)}" alt="${escapeHtml(topScorer.team)}" />` : ''}
           </div>
           <div class="stat-highlight-info">
             <span class="stat-highlight-label">LÍDER DE GOLS</span>
-            <strong class="stat-highlight-name">${topScorer.player || '—'}</strong>
-            <span class="stat-highlight-team">${topScorer.team || '—'}</span>
+            <strong class="stat-highlight-name">${escapeHtml(topScorer.player || '—')}</strong>
+            <span class="stat-highlight-team">${escapeHtml(topScorer.team || '—')}</span>
           </div>
           <div class="stat-highlight-num">
-            <span>${topScorer.goals || 0}</span>
+            <span>${escapeHtml(topScorer.goals || 0)}</span>
             <small>gols</small>
           </div>
         </div>
@@ -146,5 +122,23 @@ export class LeagueStats {
       </div>
     `;
   }
-}
 
+  /**
+   * Monta uma linha de ranking (jogador ou clube).
+   * @param {{rank: number, crest?: string, crestAlt: string, name: string, detail: string, value: number, unit: string}} row
+   * @returns {string}
+   */
+  _row({ rank, crest, crestAlt, name, detail, value, unit }) {
+    return `
+      <div class="stat-player-row">
+        <span class="stat-player-rank">${rank}</span>
+        ${crest ? `<img src="${escapeHtml(crest)}" alt="${escapeHtml(crestAlt)}" class="stat-team-crest" />` : ''}
+        <div class="stat-player-info">
+          <span class="stat-player-name">${escapeHtml(name)}</span>
+          <span class="stat-player-team">${escapeHtml(detail)}</span>
+        </div>
+        <span class="stat-player-metric"><strong>${escapeHtml(value)}</strong> <em>${unit}</em></span>
+      </div>
+    `;
+  }
+}

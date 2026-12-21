@@ -1,4 +1,4 @@
-import { carouselData } from '../../data/carousel.js';
+import { escapeHtml } from '../utils/html.js';
 
 /**
  * @class Carousel
@@ -11,13 +11,15 @@ export class Carousel {
    * @param {string} prevId   - ID do botão "anterior"
    * @param {string} nextId   - ID do botão "próximo"
    * @param {string} wrapperId- ID do wrapper externo (para keydown)
+   * @param {import('../../data/clubs/index.js').SlideEntry[]} items - Momentos exibidos
    */
-  constructor(trackId, dotsId, prevId, nextId, wrapperId) {
+  constructor(trackId, dotsId, prevId, nextId, wrapperId, items = []) {
     this._track   = document.getElementById(trackId);
     this._dotsEl  = document.getElementById(dotsId);
     this._prevBtn = document.getElementById(prevId);
     this._nextBtn = document.getElementById(nextId);
     this._wrapper = document.getElementById(wrapperId);
+    this._items   = items;
 
     this._current = 0;
     this._startX  = 0;
@@ -28,6 +30,12 @@ export class Carousel {
 
   /** Renderiza slides, ativa controles e inicia autoplay */
   init() {
+    if (!this._track || this._items.length === 0) {
+      // Sem momentos cadastrados: esconde o carrossel em vez de quebrar a página
+      if (this._wrapper) this._wrapper.hidden = true;
+      return;
+    }
+
     this._render();
     this._bindControls();
     this._bindTouch();
@@ -43,20 +51,20 @@ export class Carousel {
 
   /** Cria slides e dots no DOM */
   _render() {
-    carouselData.forEach((item, i) => {
+    this._items.forEach((item, i) => {
       // Slide
       const slide = document.createElement('div');
       slide.className = 'carousel__slide';
       slide.setAttribute('aria-hidden', i !== 0);
       slide.innerHTML =
         '<div class="carousel__img-wrap">' +
-          '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" draggable="false"/>' +
+          '<img src="' + escapeHtml(item.img) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" draggable="false"/>' +
           '<div class="carousel__overlay"></div>' +
         '</div>' +
         '<div class="carousel__caption">' +
-          '<span class="carousel__year">'  + item.year    + '</span>' +
-          '<h3 class="carousel__title">'   + item.title   + '</h3>' +
-          '<p class="carousel__text">'     + item.caption + '</p>'  +
+          '<span class="carousel__year">'  + escapeHtml(item.year)    + '</span>' +
+          '<h3 class="carousel__title">'   + escapeHtml(item.title)   + '</h3>' +
+          '<p class="carousel__text">'     + escapeHtml(item.caption) + '</p>'  +
         '</div>';
       this._track.appendChild(slide);
       this._slides.push(slide);
@@ -66,7 +74,7 @@ export class Carousel {
       dot.className = 'carousel__dot' + (i === 0 ? ' active' : '');
       dot.setAttribute('aria-label', 'Slide ' + (i + 1));
       dot.addEventListener('click', () => this._goTo(i));
-      this._dotsEl.appendChild(dot);
+      this._dotsEl?.appendChild(dot);
       this._dots.push(dot);
     });
   }
@@ -77,6 +85,7 @@ export class Carousel {
    */
   _goTo(index) {
     const total = this._slides.length;
+    if (total === 0) return;
 
     this._slides[this._current].classList.remove('active');
     this._slides[this._current].setAttribute('aria-hidden', 'true');

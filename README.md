@@ -37,7 +37,7 @@ Cada página de clube apresenta:
 - citação temática e rodapé;
 - menu flutuante com escalações históricas e estatísticas do clube.
 
-As páginas têm temas visuais próprios, respeitando as cores de cada clube. As três páginas mais recentes compartilham uma base dinâmica em `js/club-page.js`, enquanto seus conteúdos ficam centralizados em `data/club-pages.js`.
+As páginas têm temas visuais próprios, respeitando as cores de cada clube. Todas compartilham o mesmo código: cada arquivo HTML é só uma casca com `<div id="clubApp" data-club="<slug>">`, e o `js/club-page.js` monta a página a partir dos dados do clube em `data/clubs/<slug>.js`.
 
 As páginas de São Paulo, Vasco e Flamengo estão na versão 1 (v1). Elas já possuem a estrutura e as funcionalidades principais, mas ainda receberão atualizações de textos, fotos, estatísticas e escalações históricas.
 
@@ -60,6 +60,15 @@ O script atualiza:
 - `data/standings.js` — classificação e escudos;
 - `data/league-data.js` — artilharia, assistências, ataques, defesas e partidas.
 
+## Como adicionar um clube
+
+1. Crie `data/clubs/<slug>.js` seguindo o formato `ClubData`, documentado em `data/clubs/index.js`. O `<slug>` deve ser igual ao `id` do clube em `data/clubs-meta.js` (ex.: `palmeiras`).
+2. Acrescente o slug em `CLUB_SLUGS`, no mesmo `data/clubs/index.js`. A tabela e a central de jogos da home passam a linkar e destacar o clube automaticamente.
+3. Crie `<slug>.html` copiando a casca de outro clube (ex.: `flamengo.html`): troque o `<title>`, o `data-club` e a classe do `<body>`.
+4. Defina as cores em `styles/club-themes.css`. O caminho mais simples é usar o tema automático: `<body class="auto-theme club--<slug>">` e uma regra `.club--<slug>` com as variáveis `--black`, `--white`, `--surface`, `--accent`, `--accent2` e `--text-muted`.
+
+Nos dados do clube, só `subtitle` e `quote` aceitam HTML (como `<br>` e `<em>`); os demais campos são exibidos como texto.
+
 ## Como executar
 
 O projeto não possui etapa de build. Para executá-lo localmente, abra `index.html` com uma extensão como Live Server no VS Code ou use um servidor HTTP simples:
@@ -80,11 +89,18 @@ Depois, acesse o endereço informado pelo servidor no navegador.
 ├── sao-paulo.html             # Página histórica do São Paulo
 ├── vasco.html                 # Página histórica do Vasco
 ├── flamengo.html              # Página histórica do Flamengo
-├── data/                      # Dados da tabela, clubes e conteúdo histórico
+├── data/
+│   ├── clubs/                 # Conteúdo histórico, um arquivo por clube (+ index.js)
+│   ├── clubs-meta.js          # Nomes e cores dos 20 clubes (usado pelo script)
+│   ├── standings.js           # Classificação (gerado pelo script)
+│   └── league-data.js         # Estatísticas e partidas (gerado pelo script)
 ├── js/
+│   ├── club-page.js           # Monta qualquer página de clube
+│   ├── main-home.js           # Ponto de entrada da home
 │   ├── components/            # Componentes reutilizáveis da interface
 │   ├── panels/                # Painéis de escalações e estatísticas
-│   └── services/              # Serviços de dados e integração com API
+│   ├── services/              # Acesso aos dados da tabela
+│   └── utils/                 # Funções auxiliares (ex.: escape de HTML)
 ├── scripts/                   # Scripts de sincronização
 └── styles/                    # Estilos globais, home e temas dos clubes
 ```
@@ -94,7 +110,7 @@ Depois, acesse o endereço informado pelo servidor no navegador.
 - HTML5;
 - CSS3, com layout responsivo e temas por página;
 - JavaScript moderno com módulos ES;
-- `fetch` para integração com a API;
+- Node.js no script que sincroniza os dados com a API;
 - Intersection Observer e animações CSS para a experiência de navegação.
 
 ## Objetivo

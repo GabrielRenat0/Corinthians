@@ -28,6 +28,7 @@ export class Panel {
 
   /** Abre o painel */
   open() {
+    if (!this._panel) return;
     this._panel.classList.add('open');
     this._overlay?.classList.add('open');
     this._panel.setAttribute('aria-hidden', 'false');
@@ -36,6 +37,7 @@ export class Panel {
 
   /** Fecha o painel */
   close() {
+    if (!this._panel) return;
     this._panel.classList.remove('open');
     this._overlay?.classList.remove('open');
     this._panel.setAttribute('aria-hidden', 'true');
@@ -44,7 +46,7 @@ export class Panel {
 
   /** Retorna se o painel está aberto */
   get isOpen() {
-    return this._panel.classList.contains('open');
+    return this._panel?.classList.contains('open') ?? false;
   }
 
   // ── Método abstrato (deve ser sobrescrito pela subclasse) ──────────

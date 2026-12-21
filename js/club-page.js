@@ -1,3 +1,11 @@
+/**
+ * @fileoverview Ponto de entrada único das páginas de clube.
+ *
+ * Cada página HTML é só uma casca com `<div id="clubApp" data-club="<slug>">`.
+ * Este módulo carrega os dados do clube (data/clubs/<slug>.js), monta a página
+ * e entrega os dados para cada componente.
+ */
+
 import { Navbar }      from './components/Navbar.js';
 import { Timeline }    from './components/Timeline.js';
 import { TitlesGrid }  from './components/TitlesGrid.js';
@@ -7,54 +15,45 @@ import { StatCounter } from './components/StatCounter.js';
 import { FabMenu }     from './components/FabMenu.js';
 import { LineupPanel } from './panels/LineupPanel.js';
 import { StatsPanel }  from './panels/StatsPanel.js';
+import { escapeHtml }  from './utils/html.js';
 
-import { clubPages }   from '../data/club-pages.js';
-import { timelineData } from '../data/timeline.js';
-import { titlesData }  from '../data/titles.js';
-import { carouselData } from '../data/carousel.js';
-import { idolsData }   from '../data/idols.js';
-import { lineupData }  from '../data/lineups.js';
-import { statsData }   from '../data/stats.js';
+import { loadClub }    from '../data/clubs/index.js';
 
-const slug = window.clubSlug;
-const club = clubPages[slug];
+const NAV_LINKS = [
+  ['#hero',     'Início'],
+  ['#timeline', 'História'],
+  ['#idols',    'Ídolos'],
+  ['#titles',   'Conquistas'],
+  ['#moments',  'Momentos'],
+];
 
-function replaceArray(target, values) {
-  target.splice(0, target.length, ...values);
-}
-
-function replaceObject(target, values) {
-  Object.keys(target).forEach(key => delete target[key]);
-  Object.assign(target, values);
-}
-
+/**
+ * Gera o HTML da página. Os campos `subtitle` e `quote` aceitam HTML
+ * (ex.: <br>, <em>); todos os outros são escapados.
+ * @param {import('../data/clubs/index.js').ClubData} data
+ * @returns {string}
+ */
 function renderClubShell(data) {
+  const name      = escapeHtml(data.name);
+  const shortName = escapeHtml(data.shortName);
   const heroLines = data.heroLines || [data.shortName, 'História'];
+  const navLinks  = cls => NAV_LINKS
+    .map(([href, label]) => `<a href="${href}" class="${cls}">${label}</a>`)
+    .join('\n          ');
 
-  document.title = `${data.name} — História`;
-  document.body.className = `club-page ${data.theme}`;
-
-  document.getElementById('clubApp').innerHTML = `
+  return `
     <nav class="navbar" id="navbar">
       <div class="navbar__inner">
-        <span class="navbar__brand">${data.shortName}</span>
+        <span class="navbar__brand">${shortName}</span>
         <div class="navbar__links">
-          <a href="#hero" class="navbar__link">Início</a>
-          <a href="#timeline" class="navbar__link">História</a>
-          <a href="#idols" class="navbar__link">Ídolos</a>
-          <a href="#titles" class="navbar__link">Conquistas</a>
-          <a href="#moments" class="navbar__link">Momentos</a>
+          ${navLinks('navbar__link')}
         </div>
         <button class="navbar__burger" id="navBurger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
       </div>
       <div class="navbar__mobile" id="navMobile">
-        <a href="#hero" class="navbar__mobile-link">Início</a>
-        <a href="#timeline" class="navbar__mobile-link">História</a>
-        <a href="#idols" class="navbar__mobile-link">Ídolos</a>
-        <a href="#titles" class="navbar__mobile-link">Conquistas</a>
-        <a href="#moments" class="navbar__mobile-link">Momentos</a>
+          ${navLinks('navbar__mobile-link')}
       </div>
     </nav>
 
@@ -62,24 +61,24 @@ function renderClubShell(data) {
       <div class="hero__grain"></div>
       <div class="hero__stripes"></div>
       <div class="hero__content">
-        <p class="hero__eyebrow">${data.founded}</p>
+        <p class="hero__eyebrow">${escapeHtml(data.founded)}</p>
         <h1 class="hero__title">
-          ${heroLines.map((line, index) => `<span class="${index === 1 ? 'accent' : ''}">${line}</span>`).join('')}
+          ${heroLines.map((line, index) => `<span class="${index === 1 ? 'accent' : ''}">${escapeHtml(line)}</span>`).join('')}
         </h1>
         <p class="hero__sub">${data.subtitle}</p>
         <button class="hero__cta" id="heroCta">Explorar história</button>
       </div>
       <div class="hero__badge">
-        <img class="hero__crest" src="${data.crest}" alt="Escudo do ${data.shortName}" />
+        <img class="hero__crest" src="${escapeHtml(data.crest)}" alt="Escudo do ${name}" />
       </div>
       <div class="scroll-hint"><span>↓</span></div>
     </header>
 
     <section class="stats-bar">
       ${data.heroStats.map((stat, index) => `
-        <div class="stat" data-target="${stat.target}">
+        <div class="stat" data-target="${escapeHtml(stat.target)}">
           <span class="stat__num" id="s${index + 1}">0</span>
-          <span class="stat__label">${stat.label}</span>
+          <span class="stat__label">${escapeHtml(stat.label)}</span>
         </div>
       `).join('')}
     </section>
@@ -87,7 +86,7 @@ function renderClubShell(data) {
     <main class="timeline-section" id="timeline">
       <div class="section-header">
         <h2>A <em>linha do tempo</em></h2>
-        <p>${data.timelineIntro}</p>
+        <p>${escapeHtml(data.timelineIntro)}</p>
       </div>
       <div class="timeline" id="timelineContainer"></div>
     </main>
@@ -95,7 +94,7 @@ function renderClubShell(data) {
     <section class="idols-section" id="idols">
       <div class="section-header">
         <h2>Lendas <em>imortais</em></h2>
-        <p>${data.idolsIntro}</p>
+        <p>${escapeHtml(data.idolsIntro)}</p>
       </div>
       <div class="idols-grid" id="idolsGrid"></div>
     </section>
@@ -110,7 +109,7 @@ function renderClubShell(data) {
     <section class="carousel-section" id="moments">
       <div class="section-header">
         <h2>Grandes <em>momentos</em></h2>
-        <p>${data.momentsIntro}</p>
+        <p>${escapeHtml(data.momentsIntro)}</p>
       </div>
       <div class="carousel" id="carousel" tabindex="0">
         <div class="carousel__track" id="carouselTrack"></div>
@@ -125,7 +124,7 @@ function renderClubShell(data) {
     </section>
 
     <footer class="footer">
-      <p>© 2026 — Página histórica não-oficial sobre o ${data.name}</p>
+      <p>© 2026 — Página histórica não-oficial sobre o ${name}</p>
     </footer>
 
     <div class="fab-menu" id="fabMenu">
@@ -151,18 +150,19 @@ function renderClubShell(data) {
       </button>
     </div>
 
+    <!-- Overlay compartilhado pelos dois painéis -->
     <div class="lineup-overlay" id="lineupOverlay"></div>
 
     <aside class="lineup-panel" id="lineupPanel" aria-hidden="true">
       <div class="lineup-panel__header">
         <div>
-          <p class="lineup-panel__eyebrow">${data.name}</p>
+          <p class="lineup-panel__eyebrow">${name}</p>
           <h2 class="lineup-panel__title">Escalações <em>Históricas</em></h2>
         </div>
-        <button class="lineup-panel__close" id="lineupClose" aria-label="Fechar">×</button>
+        <button class="lineup-panel__close" id="lineupClose" aria-label="Fechar">✕</button>
       </div>
       <div class="lineup-years" id="lineupYears"></div>
-      <div class="lineup-content">
+      <div class="lineup-content" id="lineupContent">
         <div class="lineup-meta" id="lineupMeta"></div>
         <div class="lineup-field" id="lineupField"></div>
         <div class="lineup-bench" id="lineupBench"></div>
@@ -172,10 +172,10 @@ function renderClubShell(data) {
     <aside class="stats-panel" id="statsPanel" aria-hidden="true">
       <div class="lineup-panel__header">
         <div>
-          <p class="lineup-panel__eyebrow">${data.name}</p>
+          <p class="lineup-panel__eyebrow">${name}</p>
           <h2 class="lineup-panel__title">Estatísticas <em>Históricas</em></h2>
         </div>
-        <button class="lineup-panel__close" id="statsClose" aria-label="Fechar">×</button>
+        <button class="lineup-panel__close" id="statsClose" aria-label="Fechar">✕</button>
       </div>
       <div class="stats-panel__tabs" id="statsTabs">
         <button class="stats-tab active" data-tab="scorers">⚽ Artilheiros</button>
@@ -188,32 +188,31 @@ function renderClubShell(data) {
   `;
 }
 
-function applyClubData(data) {
-  replaceArray(timelineData, data.timeline);
-  replaceArray(titlesData, data.titles);
-  replaceArray(carouselData, data.carousel);
-  replaceArray(idolsData, data.idols);
-  replaceObject(lineupData, data.lineups);
-  replaceObject(statsData, data.stats);
-}
-
-function initClubPage(data) {
-  applyClubData(data);
-  renderClubShell(data);
+/**
+ * Monta a página e inicializa os componentes com os dados do clube.
+ * @param {HTMLElement} app
+ * @param {import('../data/clubs/index.js').ClubData} data
+ */
+function initClubPage(app, data) {
+  document.title = `${data.name} — História`;
+  document.body.className = [data.autoTheme ? 'auto-theme' : '', data.theme]
+    .filter(Boolean).join(' ');
+  app.innerHTML = renderClubShell(data);
 
   new Navbar().init();
-  new Timeline('timelineContainer').init();
-  new TitlesGrid('titlesGrid').init();
-  new Carousel('carouselTrack', 'carouselDots', 'carouselPrev', 'carouselNext', 'carousel').init();
-  new IdolsGrid('idolsGrid').init();
+  new Timeline('timelineContainer', data.timeline).init();
+  new TitlesGrid('titlesGrid', data.titles).init();
+  new Carousel('carouselTrack', 'carouselDots', 'carouselPrev', 'carouselNext', 'carousel', data.carousel).init();
+  new IdolsGrid('idolsGrid', data.idols).init();
 
   new StatCounter('.stats-bar', data.heroStats.map((stat, index) => ({
     id: `s${index + 1}`,
     target: stat.target,
   }))).init();
 
-  const lineupPanel = new LineupPanel('lineupOverlay');
-  const statsPanel = new StatsPanel('lineupOverlay');
+  // O overlay é compartilhado entre os dois painéis
+  const lineupPanel = new LineupPanel('lineupOverlay', data.lineups, data.featuredLineup);
+  const statsPanel  = new StatsPanel('lineupOverlay', data.stats);
   new FabMenu('fabMenu', 'fabToggle', 'fabOptions').init();
 
   document.getElementById('heroCta')?.addEventListener('click', () => {
@@ -227,13 +226,25 @@ function initClubPage(data) {
   });
 }
 
-function boot() {
-  if (!club) {
-    document.getElementById('clubApp').textContent = 'Clube não encontrado.';
-    return;
-  }
+function showError(app, message) {
+  app.innerHTML = `<p class="club-error">${escapeHtml(message)} <a href="index.html">Voltar para a tabela</a></p>`;
+}
 
-  initClubPage(club);
+async function boot() {
+  const app = document.getElementById('clubApp');
+  if (!app) return;
+
+  try {
+    const data = await loadClub(app.dataset.club);
+    if (!data) {
+      showError(app, 'Clube não encontrado.');
+      return;
+    }
+    initClubPage(app, data);
+  } catch (error) {
+    console.error('[club-page] Erro ao carregar o clube:', error);
+    showError(app, 'Não foi possível carregar a página do clube.');
+  }
 }
 
 if (document.readyState === 'loading') {
