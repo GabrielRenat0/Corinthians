@@ -13,124 +13,151 @@ export default {
   theme: "club--flamengo",
   autoTheme: true,
   heroLines: ["Clube", "Flamengo"],
-  subtitle: "A história do Rubro-Negro,<br>uma paixão que move multidões pelo Brasil.",
+  subtitle: "A história do Rubro-Negro,<br>campeão do mundo e tetracampeão da América.",
+  // Brasileiros pela contagem da CBF (sem 1987). O clube conta 10, com a Copa União.
   heroStats: [
-    { target: 8, label: "Brasileiros" },
-    { target: 3, label: "Libertadores" },
+    { target: 9, label: "Brasileiros" },
+    { target: 4, label: "Libertadores" },
     { target: 5, label: "Copas do Brasil" },
-    { target: 42000000, label: "Torcedores no Brasil" }
+    { target: 40, label: "Campeonatos Cariocas" }
   ],
   timelineIntro: "Do remo ao futebol, uma história de títulos, ídolos e uma das maiores torcidas do mundo.",
   idolsIntro: "Os craques que transformaram o vermelho e preto em uma paixão nacional.",
   momentsIntro: "Jogos, finais e gerações que fizeram o Maracanã virar templo rubro-negro.",
   quote: "“Ser Flamengo é uma paixão<br>que não cabe em uma só vida.”",
+  featuredLineup: 1981,
+  // Fatos da linha do tempo conferidos em dez/2026 na Wikipédia (pt.wikipedia.org/wiki/Clube_de_Regatas_do_Flamengo
+  // e as páginas das finais), nas súmulas e na lista de títulos do Fla Estatística (flaestatistica.com.br)
+  // e na página da temporada 2026 (en.wikipedia.org/wiki/2026_CR_Flamengo_season).
   timeline: [
     {
       year: "1895",
       title: "Fundação",
-      text: "O Clube de Regatas do Flamengo é fundado no Rio de Janeiro e constrói uma identidade popular que atravessa o esporte brasileiro."
+      text: "Em novembro de 1895, um grupo de remadores reunido num casarão da Praia do Flamengo, no Rio de Janeiro, fundou o clube para disputar regatas. O futebol só chegaria 16 anos depois."
     },
     {
-      year: "1912",
-      title: "O futebol rubro-negro",
-      text: "O futebol entra oficialmente na história do clube e começa a formar a tradição que levaria o Flamengo ao topo do país."
+      year: "1911",
+      title: "Chega o futebol",
+      text: "Jogadores que deixaram o Fluminense depois de uma briga interna levaram o futebol ao clube, e o departamento foi criado em novembro de 1911. O primeiro título carioca veio em 1914."
+    },
+    {
+      year: "1944",
+      title: "O primeiro tri",
+      text: "Com Zizinho e o artilheiro Pirillo, o Flamengo ganhou o Campeonato Carioca em 1942, 1943 e 1944, seu primeiro tricampeonato estadual."
+    },
+    {
+      year: "1955",
+      title: "O tri de Dida",
+      text: "O Flamengo voltou a ser tricampeão carioca entre 1953 e 1955. Na final de 1955, jogada em abril de 1956, Dida fez os quatro gols da vitória por 4 a 1 sobre o America."
+    },
+    {
+      year: "1980",
+      title: "Primeiro Brasileiro",
+      text: "Na final, o Flamengo venceu o Atlético Mineiro por 3 a 2 no Maracanã, com dois gols de Nunes e um de Zico, diante de mais de 154 mil pessoas, e ganhou o Campeonato Brasileiro pela primeira vez."
     },
     {
       year: "1981",
-      title: "A geração de Zico",
-      text: "Com Zico, Júnior, Nunes e Adílio, o Flamengo conquista a Libertadores e o Mundial em uma temporada inesquecível."
+      title: "Campeão do mundo",
+      text: "Zico marcou os dois gols do 2 a 0 sobre o Cobreloa no jogo-desempate, em Montevidéu, e deu ao clube a primeira Libertadores. Três semanas depois, em Tóquio, o time venceu o Liverpool por 3 a 0 e ganhou o Mundial Interclubes."
+    },
+    {
+      year: "1983",
+      title: "Tricampeão brasileiro",
+      text: "O Flamengo ganhou também os Brasileiros de 1982 e de 1983: três títulos nacionais em quatro anos com a geração de Zico, Júnior, Leandro, Andrade e Adílio."
     },
     {
       year: "1987",
-      title: "Campeão Brasileiro",
-      text: "A geração de Zico conquista mais um título nacional e consolida o Flamengo como potência do futebol brasileiro."
+      title: "A Copa União",
+      text: "Com Zico, Bebeto, Renato Gaúcho e Leandro, o Flamengo venceu o Módulo Verde da Copa União, organizado pelos grandes clubes, ao bater o Internacional por 1 a 0 na final. A CBF e a Justiça reconhecem o Sport como campeão brasileiro de 1987."
+    },
+    {
+      year: "1992",
+      title: "O Brasileiro de Júnior",
+      text: "Aos 38 anos, o capitão Júnior marcou nos dois jogos da final contra o Botafogo, vencida por 3 a 0 e empatada por 2 a 2, e o Flamengo voltou a ser campeão brasileiro."
+    },
+    {
+      year: "2009",
+      title: "A volta ao topo",
+      text: "Com Adriano, um dos artilheiros do campeonato com 19 gols, e Petkovic, o Flamengo venceu o Grêmio por 2 a 1 no Maracanã, na última rodada, e ganhou o Brasileiro depois de 17 anos."
     },
     {
       year: "2019",
-      title: "A dupla coroa",
-      text: "Com Jorge Jesus, Gabigol e Bruno Henrique, o Flamengo vence a Libertadores e o Brasileirão em um fim de temporada histórico."
+      title: "O ano de Jorge Jesus",
+      text: "Perdendo para o River Plate até os 44 minutos do segundo tempo, o Flamengo virou a final da Libertadores em Lima com dois gols de Gabigol. No dia seguinte, garantiu também o título brasileiro."
     },
     {
       year: "2022",
       title: "Tricampeão da América",
-      text: "O Rubro-Negro vence o Athletico-PR em Guayaquil e conquista sua terceira Libertadores."
+      text: "Gabigol fez o gol do 1 a 0 sobre o Athletico Paranaense na final, em Guayaquil, e deu ao clube a terceira Libertadores. No mesmo ano, o Flamengo ganhou a Copa do Brasil."
+    },
+    {
+      year: "2025",
+      title: "Tetracampeão da América",
+      text: "Com o ex-lateral Filipe Luís como técnico, o Flamengo venceu o Palmeiras por 1 a 0 em Lima, com gol de cabeça de Danilo, e chegou à quarta Libertadores. Também ganhou o Brasileirão e, no Catar, perdeu nos pênaltis a final da Copa Intercontinental para o PSG."
+    },
+    {
+      year: "2026",
+      title: "Bicampeão brasileiro",
+      text: "Com Leonardo Jardim no comando, o Flamengo garantiu o Brasileirão com um empate por 1 a 1 com o Palmeiras, em São Paulo, a duas rodadas do fim, e terminou com 82 pontos. Antes, tinha ganhado o Carioca pela terceira vez seguida."
     }
   ],
+  // Títulos e anos conferidos na lista do Fla Estatística (flaestatistica.com.br/titulos) e na Wikipédia.
+  // O Campeonato Brasileiro segue a CBF; a Copa União de 1987 aparece à parte.
   titles: [
     {
-      count: 8,
+      count: 9,
       name: "Campeonato Brasileiro",
-      years: "1980 · 1982 · 1983 · 1987 · 1992 · 2009 · 2019 · 2020"
+      years: "1980 · 1982 · 1983 · 1992 · 2009 · 2019 · 2020 · 2025 · 2026"
     },
-    { count: 39, name: "Campeonato Carioca", years: "1914 · 1920 · 1978 · 2000 · 2014 · 2019 · 2024" },
-    { count: 3, name: "Copa Libertadores", years: "1981 · 2019 · 2022" },
+    { count: 4, name: "Copa Libertadores", years: "1981 · 2019 · 2022 · 2025" },
+    { count: 1, name: "Mundial Interclubes", years: "1981" },
     { count: 5, name: "Copa do Brasil", years: "1990 · 2006 · 2013 · 2022 · 2024" },
-    { count: 1, name: "Mundial de Clubes", years: "1981" },
-    { count: 2, name: "Supercopa Libertadores", years: "1991 · 2020" }
+    { count: 3, name: "Supercopa do Brasil", years: "2020 · 2021 · 2025" },
+    { count: 1, name: "Recopa Sul-Americana", years: "2020" },
+    { count: 1, name: "Copa Mercosul", years: "1999" },
+    { count: 1, name: "Copa União (Módulo Verde)", years: "1987" },
+    { count: 40, name: "Campeonato Carioca", years: "1914 · 1915 · 1920 ... · 2024 · 2025 · 2026" }
   ],
+  // Números dos ídolos (jogos e gols pelo Flamengo): fichas do Fla Estatística, conferidas em dez/2026
+  // (flaestatistica.com.br/jogadores/...). O último jogo de Zico, em 06/02/1990, foi a partida de despedida.
+  // Dida fica sem número de camisa: não achei fonte para ele.
   idols: [
     {
       name: "Zico",
-      position: "Meia-atacante",
+      position: "Meia",
       period: "1971 – 1983 · 1985 – 1989",
       number: "10",
-      games: 732,
+      games: 731,
       goals: 508,
-      quote: "O Flamengo é a minha vida.",
+      highlight: "Maior artilheiro da história do clube, fez os dois gols da final da Libertadores de 1981 contra o Cobreloa e foi campeão mundial em Tóquio semanas depois.",
       color: "#8c1019",
       initials: "ZI",
       badge: "Galinho de Quintino",
       photo: "https://cdn-img.staticzz.com/img/planteis/new/27/97/12797_zico_20240519215736.jpg"
     },
     {
-      name: "Gabigol",
-      position: "Centroavante",
-      period: "2019 – 2024",
-      number: "09",
-      games: 305,
-      goals: 161,
-      quote: "Hoje tem gol do Gabigol.",
-      color: "#71131b",
-      initials: "GB",
-      badge: "Herói de 2019",
-      photo: "https://static1.purepeople.com.br/articles/5/35/87/65/%40/4110001-gabigol-tem-recebido-diversas-homenagens-580x0-2.jpg"
-    },
-    {
-      name: "Bruno Henrique",
-      position: "Atacante",
-      period: "2019 – atual",
-      number: "27",
-      games: 260,
-      goals: 96,
-      quote: "O Flamengo me deu uma história para contar.",
-      color: "#5c1119",
-      initials: "BH",
-      badge: "Raio Rubro-Negro",
-      photo: "https://www.ogol.com.br/img/planteis/new/34/72/14253472_bruno_henrique_20250616144801.jpg"
-    },
-    {
       name: "Júnior",
-      position: "Lateral-esquerdo",
+      position: "Lateral e meia",
       period: "1974 – 1984 · 1989 – 1993",
       number: "05",
-      games: 876,
-      goals: 77,
-      quote: "O Flamengo joga com a alma da torcida.",
+      games: 874,
+      goals: 75,
+      highlight: "Recordista de jogos pelo clube, foi campeão mundial como lateral em 1981 e, já como meia, capitão do título brasileiro de 1992, aos 38 anos.",
       color: "#53131a",
       initials: "JU",
-      badge: "Maestro da lateral"
+      badge: "Recordista de jogos"
     },
     {
-      name: "Adriano",
-      position: "Centroavante",
-      period: "2000 – 2001 · 2009 – 2010",
-      number: "10",
-      games: 94,
-      goals: 46,
-      quote: "O Maracanã sempre foi diferente para mim.",
-      color: "#76131a",
-      initials: "AD",
-      badge: "Imperador"
+      name: "Dida",
+      position: "Atacante",
+      period: "1954 – 1963",
+      number: "",
+      games: 358,
+      goals: 254,
+      highlight: "Segundo maior artilheiro da história do clube, fez os quatro gols da vitória por 4 a 1 sobre o America que deu ao Flamengo o tricampeonato carioca de 1955.",
+      color: "#6a1018",
+      initials: "DI",
+      badge: "2º maior artilheiro"
     },
     {
       name: "Petkovic",
@@ -139,10 +166,60 @@ export default {
       number: "10",
       games: 198,
       goals: 57,
-      quote: "A camisa do Flamengo tem uma energia única.",
+      highlight: "Fez de falta, no fim do jogo, o gol do 3 a 1 sobre o Vasco que deu ao clube o tricampeonato carioca de 2001. Voltou em 2009 e foi campeão brasileiro.",
       color: "#4b151b",
       initials: "PE",
       badge: "Maestro sérvio"
+    },
+    {
+      name: "Adriano",
+      position: "Centroavante",
+      period: "2000 – 2001 · 2009 – 2010",
+      number: "10",
+      games: 94,
+      goals: 46,
+      highlight: "Voltou ao clube em 2009 e foi um dos artilheiros do Brasileirão daquele ano, com 19 gols, no título decidido na última rodada.",
+      color: "#76131a",
+      initials: "AD",
+      badge: "Imperador"
+    },
+    {
+      name: "Gabigol",
+      position: "Centroavante",
+      period: "2019 – 2024",
+      number: "09",
+      games: 308,
+      goals: 161,
+      highlight: "Fez os dois gols da virada sobre o River Plate na final da Libertadores de 2019 e o gol do título de 2022, contra o Athletico Paranaense.",
+      color: "#71131b",
+      initials: "GB",
+      badge: "Herói de 2019",
+      photo: "https://static1.purepeople.com.br/articles/5/35/87/65/%40/4110001-gabigol-tem-recebido-diversas-homenagens-580x0-2.jpg"
+    },
+    {
+      name: "Arrascaeta",
+      position: "Meia",
+      period: "2019 – atual",
+      number: "10",
+      games: 399,
+      goals: 108,
+      highlight: "Titular nas finais das Libertadores de 2019, 2022 e 2025, armou o gol de empate contra o River Plate e cobrou o escanteio do gol do título de 2025.",
+      color: "#80121a",
+      initials: "AR",
+      badge: "Tricampeão da América"
+    },
+    {
+      name: "Bruno Henrique",
+      position: "Atacante",
+      period: "2019 – atual",
+      number: "27",
+      games: 397,
+      goals: 121,
+      highlight: "Puxou o contra-ataque do gol de empate na final da Libertadores de 2019 e foi o capitão do time no título de 2025, em Lima.",
+      color: "#5c1119",
+      initials: "BH",
+      badge: "Capitão em 2025",
+      photo: "https://www.ogol.com.br/img/planteis/new/34/72/14253472_bruno_henrique_20250616144801.jpg"
     }
   ],
   carousel: [
@@ -168,86 +245,196 @@ export default {
       img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
       year: "2022",
       title: "Tricampeão da América",
-      caption: "Pedro e companhia vencem o Athletico-PR e levantam mais uma taça continental."
+      caption: "Gabigol decide contra o Athletico-PR e o Flamengo levanta mais uma taça continental."
     }
   ],
   lineups: {
+    1955: {
+      title: "Tricampeão Carioca 1955",
+      coach: "Técnico: Fleitas Solich",
+      formation: "2-3-5 (escrita da época)",
+      context: "Jogo decisivo do Carioca de 1955: Flamengo 4 x 1 America, no Maracanã, em 4 de abril de 1956, com os quatro gols de Dida.",
+      rows: [
+        ["Chamorro"],
+        ["Tomires", "Pavão"],
+        ["Servílio", "Dequinha", "Jordan"],
+        ["Joel", "Duca", "Evaristo", "Dida", "Zagallo"]
+      ],
+      source: { name: "Fla Estatística", url: "https://flaestatistica.com.br/jogos/flamengo_america_04_04_1956" }
+    },
+    1980: {
+      title: "Campeão Brasileiro 1980",
+      coach: "Técnico: Cláudio Coutinho",
+      formation: "4-3-3",
+      context: "Segundo jogo da final: Flamengo 3 x 2 Atlético Mineiro, no Maracanã, em 1º de junho de 1980, com dois gols de Nunes e um de Zico, diante de 154.355 pessoas. Primeiro título brasileiro do clube.",
+      rows: [
+        ["Raul"],
+        ["Toninho", "Manguito", "Marinho", "Júnior"],
+        ["Carpegiani", "Andrade", "Zico"],
+        ["Tita", "Nunes", "Júlio César"]
+      ],
+      subs: ["Carlos Alberto", "Adílio"],
+      source: { name: "Wikipédia", url: "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_1980" }
+    },
     1981: {
       title: "Campeão Mundial 1981",
       coach: "Técnico: Paulo César Carpegiani",
-      formation: "4-2-3-1",
-      context: "A geração de Zico conquista a América e o mundo.",
+      formation: "4-3-3",
+      context: "Final do Mundial Interclubes: Flamengo 3 x 0 Liverpool, no Estádio Nacional de Tóquio, em 13 de dezembro de 1981. Nunes fez dois gols e Adílio, um.",
       rows: [
         ["Raul"],
-        ["Leandro", "Marinho", "Mozer", "Júnior"],
-        ["Andrade", "Adílio"],
-        ["Tita", "Zico", "Lico"],
-        ["Nunes"]
+        ["Leandro", "Mozer", "Marinho", "Júnior"],
+        ["Andrade", "Adílio", "Zico"],
+        ["Tita", "Nunes", "Lico"]
       ],
-      bench: ["Cantarele", "Vítor", "Chiquinho"]
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/1981_Intercontinental_Cup" }
+    },
+    1987: {
+      title: "Campeão da Copa União 1987",
+      coach: "Técnico: Carlinhos",
+      formation: "4-3-3",
+      context: "Segundo jogo da final do Módulo Verde: Flamengo 1 x 0 Internacional, no Maracanã, em 13 de dezembro de 1987, com gol de Bebeto, diante de 91.034 pessoas.",
+      rows: [
+        ["Zé Carlos"],
+        ["Jorginho", "Leandro", "Edinho", "Leonardo"],
+        ["Andrade", "Aílton", "Zico"],
+        ["Renato Gaúcho", "Bebeto", "Zinho"]
+      ],
+      subs: ["Flávio"],
+      source: { name: "Fla Estatística", url: "https://flaestatistica.com.br/jogos/flamengo-internacional-13-12-1987" }
+    },
+    1992: {
+      title: "Campeão Brasileiro 1992",
+      coach: "Técnico: Carlinhos",
+      formation: "4-3-3",
+      context: "Primeiro jogo da final: Flamengo 3 x 0 Botafogo, no Maracanã, em 12 de julho de 1992, com gols de Júnior, Nélio e Gaúcho. O 2 a 2 do segundo jogo confirmou o título.",
+      rows: [
+        ["Gilmar"],
+        ["Fabinho", "Júnior Baiano", "Wilson Gottardo", "Piá"],
+        ["Uidemar", "Júnior", "Zinho"],
+        ["Júlio César", "Gaúcho", "Nélio"]
+      ],
+      subs: ["Marcelinho", "Paulo Nunes"],
+      source: { name: "Wikipédia", url: "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_1992" }
+    },
+    // A súmula não traz posições: o desenho em campo é uma aproximação.
+    2009: {
+      title: "Campeão Brasileiro 2009",
+      coach: "Técnico: Andrade",
+      formation: "4-4-2",
+      context: "Última rodada: Flamengo 2 x 1 Grêmio, no Maracanã, em 6 de dezembro de 2009, com gols de David e Ronaldo Angelim, diante de 84.848 pessoas.",
+      rows: [
+        ["Bruno"],
+        ["Léo Moura", "David", "Ronaldo Angelim", "Juan"],
+        ["Airton", "Willians", "Toró", "Petkovic"],
+        ["Zé Roberto", "Adriano"]
+      ],
+      subs: ["Everton", "Fierro", "Kléberson"],
+      source: { name: "Fla Estatística", url: "https://flaestatistica.com.br/jogos/flamengo-gremio-06-12-2009" }
     },
     2019: {
       title: "Campeão da Libertadores 2019",
       coach: "Técnico: Jorge Jesus",
-      formation: "4-4-2",
-      context: "A virada histórica em Lima e a segunda Libertadores.",
+      formation: "4-2-3-1",
+      context: "Final única: Flamengo 2 x 1 River Plate, no Estádio Monumental de Lima, em 23 de novembro de 2019. Perdendo desde os 14 minutos, o time virou com dois gols de Gabigol, aos 44 e aos 47 do segundo tempo.",
       rows: [
         ["Diego Alves"],
-        ["Rafinha", "Pablo Marí", "Rodrigo Caio", "Filipe Luís"],
-        ["Gerson", "Arão", "Everton Ribeiro", "Bruno Henrique"],
-        ["Gabigol", "De Arrascaeta"]
+        ["Rafinha", "Rodrigo Caio", "Pablo Marí", "Filipe Luís"],
+        ["Willian Arão", "Gerson"],
+        ["Everton Ribeiro", "Arrascaeta", "Bruno Henrique"],
+        ["Gabigol"]
       ],
-      bench: ["Diego", "Vitinho", "Reinier"]
+      subs: ["Diego", "Vitinho", "Piris da Motta"],
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/2019_Copa_Libertadores_final" }
+    },
+    2022: {
+      title: "Campeão da Libertadores 2022",
+      coach: "Técnico: Dorival Júnior",
+      formation: "4-2-2-2",
+      context: "Final única: Flamengo 1 x 0 Athletico Paranaense, no Estádio Monumental de Guayaquil, em 29 de outubro de 2022, com gol de Gabigol nos acréscimos do primeiro tempo.",
+      rows: [
+        ["Santos"],
+        ["Rodinei", "David Luiz", "Léo Pereira", "Filipe Luís"],
+        ["Thiago Maia", "João Gomes"],
+        ["Everton Ribeiro", "Arrascaeta"],
+        ["Gabigol", "Pedro"]
+      ],
+      subs: ["Ayrton Lucas", "Arturo Vidal", "Victor Hugo", "Everton"],
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/2022_Copa_Libertadores_final" }
+    },
+    2025: {
+      title: "Campeão da Libertadores 2025",
+      coach: "Técnico: Filipe Luís",
+      formation: "4-2-3-1",
+      context: "Final única: Palmeiras 0 x 1 Flamengo, no Estádio Monumental de Lima, em 29 de novembro de 2025. Danilo fez o gol de cabeça, aos 22 minutos do segundo tempo, após escanteio de Arrascaeta.",
+      rows: [
+        ["Rossi"],
+        ["Varela", "Danilo", "Léo Pereira", "Alex Sandro"],
+        ["Pulgar", "Jorginho"],
+        ["Carrascal", "Arrascaeta", "Samuel Lino"],
+        ["Bruno Henrique"]
+      ],
+      subs: ["Everton", "Luiz Araújo", "Juninho"],
+      source: { name: "Wikipédia", url: "https://en.wikipedia.org/wiki/2025_Copa_Libertadores_final" }
+    },
+    // A súmula não traz posições: o desenho em campo é uma aproximação.
+    2026: {
+      title: "Campeão Brasileiro 2026",
+      coach: "Técnico: Leonardo Jardim",
+      formation: "4-2-3-1",
+      context: "Palmeiras 1 x 1 Flamengo, no estádio do Palmeiras, em São Paulo, em 21 de novembro de 2026, com gol de Samuel Lino. O empate garantiu o título a duas rodadas do fim.",
+      rows: [
+        ["Rossi"],
+        ["Varela", "Danilo", "Léo Ortiz", "Alex Sandro"],
+        ["Jorginho", "Lucas Paquetá"],
+        ["Gonzalo Plata", "Arrascaeta", "Samuel Lino"],
+        ["Pedro"]
+      ],
+      subs: ["Vitão", "Saúl", "Ayrton Lucas", "Bruno Henrique", "Carrascal"],
+      source: { name: "Fla Estatística", url: "https://flaestatistica.com.br/jogos/flamengo_palmeiras_21_11_2026" }
     }
   },
+  // Rankings do Fla Estatística (flaestatistica.com.br/jogadores), conferidos em dez/2026, com o período
+  // do primeiro ao último jogo de cada um. Não há ranking publicado e confiável de assistências nem de
+  // pênaltis defendidos do Flamengo.
   stats: {
     scorers: {
-      title: "Top artilheiros",
-      subtitle: "Gols marcados na história do Flamengo",
+      title: "Top 10 Artilheiros",
+      subtitle: "Gols marcados na história do clube",
       unit: "gols",
       icon: "⚽",
       items: [
-        { name: "Zico", value: 508, detail: "1971–1989" },
-        { name: "Dida", value: 264, detail: "1954–1963" },
-        { name: "Henrique", value: 216, detail: "1954–1963" },
-        { name: "Gabigol", value: 161, detail: "2019–2024" }
-      ]
-    },
-    assists: {
-      title: "Top assistentes",
-      subtitle: "Assistências registradas no Flamengo",
-      unit: "assistências",
-      icon: "🎯",
-      items: [
-        { name: "Zico", value: 245, detail: "1971–1989" },
-        { name: "Júnior", value: 141, detail: "1974–1993" },
-        { name: "Arrascaeta", value: 89, detail: "2019–atual" },
-        { name: "Everton Ribeiro", value: 75, detail: "2017–2023" }
-      ]
+        { name: "Zico", value: 508, detail: "1971–1990" },
+        { name: "Dida", value: 254, detail: "1954–1963" },
+        { name: "Henrique Frade", value: 213, detail: "1954–1963" },
+        { name: "Pirillo", value: 208, detail: "1941–1947" },
+        { name: "Romário", value: 204, detail: "1995–1999" },
+        { name: "Pedro", value: 183, detail: "2020–atual" },
+        { name: "Gabigol", value: 161, detail: "2019–2024" },
+        { name: "Jarbas", value: 151, detail: "1933–1946" },
+        { name: "Bebeto", value: 150, detail: "1983–1996" },
+        { name: "Leônidas da Silva", value: 149, detail: "1936–1941" }
+      ],
+      source: { name: "Fla Estatística (dez/2026)", url: "https://flaestatistica.com.br/jogadores" }
     },
     games: {
-      title: "Mais jogos",
+      title: "Top 10 com Mais Jogos",
       subtitle: "Partidas disputadas pelo Flamengo",
       unit: "jogos",
       icon: "👕",
       items: [
-        { name: "Júnior", value: 876, detail: "Lateral · 1974–1993" },
-        { name: "Zico", value: 732, detail: "Meia · 1971–1989" },
-        { name: "Adílio", value: 617, detail: "Meia · 1975–1987" },
-        { name: "Andrade", value: 569, detail: "Volante · 1976–1988" }
-      ]
-    },
-    saves: {
-      title: "Defesas de pênaltis",
-      subtitle: "Levantamento histórico do clube",
-      unit: "pênaltis",
-      icon: "🧤",
-      items: [
-        { name: "Diego Alves", value: 20, detail: "2017–2022" },
-        { name: "Bruno", value: 16, detail: "2006–2012" },
-        { name: "Raul", value: 13, detail: "1972–1983" },
-        { name: "Cantarele", value: 11, detail: "1973–1983" }
-      ]
+        { name: "Júnior", value: 874, detail: "1974–1993" },
+        { name: "Zico", value: 731, detail: "1971–1990" },
+        { name: "Adílio", value: 616, detail: "1975–1990" },
+        { name: "Jordan", value: 609, detail: "1952–1963" },
+        { name: "Andrade", value: 570, detail: "1976–1990" },
+        { name: "Cantarele", value: 557, detail: "1973–1990" },
+        { name: "Léo Moura", value: 519, detail: "2005–2015" },
+        { name: "Carlinhos", value: 514, detail: "1958–1969" },
+        { name: "Liminha", value: 513, detail: "1968–1975" },
+        { name: "Jadir", value: 498, detail: "1952–1962" }
+      ],
+      source: { name: "Fla Estatística (dez/2026)", url: "https://flaestatistica.com.br/jogadores" }
     }
   }
 };
