@@ -129,7 +129,12 @@ export default {
       color: "#5a0b16",
       initials: "RC",
       badge: "M1TO",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/5/58/Rog%C3%A9rio_Ceni_2008.jpg"
+      photo: "assets/img/sao-paulo/rogerio-ceni.webp",
+      photoCredit: {
+        author: "Ramthum",
+        license: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Rog%C3%A9rio_Ceni_2008.jpg"
+      }
     },
     {
       name: "Raí",
@@ -142,7 +147,12 @@ export default {
       color: "#24101a",
       initials: "RA",
       badge: "Capitão em 1992",
-      photo: "https://static.gazetaesportiva.com/uploads/imagem/2020/06/05/Ra%C3%AD.png"
+      photo: "assets/img/sao-paulo/rai.webp",
+      photoCredit: {
+        author: "Elza Fiúza/ABr",
+        license: "CC BY 3.0 br",
+        url: "https://commons.wikimedia.org/wiki/File:Rai_em_2009_cropped_2.jpg"
+      }
     },
     {
       name: "Serginho Chulapa",
@@ -167,7 +177,12 @@ export default {
       color: "#1f1720",
       initials: "CA",
       badge: "Herói de 1986",
-      photo: "https://static.gazetaesportiva.com/uploads/imagem/2020/07/01/00150759.jpg"
+      photo: "assets/img/sao-paulo/careca.webp",
+      photoCredit: {
+        author: "Valter Campanato/ABr",
+        license: "CC BY 3.0 br",
+        url: "https://commons.wikimedia.org/wiki/File:Antonio_de_Oliveira_Filho_(Careca)_01.jpg"
+      }
     },
     {
       name: "Leônidas da Silva",
@@ -179,7 +194,13 @@ export default {
       highlight: "Contratado em 1942 na negociação mais cara do futebol brasileiro até então, ganhou cinco Campeonatos Paulistas pelo clube.",
       color: "#2a0d15",
       initials: "LS",
-      badge: "Diamante Negro"
+      badge: "Diamante Negro",
+      photo: "assets/img/sao-paulo/leonidas.webp",
+      photoCredit: {
+        author: "Sport Ilustrado",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Sastre_e_Le%C3%B4nidas_(1943).jpg"
+      }
     },
     {
       name: "Kaká",
@@ -192,7 +213,12 @@ export default {
       color: "#26131a",
       initials: "KK",
       badge: "Bola de Ouro",
-      photo: "https://www.saopaulo92.com.br/Anexos/e9c713b8-ef54-4a07-b4e2-3f6c21acb003/pages.core.institucional/c0396909-5e05-4bdf-86e1-9459ab3b3d68/DsSistema/DRQjMn1W4AEMoku.jpg"
+      photo: "assets/img/sao-paulo/kaka.webp",
+      photoCredit: {
+        author: "Filipe Fortes",
+        license: "CC BY-SA 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:Kak%C3%A1.jpg"
+      }
     },
     {
       name: "Luís Fabiano",
@@ -205,7 +231,12 @@ export default {
       color: "#3a1019",
       initials: "LF",
       badge: "Fabuloso",
-      photo: "https://cdn-img.zerozero.pt/img/planteis/new/17/06/2431706_luis_fabiano_20251009064747.png"
+      photo: "assets/img/sao-paulo/luis-fabiano.webp",
+      photoCredit: {
+        author: "Oberlandi",
+        license: "CC BY-SA 3.0",
+        url: "https://commons.wikimedia.org/wiki/File:JSP_0799_(cropped).JPG"
+      }
     },
     {
       name: "Lugano",
@@ -217,33 +248,64 @@ export default {
       highlight: "Titular da zaga nas finais da Libertadores e do Mundial de 2005, voltou ao clube em 2016 para encerrar a carreira.",
       color: "#211019",
       initials: "DL",
-      badge: "Xerife"
+      badge: "Xerife",
+      photo: "assets/img/sao-paulo/lugano.webp",
+      photoCredit: {
+        author: "Ailura",
+        license: "CC BY-SA 3.0 at",
+        url: "https://commons.wikimedia.org/wiki/File:U02_Diego_Lugano_7557.jpg"
+      }
     }
   ],
+  // Fotos do Wikimedia Commons (licenças livres), baixadas em dez/2026 para assets/img/sao-paulo/.
   carousel: [
     {
-      img: "https://images.unsplash.com/photo-1521731978332-9e9e714bdd20?w=1200&q=80",
+      img: "assets/img/sao-paulo/morumbi-2018.webp",
       year: "1992",
       title: "Mundial de Tóquio",
-      caption: "Raí comanda o São Paulo na vitória sobre o Barcelona e na conquista do primeiro Mundial."
+      caption: "Raí comanda o São Paulo na vitória sobre o Barcelona e na conquista do primeiro Mundial.",
+      alt: "O Morumbi iluminado antes de um jogo do São Paulo, em 2018",
+      credit: {
+        author: "Horcoff",
+        license: "CC BY 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Morumbi,_2018.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1200&q=80",
+      img: "assets/img/sao-paulo/morumbi-aereo-2022.webp",
       year: "1993",
       title: "Bicampeão mundial",
-      caption: "O Tricolor supera o Milan e confirma sua força no cenário internacional."
+      caption: "O Tricolor supera o Milan e confirma sua força no cenário internacional.",
+      alt: "Vista aérea do Morumbi, em 2022",
+      credit: {
+        author: "Arne Müseler",
+        license: "CC BY-SA 3.0 de",
+        url: "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Morumbi.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80",
+      img: "assets/img/sao-paulo/libertadores-2005.webp",
       year: "2005",
       title: "A geração de ouro",
-      caption: "Rogério Ceni ergue a taça da Libertadores e prepara o time para mais uma glória mundial."
+      caption: "Rogério Ceni ergue a taça da Libertadores e prepara o time para mais uma glória mundial.",
+      alt: "A torcida no Morumbi e o placar de São Paulo 4 x 0 Atlético-PR, na final da Libertadores de 2005",
+      credit: {
+        author: "Indech",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Sao_paulo_e_atletico_paranaense_-_copa_libertadores_de_2005_-_01.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
+      img: "assets/img/sao-paulo/bandeira-independente.webp",
       year: "2023",
       title: "Copa do Brasil",
-      caption: "O São Paulo conquista uma taça inédita e celebra com a torcida no Morumbi."
+      caption: "O São Paulo conquista uma taça inédita e celebra com a torcida no Morumbi.",
+      alt: "Bandeirão da torcida Independente no Morumbi, em 2014",
+      credit: {
+        author: "Hendless",
+        license: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Bandeira_independente_Morumbi.jpg"
+      }
     }
   ],
   lineups: {
