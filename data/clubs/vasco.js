@@ -127,7 +127,12 @@ export default {
       color: "#111820",
       initials: "RD",
       badge: "Maior artilheiro do clube",
-      photo: "https://www.gazetadigital.com.br/storage/webdisco/2023/01/08/1200x900/8f9e21e9faa0ec4bd867cb6036d920a6.jpg"
+      photo: "assets/img/vasco/roberto-dinamite.webp",
+      photoCredit: {
+        author: "El Gráfico",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Sabella_roberto_dinamita_1984.jpg"
+      }
     },
     {
       name: "Romário",
@@ -140,11 +145,11 @@ export default {
       color: "#17202a",
       initials: "RO",
       badge: "Baixinho",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Senadores_da_57%C2%AA_Legislatura_%2852689451805%29_%28cropped_-_3x4%29.jpg/500px-Senadores_da_57%C2%AA_Legislatura_%2852689451805%29_%28cropped_-_3x4%29.jpg",
+      photo: "assets/img/vasco/romario.webp",
       photoCredit: {
-        author: "Rodrigo Viana/Senado Federal",
-        license: "CC BY 2.0",
-        url: "https://commons.wikimedia.org/wiki/File:Senadores_da_57%C2%AA_Legislatura_(52689451805)_(cropped_-_3x4).jpg"
+        author: "Rob Croes/Anefo (Nationaal Archief)",
+        license: "CC0",
+        url: "https://commons.wikimedia.org/wiki/File:Training_PSV_voor_de_Europa_Cup_I_wedstrijd_tegen_Real_Madrid,_voetballer_Romari,_Bestanddeelnr_934-4107_(cropped).jpg"
       }
     },
     {
@@ -158,7 +163,12 @@ export default {
       color: "#101820",
       initials: "ED",
       badge: "Animal",
-      photo: "https://cdn.jornaldebrasilia.com.br/wp-content/uploads/2024/10/13103334/edmundo.jpeg"
+      photo: "assets/img/vasco/edmundo.webp",
+      photoCredit: {
+        author: "Alex Carvalho",
+        license: "CC BY-SA 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:EdmundoVasco2008.jpg"
+      }
     },
     {
       name: "Juninho Pernambucano",
@@ -171,7 +181,12 @@ export default {
       color: "#1a2028",
       initials: "JP",
       badge: "Campeão da América 1998",
-      photo: "https://vascaino.net/wp-content/uploads/2021/05/show_1.jpg"
+      photo: "assets/img/vasco/juninho-pernambucano.webp",
+      photoCredit: {
+        author: "TV Brasil",
+        license: "CC BY 3.0 br",
+        url: "https://commons.wikimedia.org/wiki/File:Juninho_Pernambucano.JPG"
+      }
     },
     {
       name: "Ademir de Menezes",
@@ -183,7 +198,13 @@ export default {
       highlight: "Terceiro maior artilheiro do clube, foi o goleador do Expresso da Vitória e o artilheiro da Copa do Mundo de 1950.",
       color: "#161d24",
       initials: "AM",
-      badge: "Queixada"
+      badge: "Queixada",
+      photo: "assets/img/vasco/ademir.webp",
+      photoCredit: {
+        author: "Autor desconhecido",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Ademir_Marques_de_Menezes.png"
+      }
     },
     {
       name: "Barbosa",
@@ -196,7 +217,13 @@ export default {
       highlight: "Goleiro do Expresso da Vitória, ganhou o Sul-Americano de Campeões de 1948 e seis Campeonatos Cariocas.",
       color: "#20242a",
       initials: "BA",
-      badge: "Expresso da Vitória"
+      badge: "Expresso da Vitória",
+      photo: "assets/img/vasco/barbosa.webp",
+      photoCredit: {
+        author: "Acervo do C.R. Vasco da Gama",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Vasco45_barbosa.jpg"
+      }
     },
     {
       name: "Carlos Germano",
@@ -220,33 +247,64 @@ export default {
       highlight: "Quarto maior artilheiro da história do clube e sexto jogador com mais jogos pelo Vasco.",
       color: "#18232c",
       initials: "PI",
-      badge: "250 gols pelo Vasco"
+      badge: "250 gols pelo Vasco",
+      photo: "assets/img/vasco/pinga.webp",
+      photoCredit: {
+        author: "Revista Vida do Crack",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:PingaVasco.jpg"
+      }
     }
   ],
+  // Fotos do Wikimedia Commons (licenças livres), baixadas em dez/2026 para assets/img/vasco/.
   carousel: [
     {
-      img: "https://images.unsplash.com/photo-1521731978332-9e9e714bdd20?w=1200&q=80",
+      img: "assets/img/vasco/sul-americano-1948.webp",
       year: "1948",
       title: "Expresso da Vitória",
-      caption: "Com um empate sem gols contra o River Plate, o Vasco termina invicto o Sul-Americano de Campeões, em Santiago."
+      caption: "Com um empate sem gols contra o River Plate, o Vasco termina invicto o Sul-Americano de Campeões, em Santiago.",
+      alt: "O time do Vasco campeão do Sul-Americano de Campeões, na revista chilena Estadio",
+      credit: {
+        author: "Revista Estadio",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Vasco_da_Gama_en_el_Sudamericano_de_Campeones,_Estadio,_1948-04-03_(255).jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1200&q=80",
+      img: "assets/img/vasco/edmundo-2008.webp",
       year: "1997",
       title: "Edmundo em estado de graça",
-      caption: "O Animal faz 29 gols no Brasileirão e conduz o Vasco ao terceiro título nacional."
+      caption: "O Animal faz 29 gols no Brasileirão e conduz o Vasco ao terceiro título nacional.",
+      alt: "Edmundo com a camisa do Vasco, em 2008",
+      credit: {
+        author: "Alex Carvalho",
+        license: "CC BY-SA 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:EdmundoVasco2008.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80",
+      img: "assets/img/vasco/sao-januario.webp",
       year: "1998",
       title: "A Libertadores do centenário",
-      caption: "A Cruz de Malta conquista a América no ano em que completa cem anos."
+      caption: "A Cruz de Malta conquista a América no ano em que completa cem anos.",
+      alt: "Vista aérea de São Januário, em 2016",
+      credit: {
+        author: "Diego Baravelli",
+        license: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_de_S%C3%A3o_Janu%C3%A1rio_by_Diego_Baravelli.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
+      img: "assets/img/vasco/torcida-maracana-2006.webp",
       year: "2000",
       title: "A Virada do Século",
-      caption: "Perdendo por 3 a 0 no intervalo, o Vasco vira para 4 a 3 sobre o Palmeiras e ganha a Copa Mercosul."
+      caption: "Perdendo por 3 a 0 no intervalo, o Vasco vira para 4 a 3 sobre o Palmeiras e ganha a Copa Mercosul.",
+      alt: "O bandeirão da torcida do Vasco no Maracanã, em 2006",
+      credit: {
+        author: "Ivan Hernández",
+        license: "CC BY 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:Torcida_do_Vasco.jpg"
+      }
     }
   ],
   // Escalações dos jogos decisivos de cada título, com a fonte de cada uma.
