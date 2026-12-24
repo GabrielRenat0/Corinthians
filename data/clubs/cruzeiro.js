@@ -121,7 +121,12 @@ export default {
       accent: "#FFFFFF",
       initials: "TO",
       badge: "Maior artilheiro do clube",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Tost%C3%A3o%20(Eduardo%20Gon%C3%A7alves%20de%20Andrade,%201970).jpg"
+      photo: "assets/img/cruzeiro/tostao.webp",
+      photoCredit: {
+        author: "Panini",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Tost%C3%A3o_(Eduardo_Gon%C3%A7alves_de_Andrade,_1970).jpg"
+      }
     },
     {
       name: "Dirceu Lopes",
@@ -135,7 +140,12 @@ export default {
       accent: "#FFFFFF",
       initials: "DL",
       badge: "Herói da Taça Brasil 1966",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Dirceu%20Lopes%20M%C3%A9xico%2070.png"
+      photo: "assets/img/cruzeiro/dirceu-lopes.webp",
+      photoCredit: {
+        author: "Panini",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Dirceu_Lopes_M%C3%A9xico_70.png"
+      }
     },
     {
       name: "Fábio",
@@ -150,7 +160,12 @@ export default {
       accent: "#FFFFFF",
       initials: "FA",
       badge: "Recordista de jogos",
-      photo: "https://conteudo.imguol.com.br/c/esporte/27/2020/01/16/goleiro-fabio-em-treinamento-do-cruzeiro-na-toca-da-raposa-1579199903172_v2_1600x1067.jpg"
+      photo: "assets/img/cruzeiro/fabio.webp",
+      photoCredit: {
+        author: "Danielcuei",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:F%C3%A1bio_Deivson_Lopes_Maciel_of_Cruzeiro_EC_(cropped).jpg"
+      }
     },
     {
       name: "Ronaldo Fenômeno",
@@ -164,7 +179,12 @@ export default {
       accent: "#FFFFFF",
       initials: "R9",
       badge: "O Fenômeno",
-      photo: "https://lncimg.lance.com.br/wp-content-galerias/uploads/2020/06/Ronaldo-Cruzeiro-compressed.jpg"
+      photo: "assets/img/cruzeiro/ronaldo.webp",
+      photoCredit: {
+        author: "Milly barzellai",
+        license: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Ronaldo_2002_cropped.jpg"
+      }
     },
     {
       name: "Alex",
@@ -178,7 +198,12 @@ export default {
       accent: "#FFFFFF",
       initials: "AL",
       badge: "Maestro da Tríplice Coroa",
-      photo: "https://conteudo.imguol.com.br/c/esporte/72/2018/01/11/alex-do-cruzeiro-comemora-gol-marcado-contra-o-fluminense-no-brasileiro-de-2003-vencido-pelo-clube-mineiro-1515706770630_v2_1920x1619.jpg"
+      photo: "assets/img/cruzeiro/alex.webp",
+      photoCredit: {
+        author: "Serkan Yakın/antu.com",
+        license: "CC0",
+        url: "https://commons.wikimedia.org/wiki/File:Alexsandro_de_Souza.jpg"
+      }
     },
     {
       name: "Piazza",
@@ -192,7 +217,12 @@ export default {
       accent: "#FFFFFF",
       initials: "PI",
       badge: "Campeão do Mundo 1970",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Wilson%20Piazza.jpg"
+      photo: "assets/img/cruzeiro/piazza.webp",
+      photoCredit: {
+        author: "Autor desconhecido",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Wilson_Piazza.jpg"
+      }
     },
     {
       name: "Sorín",
@@ -205,8 +235,7 @@ export default {
       color: "#152d6e",
       accent: "#FFFFFF",
       initials: "SO",
-      badge: "Ídolo argentino",
-      photo: "https://www.diarioceleste.com.br/wp-content/uploads/2024/04/juan-pablo-sorin-idolo-do-cruzeiro-780x470.jpg.webp"
+      badge: "Ídolo argentino"
     },
     {
       name: "Marcelo Ramos",
@@ -220,39 +249,75 @@ export default {
       accent: "#FFFFFF",
       initials: "MR",
       badge: "Flecha Azul",
-      photo: "https://s2.glbimg.com/fthD2cUrWUDp4kmUOeGTsHiYSm4%3D/340x229%3A1846x1080/690x390/s.glbimg.com/es/ge/f/original/2016/04/29/dsc080341.jpg"
+      photo: "assets/img/cruzeiro/marcelo-ramos.webp",
+      photoCredit: {
+        author: "Emanuel.aceb",
+        license: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Marcelo_Ramos_(MR9).png"
+      }
     }
   ],
+  // Fotos do Wikimedia Commons (licenças livres), baixadas em dez/2026 para assets/img/cruzeiro/.
   carousel: [
     {
-      img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
+      img: "assets/img/cruzeiro/time-1971-mineirao.webp",
       year: "1966",
       title: "Taça Brasil",
-      caption: "Tostão e Dirceu Lopes comandam a goleada de 6 a 2 sobre o Santos de Pelé no Mineirão, a caminho do primeiro título nacional."
+      caption: "Tostão e Dirceu Lopes comandam a goleada de 6 a 2 sobre o Santos de Pelé no Mineirão, a caminho do primeiro título nacional.",
+      alt: "O time do Cruzeiro no Mineirão, em julho de 1971",
+      credit: {
+        author: "Arquivo Nacional (Correio da Manhã)",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Time_do_Cruzeiro,_1971.tif"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1521731978332-9e9e714bdd20?w=1200&q=80",
+      img: "assets/img/cruzeiro/libertadores-1976.webp",
       year: "1976",
       title: "A primeira Libertadores",
-      caption: "No jogo-desempate em Santiago, Joãozinho marca de falta e o Cruzeiro vence o River Plate por 3 a 2."
+      caption: "No jogo-desempate em Santiago, Joãozinho marca de falta e o Cruzeiro vence o River Plate por 3 a 2.",
+      alt: "Os jogadores do Cruzeiro comemoram um gol no jogo-desempate contra o River Plate",
+      credit: {
+        author: "El Gráfico",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Cruzeiro_festaja_gol_v_river_playoff_1976.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1200&q=80",
+      img: "assets/img/cruzeiro/bandeirao-mineirao.webp",
       year: "1997",
       title: "Bicampeão da América",
-      caption: "Elivélton marca o gol da vitória por 1 a 0 sobre o Sporting Cristal e o Mineirão celebra a segunda Libertadores."
+      caption: "Elivélton marca o gol da vitória por 1 a 0 sobre o Sporting Cristal e o Mineirão celebra a segunda Libertadores.",
+      alt: "Bandeirão da torcida no Mineirão, antes da reforma para a Copa de 2014",
+      credit: {
+        author: "Paulo JC Nogueira",
+        license: "CC BY-SA 3.0",
+        url: "https://commons.wikimedia.org/wiki/File:Mineir%C3%A3o,_Jogo_do_Cruzeiro_-_panoramio.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80",
+      img: "assets/img/cruzeiro/torcida-mineirao.webp",
       year: "2003",
       title: "A Tríplice Coroa",
-      caption: "Mineiro, Copa do Brasil e Brasileirão no mesmo ano, com Alex como maestro de um time histórico."
+      caption: "Mineiro, Copa do Brasil e Brasileirão no mesmo ano, com Alex como maestro de um time histórico.",
+      alt: "A torcida do Cruzeiro no Mineirão, em 2009",
+      credit: {
+        author: "Raphaelrsc",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Torcida_do_cruzeiro_no_mineir%C3%A3o.JPG"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&q=80",
+      img: "assets/img/cruzeiro/brasileiro-2014.webp",
       year: "2014",
       title: "Bicampeão Brasileiro",
-      caption: "Depois do título de 2013, a Raposa conquista o Brasileirão de novo e confirma uma das melhores gerações de sua história."
+      caption: "Depois do título de 2013, a Raposa conquista o Brasileirão de novo e confirma uma das melhores gerações de sua história.",
+      alt: "A festa da entrega da taça no Mineirão, em dezembro de 2014",
+      credit: {
+        author: "Gabriel DC",
+        license: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Mineirao_Cruzeiro_Campeao.jpg"
+      }
     }
   ],
   // Escalações dos jogos decisivos de cada título, com a fonte de cada uma.
