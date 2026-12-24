@@ -1,0 +1,10 @@
+node_modules/
+.vscode/
+.github/modernize/
+package-lock.json
+PLANO.md
+# Conteúdo dos clubes, editado à mão: textos longos e escalações ficam mais legíveis no formato atual.
+data/clubs/
+# Gerados pelo scripts/update-standings.mjs
+data/standings.js
+data/league-data.js

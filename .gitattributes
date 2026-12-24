@@ -1,0 +1,9 @@
+# Arquivos de texto sempre com fim de linha LF, no repositório e na pasta de trabalho
+# (acaba com os avisos "LF will be replaced by CRLF").
+* text=auto eol=lf
+
+# Imagens são binárias: o Git não deve mexer nelas.
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary

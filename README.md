@@ -95,6 +95,18 @@ npx serve .
 
 Depois, acesse o endereço informado pelo servidor no navegador.
 
+## Testes e qualidade
+
+Instale as ferramentas de desenvolvimento uma vez com `npm install`. Depois:
+
+- `npm test` — testa os dados dos clubes: rankings em ordem decrescente, escalações com 11 titulares e formação compatível, nomes sem repetição, fontes e créditos preenchidos, fotos que existem em `assets/img/` e uma página em `clubes/` para cada clube do registro;
+- `npm run lint` — ESLint no JavaScript;
+- `npm run lint:html` — valida o HTML de `index.html` e das páginas em `clubes/`;
+- `npm run check` — os três acima, na ordem;
+- `npm run format` — formata o código com o Prettier (os dados em `data/clubs/` ficam de fora, porque são editados à mão).
+
+O GitHub Actions roda o `npm test`, o lint e a validação de HTML a cada push na `main` e em cada pull request (`.github/workflows/ci.yml`).
+
 ## Estrutura do projeto
 
 ```text
@@ -115,6 +127,7 @@ Depois, acesse o endereço informado pelo servidor no navegador.
 │   ├── services/              # Acesso aos dados da tabela
 │   └── utils/                 # Funções auxiliares (ex.: escape de HTML)
 ├── scripts/                   # Scripts de sincronização
+├── tests/                     # Testes dos dados e das funções auxiliares (npm test)
 └── styles/                    # Estilos globais, home e temas dos clubes
 ```
 
