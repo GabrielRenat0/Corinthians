@@ -245,7 +245,7 @@ function initClubPage(app, data) {
 }
 
 function showError(app, message) {
-  app.innerHTML = `<p class="club-error">${escapeHtml(message)} <a href="index.html">Voltar para a tabela</a></p>`;
+  app.innerHTML = `<p class="club-error">${escapeHtml(message)} <a href="../index.html">Voltar para a tabela</a></p>`;
 }
 
 async function boot() {

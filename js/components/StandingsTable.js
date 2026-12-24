@@ -26,7 +26,7 @@ const ZONE_LABELS = {
 /**
  * @class StandingsTable
  * @classdesc Tabela de classificação do Brasileirão. Clubes com página
- * viram links (`<id>.html`) e um clube pode ter a linha destacada.
+ * viram links (`clubes/<id>.html`) e um clube pode ter a linha destacada.
  */
 export class StandingsTable {
   /**
@@ -94,7 +94,7 @@ export class StandingsTable {
 
       // Coluna 4 — nome (link se o clube tiver página)
       const nameCell = this._pageIds.has(team.id)
-        ? '<a href="' + escapeHtml(team.id) + '.html" class="team-name-link">' +
+        ? '<a href="clubes/' + escapeHtml(team.id) + '.html" class="team-name-link">' +
             name +
             '<svg class="team-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>' +
           '</a>'

@@ -18,13 +18,13 @@ A página inicial funciona como um painel do Brasileirão:
 
 ### Páginas históricas dos clubes
 
-Atualmente o projeto possui páginas para:
+Atualmente o projeto possui páginas para os clubes abaixo, todas na pasta `clubes/`:
 
-- `corinthians.html` — história do Sport Club Corinthians Paulista;
-- `cruzeiro.html` — história do Cruzeiro Esporte Clube.
-- `sao-paulo.html` — história do São Paulo Futebol Clube;
-- `vasco.html` — história do Club de Regatas Vasco da Gama;
-- `flamengo.html` — história do Clube de Regatas do Flamengo.
+- `clubes/corinthians.html` — história do Sport Club Corinthians Paulista;
+- `clubes/cruzeiro.html` — história do Cruzeiro Esporte Clube;
+- `clubes/sao-paulo.html` — história do São Paulo Futebol Clube;
+- `clubes/vasco.html` — história do Club de Regatas Vasco da Gama;
+- `clubes/flamengo.html` — história do Clube de Regatas do Flamengo.
 
 Cada página de clube apresenta:
 
@@ -80,7 +80,7 @@ Os horários são sempre os de Brasília, e os arquivos só são regravados quan
 
 1. Crie `data/clubs/<slug>.js` seguindo o formato `ClubData`, documentado em `data/clubs/index.js`. O `<slug>` deve ser igual ao `id` do clube em `data/clubs-meta.js` (ex.: `palmeiras`).
 2. Acrescente o slug em `CLUB_SLUGS`, no mesmo `data/clubs/index.js`. A tabela e a central de jogos da home passam a linkar e destacar o clube automaticamente.
-3. Crie `<slug>.html` copiando a casca de outro clube (ex.: `flamengo.html`): troque o `<title>`, o `data-club` e a classe do `<body>`.
+3. Crie `clubes/<slug>.html` copiando a casca de outro clube (ex.: `clubes/flamengo.html`): troque o `<title>`, o `data-club` e a classe do `<body>`.
 4. Defina as cores em `styles/club-themes.css`. O caminho mais simples é usar o tema automático: `<body class="auto-theme club--<slug>">` e uma regra `.club--<slug>` com as variáveis `--black`, `--white`, `--surface`, `--accent`, `--accent2` e `--text-muted`.
 
 Nos dados do clube, só `subtitle` e `quote` aceitam HTML (como `<br>` e `<em>`); os demais campos são exibidos como texto.
@@ -100,11 +100,8 @@ Depois, acesse o endereço informado pelo servidor no navegador.
 ```text
 .
 ├── index.html                 # Painel principal do Brasileirão
-├── corinthians.html           # Página histórica do Corinthians
-├── cruzeiro.html              # Página histórica do Cruzeiro
-├── sao-paulo.html             # Página histórica do São Paulo
-├── vasco.html                 # Página histórica do Vasco
-├── flamengo.html              # Página histórica do Flamengo
+├── clubes/                    # Páginas históricas, uma por clube (corinthians.html, flamengo.html...)
+├── assets/img/                # Fotos dos clubes, uma pasta por clube
 ├── data/
 │   ├── clubs/                 # Conteúdo histórico, um arquivo por clube (+ index.js)
 │   ├── clubs-meta.js          # Nomes e cores dos 20 clubes (usado pelo script)

@@ -67,8 +67,9 @@ Para salvar suas alterações e enviar para o GitHub:
 4. ARQUIVOS IMPORTANTES DO PROJETO
 --------------------------------------------------------------------
 - index.html                   -> Página principal com tabela, artilharia e jogos
-- corinthians.html, cruzeiro.html, sao-paulo.html, vasco.html,
-  flamengo.html                -> Páginas dos clubes (montadas por js/club-page.js)
+- clubes/                      -> Páginas dos clubes: corinthians.html, cruzeiro.html,
+                                  sao-paulo.html, vasco.html e flamengo.html
+                                  (montadas por js/club-page.js)
 - data/clubs/                  -> Conteúdo histórico de cada clube
 - data/standings.js            -> Dados da tabela de classificação
 - data/league-data.js          -> Dados de artilharia, assistências e partidas

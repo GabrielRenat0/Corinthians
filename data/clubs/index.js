@@ -4,7 +4,7 @@
  * Para adicionar um clube:
  *   1. crie data/clubs/<slug>.js seguindo o formato ClubData abaixo;
  *   2. acrescente o slug em CLUB_SLUGS;
- *   3. crie <slug>.html copiando a casca de outro clube (ex.: flamengo.html)
+ *   3. crie clubes/<slug>.html copiando a casca de outro clube (ex.: clubes/flamengo.html)
  *      e trocando o <title>, o data-club e a classe do <body>;
  *   4. defina as cores do tema .club--<slug> em styles/club-themes.css
  *      (com autoTheme: true, basta definir as variáveis de cor).
@@ -16,15 +16,35 @@
 /** Clubes com página, na ordem em que foram criados. */
 export const CLUB_SLUGS = ['corinthians', 'cruzeiro', 'sao-paulo', 'vasco', 'flamengo'];
 
+/** Raiz do site: este arquivo fica em data/clubs/, duas pastas abaixo dela. */
+const SITE_ROOT = new URL('../../', import.meta.url);
+
 /**
- * Carrega os dados de um clube sob demanda (cada página só baixa o próprio clube).
+ * Transforma um caminho local, escrito a partir da raiz do site (ex.: "assets/img/vasco/x.webp"),
+ * numa URL completa. Assim a foto carrega de qualquer pasta, e as páginas dos clubes ficam em
+ * clubes/. URLs completas (https://...) não mudam.
+ * @param {string} [path]
+ * @returns {string|undefined}
+ */
+export function assetUrl(path) {
+  if (!path || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(path)) return path;
+  return new URL(path, SITE_ROOT).href;
+}
+
+/**
+ * Carrega os dados de um clube sob demanda (cada página só baixa o próprio clube),
+ * já com as fotos dos ídolos e do carrossel em URL completa.
  * @param {string} slug
  * @returns {Promise<ClubData|null>}
  */
 export async function loadClub(slug) {
   if (!CLUB_SLUGS.includes(slug)) return null;
-  const module = await import(`./${slug}.js`);
-  return module.default;
+  const { default: data } = await import(`./${slug}.js`);
+  return {
+    ...data,
+    idols: data.idols.map(idol => (idol.photo ? { ...idol, photo: assetUrl(idol.photo) } : idol)),
+    carousel: data.carousel.map(slide => ({ ...slide, img: assetUrl(slide.img) }))
+  };
 }
 
 /**
@@ -74,11 +94,11 @@ export async function loadClub(slug) {
  * @property {string} color    - Cor de fundo do card
  * @property {string} initials - Usadas quando não há foto
  * @property {string} badge    - Apelido/título
- * @property {string} [photo]            - Caminho local (assets/img/<clube>/...) ou URL
+ * @property {string} [photo]            - Caminho a partir da raiz do site (assets/img/<clube>/...) ou URL
  * @property {ImageCredit} [photoCredit] - Listado em "Créditos das imagens", no rodapé
  *
  * @typedef {Object} SlideEntry
- * @property {string} img
+ * @property {string} img     - Caminho a partir da raiz do site (assets/img/<clube>/...) ou URL
  * @property {string} year
  * @property {string} title
  * @property {string} caption
