@@ -364,6 +364,22 @@
   line-height: 1.6;
 }
 
+/* Crédito da foto: o que ela mostra, autor e licença */
+.carousel__credit {
+  margin-top: 0.8rem;
+  font-family: var(--ff-body);
+  font-size: 0.78rem;
+  color: rgba(245,242,237,0.55);
+  max-width: 600px;
+  line-height: 1.4;
+}
+
+/* No celular o slide é baixo: fica só "Foto: autor · licença" (a descrição continua no alt) */
+@media (max-width: 600px) {
+  .carousel__credit { margin-top: 0.5rem; font-size: 0.7rem; }
+  .carousel__credit-desc { display: none; }
+}
+
 /* ── Botões Prev / Next ── */
 .carousel__btn {
   position: absolute;

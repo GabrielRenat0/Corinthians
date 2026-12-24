@@ -1,4 +1,5 @@
 import { escapeHtml } from '../utils/html.js';
+import { creditText } from '../utils/credits.js';
 
 /**
  * @class Carousel
@@ -56,15 +57,20 @@ export class Carousel {
       const slide = document.createElement('div');
       slide.className = 'carousel__slide';
       slide.setAttribute('aria-hidden', i !== 0);
+      // Linha de crédito: o que a foto mostra, autor e licença
+      const credit = item.credit
+        ? '<p class="carousel__credit">' + (item.alt ? '<span class="carousel__credit-desc">' + escapeHtml(item.alt) + '. </span>' : '') + creditText(item.credit) + '</p>'
+        : '';
       slide.innerHTML =
         '<div class="carousel__img-wrap">' +
-          '<img src="' + escapeHtml(item.img) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" draggable="false"/>' +
+          '<img src="' + escapeHtml(item.img) + '" alt="' + escapeHtml(item.alt || item.title) + '" loading="lazy" decoding="async" draggable="false"/>' +
           '<div class="carousel__overlay"></div>' +
         '</div>' +
         '<div class="carousel__caption">' +
           '<span class="carousel__year">'  + escapeHtml(item.year)    + '</span>' +
           '<h3 class="carousel__title">'   + escapeHtml(item.title)   + '</h3>' +
           '<p class="carousel__text">'     + escapeHtml(item.caption) + '</p>'  +
+          credit +
         '</div>';
       this._track.appendChild(slide);
       this._slides.push(slide);

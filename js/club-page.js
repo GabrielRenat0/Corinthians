@@ -16,6 +16,7 @@ import { FabMenu }     from './components/FabMenu.js';
 import { LineupPanel } from './panels/LineupPanel.js';
 import { StatsPanel }  from './panels/StatsPanel.js';
 import { escapeHtml }  from './utils/html.js';
+import { renderImageCredits } from './utils/credits.js';
 
 import { loadClub }    from '../data/clubs/index.js';
 
@@ -144,7 +145,7 @@ function renderClubShell(data) {
     </section>
 
     <footer class="footer">
-      <p>© 2026 — Página histórica não-oficial sobre o ${name}</p>
+      <p>© 2026 — Página histórica não-oficial sobre o ${name}</p>${renderImageCredits(data)}
     </footer>
 
     <div class="fab-menu" id="fabMenu">

@@ -120,7 +120,12 @@ export default {
       color: "#1a3a1a",
       initials: "DR",
       badge: "Democracia Corinthiana",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Socrates%20(futebolista)%20participando%20do%20movimento%20pol%C3%ADtico%20Diretas%20J%C3%A1.jpg"
+      photo: "assets/img/corinthians/socrates.webp",
+      photoCredit: {
+        author: "Jorge Henrique Singh",
+        license: "CC BY-SA 3.0",
+        url: "https://commons.wikimedia.org/wiki/File:Socrates_(futebolista)_participando_do_movimento_pol%C3%ADtico_Diretas_J%C3%A1.jpg"
+      }
     },
     {
       name: "Marcelinho Carioca",
@@ -133,7 +138,12 @@ export default {
       color: "#1a1a2e",
       initials: "MC",
       badge: "Pé de Anjo",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Marcelinho%20Carioca.JPG"
+      photo: "assets/img/corinthians/marcelinho-carioca.webp",
+      photoCredit: {
+        author: "Ricardo Stuckert/PR",
+        license: "CC BY 3.0 br",
+        url: "https://commons.wikimedia.org/wiki/File:Marcelinho_Carioca.JPG"
+      }
     },
     {
       name: "Ronaldo Fenômeno",
@@ -146,7 +156,12 @@ export default {
       color: "#1f1a00",
       initials: "R9",
       badge: "O Fenômeno",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Ronaldo2009Corinthians.jpg"
+      photo: "assets/img/corinthians/ronaldo.webp",
+      photoCredit: {
+        author: "Ricardo Stuckert",
+        license: "CC BY 3.0 br",
+        url: "https://commons.wikimedia.org/wiki/File:Ronaldo2009Corinthians.jpg"
+      }
     },
     {
       name: "Cássio",
@@ -160,7 +175,12 @@ export default {
       color: "#1a0a0a",
       initials: "CA",
       badge: "Melhor do Mundial 2012",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Cassio-Corinthians-jul-2022.jpg"
+      photo: "assets/img/corinthians/cassio.webp",
+      photoCredit: {
+        author: "SOCCER DIGITAL",
+        license: "CC0",
+        url: "https://commons.wikimedia.org/wiki/File:Cassio-Corinthians-jul-2022.jpg"
+      }
     },
     {
       name: "Paolo Guerrero",
@@ -173,7 +193,12 @@ export default {
       color: "#1a0d00",
       initials: "PG",
       badge: "Herói do Mundial 2012",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Paolo%20Guerrero%20with%20Corinthians%20celebrate%20FIFA%20Club%20World%20Cup%20win%20%28cropped%29.jpg"
+      photo: "assets/img/corinthians/guerrero.webp",
+      photoCredit: {
+        author: "Tomofumi Kitano",
+        license: "CC BY 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:Paolo_Guerrero_with_Corinthians_celebrate_FIFA_Club_World_Cup_win_(cropped).jpg"
+      }
     },
     {
       name: "Rivellino",
@@ -186,7 +211,12 @@ export default {
       color: "#0a1a2a",
       initials: "RI",
       badge: "Reizinho do Parque",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Rivellino%201970.jpg"
+      photo: "assets/img/corinthians/rivellino.webp",
+      photoCredit: {
+        author: "Alessandro Sabatini",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Rivellino_1970.jpg"
+      }
     },
     {
       name: "Wladimir",
@@ -211,51 +241,99 @@ export default {
       color: "#1a1500",
       initials: "JD",
       badge: "Bicampeão brasileiro",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/JadsonRodriguesCorinthians.png"
+      photo: "assets/img/corinthians/jadson.webp",
+      photoCredit: {
+        author: "Wh15oSer10us",
+        license: "CC BY-SA 3.0",
+        url: "https://commons.wikimedia.org/wiki/File:JadsonRodriguesCorinthians.png"
+      }
     }
   ],
+  // Fotos do Wikimedia Commons (licenças livres), baixadas em dez/2026 para assets/img/corinthians/.
   carousel: [
     {
-      img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
+      img: "assets/img/corinthians/socrates-diretas-ja.webp",
       year: "1982",
       title: "Democracia Corinthiana",
-      caption: "Sócrates, Wladimir e Casagrande lideram o movimento em que o elenco votava as decisões do clube, campeão paulista em 1982 e 1983."
+      caption: "Sócrates, Wladimir e Casagrande lideram o movimento em que o elenco votava as decisões do clube, campeão paulista em 1982 e 1983.",
+      alt: "Sócrates discursa no comício das Diretas Já em São Paulo, em abril de 1984",
+      credit: {
+        author: "Jorge Henrique Singh",
+        license: "CC BY-SA 3.0",
+        url: "https://commons.wikimedia.org/wiki/File:Socrates_(futebolista)_participando_do_movimento_pol%C3%ADtico_Diretas_J%C3%A1.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1200&q=80",
+      img: "assets/img/corinthians/morumbi-1970.webp",
       year: "1990",
       title: "Primeiro Brasileiro",
-      caption: "O gol de Tupãzinho contra o São Paulo, no Morumbi, dá ao Corinthians o seu primeiro título brasileiro."
+      caption: "O gol de Tupãzinho contra o São Paulo, no Morumbi, dá ao Corinthians o seu primeiro título brasileiro.",
+      alt: "Vista aérea do Morumbi em janeiro de 1970",
+      credit: {
+        author: "Arquivo Nacional",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_do_Est%C3%A1dio_do_Morumbi,_23_jan_1970.tif"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1521731978332-9e9e714bdd20?w=1200&q=80",
+      img: "assets/img/corinthians/maracana-2008.webp",
       year: "2000",
       title: "Campeão Mundial",
-      caption: "No Maracanã, o Corinthians empata com o Vasco na final e conquista nos pênaltis o primeiro Mundial de Clubes da FIFA."
+      caption: "No Maracanã, o Corinthians empata com o Vasco na final e conquista nos pênaltis o primeiro Mundial de Clubes da FIFA.",
+      alt: "O Maracanã em 2008, antes da reforma para a Copa de 2014",
+      credit: {
+        author: "Rodrigo Soldon",
+        license: "CC BY 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Maracan%C3%A3_(3345360655).jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=1200&q=80",
+      img: "assets/img/corinthians/copa-do-brasil-2009.webp",
       year: "2009",
       title: "Fenômeno na Fiel",
-      caption: "Ronaldo chega ao Corinthians e conquista o Campeonato Paulista e a Copa do Brasil de 2009."
+      caption: "Ronaldo chega ao Corinthians e conquista o Campeonato Paulista e a Copa do Brasil de 2009.",
+      alt: "O presidente Lula recebe Ronaldo e o elenco com a taça da Copa do Brasil no Palácio da Alvorada, em julho de 2009",
+      credit: {
+        author: "Fabio Rodrigues Pozzebom/ABr",
+        license: "CC BY 3.0 br",
+        url: "https://commons.wikimedia.org/wiki/File:Corinthians_at_Pal%C3%A1cio_da_Alvorada_2009-07-02_2.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1200&q=80",
+      img: "assets/img/corinthians/libertadores-2012-torcida.webp",
       year: "2012",
       title: "Libertadores da América",
-      caption: "Com dois gols de Emerson Sheik no Pacaembu, o Corinthians vence o Boca Juniors e conquista a Libertadores invicto."
+      caption: "Com dois gols de Emerson Sheik no Pacaembu, o Corinthians vence o Boca Juniors e conquista a Libertadores invicto.",
+      alt: "A torcida comemora o título da Libertadores, em julho de 2012",
+      credit: {
+        author: "Circuito Fora do Eixo",
+        license: "CC BY-SA 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:FielCelebrandoLibertadores.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80",
+      img: "assets/img/corinthians/mundial-2012.webp",
       year: "2012",
       title: "Bicampeão Mundial",
-      caption: "Em Yokohama, o gol de Paolo Guerrero e as defesas de Cássio garantem o 1 a 0 sobre o Chelsea e o bicampeonato mundial."
+      caption: "Em Yokohama, o gol de Paolo Guerrero e as defesas de Cássio garantem o 1 a 0 sobre o Chelsea e o bicampeonato mundial.",
+      alt: "O elenco comemora no pódio do Mundial de Clubes, em Yokohama",
+      credit: {
+        author: "Tomofumi Kitano",
+        license: "CC BY 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:Corinthians_Club_World_Cup_2012.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1200&q=80",
+      img: "assets/img/corinthians/arena-2014.webp",
       year: "2014",
       title: "Arena Corinthians",
-      caption: "O estádio do clube, em Itaquera, é inaugurado e recebe a abertura da Copa do Mundo. Hoje se chama Neo Química Arena."
+      caption: "O estádio do clube, em Itaquera, é inaugurado e recebe a abertura da Copa do Mundo. Hoje se chama Neo Química Arena.",
+      alt: "A Arena Corinthians na véspera da abertura da Copa do Mundo de 2014",
+      credit: {
+        author: "Marcello Casal Jr/ABr",
+        license: "CC BY 3.0 br",
+        url: "https://commons.wikimedia.org/wiki/File:Itaquer%C3%A3o_externa.jpg"
+      }
     }
   ],
   // Escalações dos jogos decisivos de cada título, com a fonte de cada uma.

@@ -141,7 +141,11 @@ export default {
       initials: "RO",
       badge: "Baixinho",
       photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Senadores_da_57%C2%AA_Legislatura_%2852689451805%29_%28cropped_-_3x4%29.jpg/500px-Senadores_da_57%C2%AA_Legislatura_%2852689451805%29_%28cropped_-_3x4%29.jpg",
-      photoCredit: "Rodrigo Viana/Senado Federal (CC BY 2.0)"
+      photoCredit: {
+        author: "Rodrigo Viana/Senado Federal",
+        license: "CC BY 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:Senadores_da_57%C2%AA_Legislatura_(52689451805)_(cropped_-_3x4).jpg"
+      }
     },
     {
       name: "Edmundo",

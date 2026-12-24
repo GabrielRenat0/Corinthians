@@ -74,14 +74,21 @@ export async function loadClub(slug) {
  * @property {string} color    - Cor de fundo do card
  * @property {string} initials - Usadas quando não há foto
  * @property {string} badge    - Apelido/título
- * @property {string} [photo]
- * @property {string} [photoCredit] - Autor e licença da foto
+ * @property {string} [photo]            - Caminho local (assets/img/<clube>/...) ou URL
+ * @property {ImageCredit} [photoCredit] - Listado em "Créditos das imagens", no rodapé
  *
  * @typedef {Object} SlideEntry
  * @property {string} img
  * @property {string} year
  * @property {string} title
  * @property {string} caption
+ * @property {string} [alt]           - O que a foto mostra (texto alternativo e linha de crédito)
+ * @property {ImageCredit} [credit]   - Exibido no slide e no rodapé
+ *
+ * @typedef {Object} ImageCredit
+ * @property {string} author  - Autor ou acervo (ex.: "Tomofumi Kitano", "Arquivo Nacional")
+ * @property {string} license - Ex.: "CC BY-SA 3.0", "CC BY 3.0 br", "CC0", "Domínio público"
+ * @property {string} url     - Página do arquivo de origem (ex.: Wikimedia Commons)
  *
  * @typedef {Object} LineupEntry
  * @property {string} title
