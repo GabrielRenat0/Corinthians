@@ -133,7 +133,12 @@ export default {
       color: "#8c1019",
       initials: "ZI",
       badge: "Galinho de Quintino",
-      photo: "https://cdn-img.staticzz.com/img/planteis/new/27/97/12797_zico_20240519215736.jpg"
+      photo: "assets/img/flamengo/zico.webp",
+      photoCredit: {
+        author: "El Gráfico",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Zico_flamengo_elgrafico.jpg"
+      }
     },
     {
       name: "Júnior",
@@ -145,7 +150,13 @@ export default {
       highlight: "Recordista de jogos pelo clube, foi campeão mundial como lateral em 1981 e, já como meia, capitão do título brasileiro de 1992, aos 38 anos.",
       color: "#53131a",
       initials: "JU",
-      badge: "Recordista de jogos"
+      badge: "Recordista de jogos",
+      photo: "assets/img/flamengo/junior.webp",
+      photoCredit: {
+        author: "El Gráfico",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Leovegildo_lins_da_gama_j%C3%BAnior.JPG"
+      }
     },
     {
       name: "Dida",
@@ -157,7 +168,13 @@ export default {
       highlight: "Segundo maior artilheiro da história do clube, fez os quatro gols da vitória por 4 a 1 sobre o America que deu ao Flamengo o tricampeonato carioca de 1955.",
       color: "#6a1018",
       initials: "DI",
-      badge: "2º maior artilheiro"
+      badge: "2º maior artilheiro",
+      photo: "assets/img/flamengo/dida.webp",
+      photoCredit: {
+        author: "Arquivo Nacional (Correio da Manhã)",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Dida,_1961.tif"
+      }
     },
     {
       name: "Petkovic",
@@ -169,7 +186,13 @@ export default {
       highlight: "Fez de falta, no fim do jogo, o gol do 3 a 1 sobre o Vasco que deu ao clube o tricampeonato carioca de 2001. Voltou em 2009 e foi campeão brasileiro.",
       color: "#4b151b",
       initials: "PE",
-      badge: "Maestro sérvio"
+      badge: "Maestro sérvio",
+      photo: "assets/img/flamengo/petkovic.webp",
+      photoCredit: {
+        author: "Marcello Casal Jr/ABr",
+        license: "CC BY 3.0 br",
+        url: "https://commons.wikimedia.org/wiki/File:Petkovic_Ordem_do_Rio_Branco_Cropped.png"
+      }
     },
     {
       name: "Adriano",
@@ -181,7 +204,13 @@ export default {
       highlight: "Voltou ao clube em 2009 e foi um dos artilheiros do Brasileirão daquele ano, com 19 gols, no título decidido na última rodada.",
       color: "#76131a",
       initials: "AD",
-      badge: "Imperador"
+      badge: "Imperador",
+      photo: "assets/img/flamengo/adriano.webp",
+      photoCredit: {
+        author: "Alex Carvalho",
+        license: "CC BY-SA 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:Adriano_Leite_Ribeiro_(cropped).jpg"
+      }
     },
     {
       name: "Gabigol",
@@ -194,7 +223,12 @@ export default {
       color: "#71131b",
       initials: "GB",
       badge: "Herói de 2019",
-      photo: "https://static1.purepeople.com.br/articles/5/35/87/65/%40/4110001-gabigol-tem-recebido-diversas-homenagens-580x0-2.jpg"
+      photo: "assets/img/flamengo/gabigol.webp",
+      photoCredit: {
+        author: "Arthur Miranda",
+        license: "CC0",
+        url: "https://commons.wikimedia.org/wiki/File:Gabriel_Barbosa_2022.jpg"
+      }
     },
     {
       name: "Arrascaeta",
@@ -206,7 +240,13 @@ export default {
       highlight: "Titular nas finais das Libertadores de 2019, 2022 e 2025, armou o gol de empate contra o River Plate e cobrou o escanteio do gol do título de 2025.",
       color: "#80121a",
       initials: "AR",
-      badge: "Tricampeão da América"
+      badge: "Tricampeão da América",
+      photo: "assets/img/flamengo/arrascaeta.webp",
+      photoCredit: {
+        author: "Ailura",
+        license: "CC BY-SA 3.0 at",
+        url: "https://commons.wikimedia.org/wiki/File:Giorgian_De_Arrascaeta_20171114_AUT_URU_4546_(cropped).jpg"
+      }
     },
     {
       name: "Bruno Henrique",
@@ -219,33 +259,63 @@ export default {
       color: "#5c1119",
       initials: "BH",
       badge: "Capitão em 2025",
-      photo: "https://www.ogol.com.br/img/planteis/new/34/72/14253472_bruno_henrique_20250616144801.jpg"
+      photo: "assets/img/flamengo/bruno-henrique.webp",
+      photoCredit: {
+        author: "Segue o Baile",
+        license: "CC BY 3.0",
+        url: "https://commons.wikimedia.org/wiki/File:Bruno_Henrique.2019.jpg"
+      }
     }
   ],
+  // Fotos do Wikimedia Commons (licenças livres), baixadas em dez/2026 para assets/img/flamengo/.
   carousel: [
     {
-      img: "https://images.unsplash.com/photo-1521731978332-9e9e714bdd20?w=1200&q=80",
+      img: "assets/img/flamengo/libertadores-1981.webp",
       year: "1981",
       title: "O mundo é rubro-negro",
-      caption: "Zico e sua geração vencem o Liverpool e conquistam o Mundial em Tóquio."
+      caption: "Zico e sua geração vencem o Liverpool e conquistam o Mundial em Tóquio.",
+      alt: "Adílio e Júnior erguem a taça da Libertadores de 1981 na volta olímpica em Montevidéu, ao lado de Zico, Leandro e Mozer",
+      credit: {
+        author: "El Gráfico",
+        license: "Domínio público",
+        url: "https://commons.wikimedia.org/wiki/File:Flamengo_v_cobreloa_1981_01.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1577223625816-7546f13df25d?w=1200&q=80",
+      img: "assets/img/flamengo/final-lima-2019.webp",
       year: "2019",
       title: "A noite de Lima",
-      caption: "Dois gols de Gabigol viram a final e dão ao Flamengo sua segunda Libertadores."
+      caption: "Dois gols de Gabigol viram a final e dão ao Flamengo sua segunda Libertadores.",
+      alt: "Cerimônia de abertura da final da Libertadores de 2019, no Estádio Monumental de Lima",
+      credit: {
+        author: "Sigloestadio21",
+        license: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Finallibertadores.jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80",
+      img: "assets/img/flamengo/hexa-2009.webp",
       year: "2019",
       title: "Campeão brasileiro",
-      caption: "A torcida celebra uma campanha dominante e uma das equipes mais marcantes do século."
+      caption: "A torcida celebra uma campanha dominante e uma das equipes mais marcantes do século.",
+      alt: "Torcedor fantasiado festeja o título brasileiro de 2009 no Maracanã",
+      credit: {
+        author: "Alex Carvalho",
+        license: "CC BY-SA 2.0",
+        url: "https://commons.wikimedia.org/wiki/File:FLAMENGO_HEXA_(4171124542).jpg"
+      }
     },
     {
-      img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
+      img: "assets/img/flamengo/maracana-2022.webp",
       year: "2022",
       title: "Tricampeão da América",
-      caption: "Gabigol decide contra o Athletico-PR e o Flamengo levanta mais uma taça continental."
+      caption: "Gabigol decide contra o Athletico-PR e o Flamengo levanta mais uma taça continental.",
+      alt: "Maracanã lotado em jogo do Flamengo contra o Fortaleza, em junho de 2022",
+      credit: {
+        author: "Boaventuravinicius",
+        license: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Maracan%C3%A3_Stadium_(June_2022).jpg"
+      }
     }
   ],
   lineups: {
