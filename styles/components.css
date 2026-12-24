@@ -376,6 +376,8 @@
 
 /* No celular o slide é baixo: fica só "Foto: autor · licença" (a descrição continua no alt) */
 @media (max-width: 600px) {
+  /* Espaço embaixo para a legenda não ficar sob os controles (pausa + dots) */
+  .carousel__caption { padding-bottom: 3rem; }
   .carousel__credit { margin-top: 0.5rem; font-size: 0.7rem; }
   .carousel__credit-desc { display: none; }
 }
@@ -420,30 +422,88 @@
   .carousel__btn { display: none; }
 }
 
-/* ── Dots ── */
-.carousel__dots {
+/* ── Controles: pausa + dots ── */
+.carousel__controls {
   position: absolute;
-  bottom: clamp(0.8rem, 2vw, 1.2rem);
-  right: clamp(1.5rem, 4vw, 3rem);
+  bottom: clamp(0.5rem, 1.6vw, 1rem);
+  right: clamp(1rem, 3.5vw, 2.6rem);
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 4px;
   z-index: 10;
 }
 
-.carousel__dot {
-  width: 8px;
-  height: 8px;
+.carousel__pause {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border-radius: 50%;
-  background: rgba(245,242,237,0.35);
+  background: rgba(10,10,10,0.55);
+  border: 1px solid rgba(200,169,110,0.35);
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.carousel__pause:hover {
+  background: rgba(200,169,110,0.2);
+  border-color: var(--accent);
+}
+
+.carousel__pause svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.carousel__play-icon,
+.carousel__pause.is-paused .carousel__pause-icon { display: none; }
+.carousel__pause.is-paused .carousel__play-icon { display: block; }
+
+/* ── Dots ── */
+.carousel__dots {
+  display: flex;
+}
+
+/* O botão tem 24px (alvo de toque); o ponto visível é desenhado no ::before */
+.carousel__dot {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
   border: none;
   cursor: pointer;
-  transition: background 0.3s, transform 0.3s, width 0.3s;
+  transition: width 0.3s;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   padding: 0;
 }
 
+.carousel__dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(245,242,237,0.35);
+  transition: background 0.3s, width 0.3s;
+}
+
+.carousel__dot:hover::before {
+  background: rgba(245,242,237,0.7);
+}
+
 .carousel__dot.active {
+  width: 32px;
+}
+
+.carousel__dot.active::before {
   background: var(--accent);
   /* Dot ativo vira uma pílula horizontal */
   width: 22px;
@@ -691,4 +751,18 @@
 /* Destaque descritivo do ídolo (sem aspas): usado quando não há citação com fonte */
 .idol-card__quote--plain {
   font-style: normal;
+}
+
+/* ==============================
+   REDUCED MOTION
+   Fica aqui, depois das regras dos cartões, para valer sobre elas
+   (o resto da preferência está em base.css)
+============================== */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item,
+  .title-card,
+  .idol-card {
+    opacity: 1;
+    transform: none;
+  }
 }

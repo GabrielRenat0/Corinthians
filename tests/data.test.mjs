@@ -71,6 +71,11 @@ describe('registro de clubes e páginas', () => {
         /href="\.\.\/index\.html"/,
         `clubes/${slug}.html: o botão de voltar deveria ir para ../index.html`
       );
+      assert.ok(
+        html.includes(`<link rel="modulepreload" href="../data/clubs/${slug}.js" />`),
+        `clubes/${slug}.html: falta o modulepreload de ../data/clubs/${slug}.js`
+      );
+      assert.ok(html.includes('<meta name="description"'), `clubes/${slug}.html: falta a meta description`);
     }
   });
 

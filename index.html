@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brasileirão 2026 – Série A</title>
+  <meta name="description" content="Classificação do Brasileirão Série A atualizada todos os dias, com artilharia, assistências, jogos e a história dos clubes." />
+  <link rel="canonical" href="https://gabrielrenat0.github.io/Corinthians/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Brasileirão Série A · História dos clubes" />
+  <meta property="og:title" content="Brasileirão Série A — Tabela e história dos clubes" />
+  <meta property="og:description" content="Classificação do Brasileirão Série A atualizada todos os dias, com artilharia, assistências, jogos e a história dos clubes." />
+  <meta property="og:url" content="https://gabrielrenat0.github.io/Corinthians/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="styles/home.css" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
 </head>
@@ -21,10 +33,10 @@
       Acompanhe a classificação do campeonato<br />e explore a história dos clubes.
     </p>
     <div class="home-hero__season">🏆 &nbsp; 20 clubes · 38 rodadas · 380 jogos</div>
-    <div class="home-hero__scroll"><span>↓</span>tabela</div>
+    <div class="home-hero__scroll" aria-hidden="true"><span>↓</span>tabela</div>
   </header>
 
-  <section class="standings-section">
+  <main id="conteudo" class="standings-section">
     <div class="standings-section__header">
       <h2>Tabela &amp; <em>Panorama <span data-season>2026</span></em></h2>
       <p>Classificação, destaques individuais e o calendário de jogos da Série A, atualizados todos os dias.</p>
@@ -50,7 +62,11 @@
       <!-- Coluna 3: Jogos (Placares e Próximas Rodadas) -->
       <aside class="league-col league-col--matches" id="matchesContainer" aria-label="Central de jogos"></aside>
     </div>
-  </section>
+
+    <noscript>
+      <p class="home-noscript">A tabela, os destaques e os jogos são montados com JavaScript. Ative-o para ver os dados.</p>
+    </noscript>
+  </main>
 
   <footer class="home-footer">
     <p>© 2026 — Projeto educacional não-oficial. Dados: football-data.org.</p>

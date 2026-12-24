@@ -13,7 +13,7 @@ export class StatsPanel extends Panel {
    * @param {Object<string, import('../../data/clubs/index.js').StatCategory>} stats - Rankings por aba
    */
   constructor(overlayId, stats = {}) {
-    super('statsPanel', 'statsFab', 'statsClose', overlayId);
+    super('statsPanel', 'statsFab', 'statsClose', overlayId, 'fabToggle');
 
     // Estado interno encapsulado
     this._stats     = stats;
@@ -40,8 +40,10 @@ export class StatsPanel extends Panel {
   _bindTabEvents() {
     this._tabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        this._tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
+        this._tabs.forEach(t => {
+          t.classList.toggle('active', t === tab);
+          t.setAttribute('aria-pressed', t === tab);
+        });
         this._activeTab = tab.dataset.tab;
         this._renderTab(this._activeTab);
       });

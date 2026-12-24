@@ -9,11 +9,14 @@
   backdrop-filter: blur(3px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  /* Fechado, fica fora da renderização: o blur em tela cheia custa caro mesmo invisível */
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s;
 }
 .lineup-overlay.open {
   opacity: 1;
   pointer-events: all;
+  visibility: visible;
 }
 
 /* ==============================

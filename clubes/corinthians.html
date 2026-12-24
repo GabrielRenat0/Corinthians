@@ -4,17 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sport Club Corinthians Paulista — História</title>
+  <meta name="description" content="A história do povo que mais sofre e mais conquista no futebol brasileiro. Linha do tempo, ídolos, títulos, grandes momentos, escalações e estatísticas." />
+  <link rel="canonical" href="https://gabrielrenat0.github.io/Corinthians/clubes/corinthians.html" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Brasileirão Série A · História dos clubes" />
+  <meta property="og:title" content="Sport Club Corinthians Paulista — História" />
+  <meta property="og:description" content="A história do povo que mais sofre e mais conquista no futebol brasileiro. Linha do tempo, ídolos, títulos, grandes momentos, escalações e estatísticas." />
+  <meta property="og:url" content="https://gabrielrenat0.github.io/Corinthians/clubes/corinthians.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../styles/base.css" />
   <link rel="stylesheet" href="../styles/layout.css" />
   <link rel="stylesheet" href="../styles/components.css" />
   <link rel="stylesheet" href="../styles/panels.css" />
   <link rel="stylesheet" href="../styles/club-themes.css" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
+  <!-- Baixa os dados do clube já no início (sem isso, só seriam pedidos depois de todo o JS carregar) -->
+  <link rel="modulepreload" href="../data/clubs/corinthians.js" />
 </head>
 <body class="club--corinthians">
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
   <a href="../index.html" class="btn-voltar">← Tabela</a>
   <!-- Conteúdo montado por js/club-page.js a partir de data/clubs/corinthians.js -->
   <div id="clubApp" data-club="corinthians"></div>
+  <noscript>
+    <p class="club-error">Esta página precisa de JavaScript para mostrar a história do clube. <a href="../index.html">Voltar para a tabela</a></p>
+  </noscript>
   <script type="module" src="../js/club-page.js"></script>
 </body>
 </html>

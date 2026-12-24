@@ -51,18 +51,34 @@ export class Navbar {
   _bindBurger() {
     if (!this._burger || !this._mobile) return;
 
+    this._setMobileOpen(false);
     this._burger.addEventListener('click', () => {
-      const isOpen = this._mobile.classList.toggle('open');
-      this._burger.classList.toggle('open', isOpen);
+      this._setMobileOpen(!this._mobile.classList.contains('open'));
     });
 
     // Fecha ao clicar em qualquer link
     document.querySelectorAll('.navbar__link, .navbar__mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        this._mobile.classList.remove('open');
-        this._burger.classList.remove('open');
-      });
+      link.addEventListener('click', () => this._setMobileOpen(false));
     });
+
+    // Esc fecha o menu e devolve o foco ao hambúrguer
+    this._mobile.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      this._setMobileOpen(false);
+      this._burger.focus();
+    });
+  }
+
+  /**
+   * Fechado, o menu mobile fica `inert`: seus links saem do Tab e dos leitores de tela.
+   * @param {boolean} isOpen
+   */
+  _setMobileOpen(isOpen) {
+    this._mobile.classList.toggle('open', isOpen);
+    this._mobile.inert = !isOpen;
+    this._burger.classList.toggle('open', isOpen);
+    this._burger.setAttribute('aria-expanded', isOpen);
+    this._burger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
   }
 
   /** Marca o link ativo conforme a seção visível na tela */

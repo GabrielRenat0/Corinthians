@@ -108,12 +108,14 @@
   color: rgba(0, 0, 0, 0.24);
 }
 
-.auto-theme .carousel__btn {
+.auto-theme .carousel__btn,
+.auto-theme .carousel__pause {
   background: color-mix(in srgb, var(--black) 72%, transparent);
   border-color: color-mix(in srgb, var(--accent) 48%, transparent);
 }
 
-.auto-theme .carousel__btn:hover {
+.auto-theme .carousel__btn:hover,
+.auto-theme .carousel__pause:hover {
   background: color-mix(in srgb, var(--accent) 28%, transparent);
   border-color: var(--accent);
 }
@@ -351,12 +353,14 @@
   color: rgba(0, 17, 63, 0.25);
 }
 
-.club--cruzeiro .carousel__btn {
+.club--cruzeiro .carousel__btn,
+.club--cruzeiro .carousel__pause {
   background: rgba(3, 17, 46, 0.68);
   border-color: rgba(159, 211, 255, 0.42);
 }
 
-.club--cruzeiro .carousel__btn:hover {
+.club--cruzeiro .carousel__btn:hover,
+.club--cruzeiro .carousel__pause:hover {
   background: rgba(89, 170, 239, 0.28);
   border-color: var(--accent);
 }

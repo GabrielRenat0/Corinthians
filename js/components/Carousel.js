@@ -1,9 +1,15 @@
 import { escapeHtml } from '../utils/html.js';
 import { creditText } from '../utils/credits.js';
 
+/** Intervalo da troca automática de slides, em ms. */
+const AUTOPLAY_MS = 10000;
+
 /**
  * @class Carousel
  * @classdesc Carrossel de grandes momentos com autoplay, swipe e teclado.
+ *
+ * A troca automática começa ligada, exceto com "reduzir movimento" no sistema;
+ * para enquanto o mouse ou o foco estão no carrossel; e pode ser pausada no botão.
  */
 export class Carousel {
   /**
@@ -13,20 +19,27 @@ export class Carousel {
    * @param {string} nextId   - ID do botão "próximo"
    * @param {string} wrapperId- ID do wrapper externo (para keydown)
    * @param {import('../../data/clubs/index.js').SlideEntry[]} items - Momentos exibidos
+   * @param {string} [pauseId] - ID do botão que pausa/retoma a troca automática
    */
-  constructor(trackId, dotsId, prevId, nextId, wrapperId, items = []) {
-    this._track   = document.getElementById(trackId);
-    this._dotsEl  = document.getElementById(dotsId);
-    this._prevBtn = document.getElementById(prevId);
-    this._nextBtn = document.getElementById(nextId);
-    this._wrapper = document.getElementById(wrapperId);
-    this._items   = items;
+  constructor(trackId, dotsId, prevId, nextId, wrapperId, items = [], pauseId) {
+    this._track    = document.getElementById(trackId);
+    this._dotsEl   = document.getElementById(dotsId);
+    this._prevBtn  = document.getElementById(prevId);
+    this._nextBtn  = document.getElementById(nextId);
+    this._wrapper  = document.getElementById(wrapperId);
+    this._pauseBtn = pauseId ? document.getElementById(pauseId) : null;
+    this._items    = items;
 
     this._current = 0;
     this._startX  = 0;
     this._timer   = null;
     this._slides  = [];
     this._dots    = [];
+
+    // Estado da troca automática
+    this._playing = false; // ligada pelo usuário (ou por padrão)
+    this._hovered = false;
+    this._focused = false;
   }
 
   /** Renderiza slides, ativa controles e inicia autoplay */
@@ -41,22 +54,27 @@ export class Carousel {
     this._bindControls();
     this._bindTouch();
     this._bindKeyboard();
+    this._bindPauseTriggers();
     this._goTo(0);
 
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this._startAutoplay();
-    }
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._setPlaying(!reduceMotion && this._items.length > 1);
   }
 
   // ── Privado ───────────────────────────────────────────────────────
 
   /** Cria slides e dots no DOM */
   _render() {
+    const total = this._items.length;
+
     this._items.forEach((item, i) => {
       // Slide
       const slide = document.createElement('div');
       slide.className = 'carousel__slide';
-      slide.setAttribute('aria-hidden', i !== 0);
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', (i + 1) + ' de ' + total + ': ' + item.title);
+      slide.inert = i !== 0;
       // Linha de crédito: o que a foto mostra, autor e licença
       const credit = item.credit
         ? '<p class="carousel__credit">' + (item.alt ? '<span class="carousel__credit-desc">' + escapeHtml(item.alt) + '. </span>' : '') + creditText(item.credit) + '</p>'
@@ -77,8 +95,9 @@ export class Carousel {
 
       // Dot
       const dot = document.createElement('button');
+      dot.type = 'button';
       dot.className = 'carousel__dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.setAttribute('aria-label', 'Ir para o slide ' + (i + 1) + ': ' + item.title);
       dot.addEventListener('click', () => this._goTo(i));
       this._dotsEl?.appendChild(dot);
       this._dots.push(dot);
@@ -94,26 +113,34 @@ export class Carousel {
     if (total === 0) return;
 
     this._slides[this._current].classList.remove('active');
-    this._slides[this._current].setAttribute('aria-hidden', 'true');
+    this._slides[this._current].inert = true;
     this._dots[this._current].classList.remove('active');
+    this._dots[this._current].removeAttribute('aria-current');
 
     this._current = (index + total) % total;
 
     this._slides[this._current].classList.add('active');
-    this._slides[this._current].setAttribute('aria-hidden', 'false');
+    this._slides[this._current].inert = false;
     this._dots[this._current].classList.add('active');
+    this._dots[this._current].setAttribute('aria-current', 'true');
 
     this._track.style.transform = 'translateX(-' + (this._current * 100) + '%)';
-    this._resetAutoplay();
+    // Recomeça a contagem para o slide novo ficar o tempo inteiro na tela
+    this._syncAutoplay(true);
   }
 
   _next() { this._goTo(this._current + 1); }
   _prev() { this._goTo(this._current - 1); }
 
-  /** Registra eventos dos botões prev/next */
+  /** Registra eventos dos botões prev/next/pausa */
   _bindControls() {
     this._prevBtn?.addEventListener('click', () => this._prev());
     this._nextBtn?.addEventListener('click', () => this._next());
+    this._pauseBtn?.addEventListener('click', () => {
+      // Quem pede para retomar quer ver os slides andando, mesmo com o mouse ou o foco aqui
+      if (!this._playing) this._hovered = this._focused = false;
+      this._setPlaying(!this._playing);
+    });
   }
 
   /** Swipe por toque (mobile) */
@@ -136,12 +163,52 @@ export class Carousel {
     });
   }
 
-  _startAutoplay() {
-    this._timer = setInterval(() => this._next(), 10000);
+  /** A troca automática para enquanto o mouse ou o foco estão no carrossel */
+  _bindPauseTriggers() {
+    if (!this._wrapper) return;
+    this._wrapper.addEventListener('mouseenter', () => { this._hovered = true;  this._syncAutoplay(); });
+    this._wrapper.addEventListener('mouseleave', () => { this._hovered = false; this._syncAutoplay(); });
+    // Só o foco do teclado pausa (o clique do mouse também foca os botões)
+    this._wrapper.addEventListener('focusin', e => {
+      if (!e.target.matches(':focus-visible')) return;
+      this._focused = true;
+      this._syncAutoplay();
+    });
+    this._wrapper.addEventListener('focusout', e => {
+      if (this._wrapper.contains(e.relatedTarget)) return;
+      this._focused = false;
+      this._syncAutoplay();
+    });
   }
 
-  _resetAutoplay() {
-    clearInterval(this._timer);
-    this._startAutoplay();
+  /**
+   * Liga ou desliga a troca automática (botão de pausa)
+   * @param {boolean} playing
+   */
+  _setPlaying(playing) {
+    this._playing = playing;
+    if (this._pauseBtn) {
+      this._pauseBtn.classList.toggle('is-paused', !playing);
+      this._pauseBtn.setAttribute('aria-label', playing ? 'Pausar troca automática' : 'Retomar troca automática');
+    }
+    // Sem troca automática, o leitor de tela anuncia o slide novo
+    this._track.setAttribute('aria-live', playing ? 'off' : 'polite');
+    this._syncAutoplay(true);
+  }
+
+  /**
+   * Mantém o timer de acordo com o estado: roda só se estiver ligado e
+   * ninguém estiver com o mouse ou o foco no carrossel.
+   * @param {boolean} [restart] - recomeça a contagem mesmo se já estiver rodando
+   */
+  _syncAutoplay(restart = false) {
+    const shouldRun = this._playing && !this._hovered && !this._focused;
+    if (!shouldRun || restart) {
+      clearInterval(this._timer);
+      this._timer = null;
+    }
+    if (shouldRun && !this._timer) {
+      this._timer = setInterval(() => this._next(), AUTOPLAY_MS);
+    }
   }
 }

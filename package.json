@@ -10,7 +10,7 @@
     "update-standings": "node --env-file-if-exists=.env scripts/update-standings.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "lint": "eslint .",
-    "lint:html": "html-validate index.html clubes",
+    "lint:html": "html-validate index.html 404.html clubes",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm test && npm run lint && npm run lint:html"

@@ -15,7 +15,7 @@ export class LineupPanel extends Panel {
    */
   constructor(overlayId, lineups = {}, featuredYear) {
     // Chama o construtor da classe pai (Panel)
-    super('lineupPanel', 'lineupFab', 'lineupClose', overlayId);
+    super('lineupPanel', 'lineupFab', 'lineupClose', overlayId, 'fabToggle');
 
     // Estado interno encapsulado
     this._lineups = lineups;
@@ -56,6 +56,7 @@ export class LineupPanel extends Panel {
       const btn = document.createElement('button');
       btn.className   = 'lineup-year-btn' + (year === this._activeYear ? ' active' : '');
       btn.textContent = year;
+      btn.setAttribute('aria-pressed', year === this._activeYear);
       btn.addEventListener('click', () => this._selectYear(year));
       this._yearsEl.appendChild(btn);
     });
@@ -70,7 +71,9 @@ export class LineupPanel extends Panel {
 
     // Atualiza estado visual dos botões
     this._yearsEl.querySelectorAll('.lineup-year-btn').forEach(btn => {
-      btn.classList.toggle('active', parseInt(btn.textContent) === year);
+      const isActive = parseInt(btn.textContent) === year;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive);
     });
 
     // Scroll suave para o botão ativo

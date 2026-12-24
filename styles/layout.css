@@ -40,7 +40,8 @@ blockquote {
 }
 
 blockquote em {
-  color: var(--accent);
+  /* Um pouco mais claro que o destaque: o fundo da citação é escuro e o texto não é grande */
+  color: color-mix(in srgb, var(--accent) 75%, var(--white));
   font-style: normal;
 }
 
@@ -367,7 +368,9 @@ blockquote em {
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 4px;
+  /* Área de toque de ~42px; a margem negativa mantém o lugar do ícone */
+  padding: 10px;
+  margin: -6px;
   touch-action: manipulation;
 }
 

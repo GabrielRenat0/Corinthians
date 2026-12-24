@@ -18,27 +18,24 @@ export class FabMenu {
   /** Ativa os eventos do menu */
   init() {
     if (!this._toggle) return;
+    this._setOpen(false);
     this._bindToggle();
     this._bindOptions();
     this._bindOutsideClick();
+    this._bindEscape();
   }
 
   // ── Privado ───────────────────────────────────────────────────────
 
   /** Abre/fecha o menu ao clicar no botão principal */
   _bindToggle() {
-    this._toggle.addEventListener('click', () => {
-      this._isOpen = !this._isOpen;
-      this._menu.classList.toggle('open', this._isOpen);
-      this._toggle.setAttribute('aria-expanded', this._isOpen);
-      this._options?.setAttribute('aria-hidden', !this._isOpen);
-    });
+    this._toggle.addEventListener('click', () => this._setOpen(!this._isOpen));
   }
 
   /** Fecha o menu ao clicar em qualquer opção */
   _bindOptions() {
     document.querySelectorAll('.fab-option').forEach(btn => {
-      btn.addEventListener('click', () => this._close());
+      btn.addEventListener('click', () => this._setOpen(false));
     });
   }
 
@@ -46,15 +43,33 @@ export class FabMenu {
   _bindOutsideClick() {
     document.addEventListener('click', e => {
       if (this._isOpen && !this._menu.contains(e.target)) {
-        this._close();
+        this._setOpen(false);
       }
     });
   }
 
-  _close() {
-    this._isOpen = false;
-    this._menu.classList.remove('open');
-    this._toggle.setAttribute('aria-expanded', 'false');
-    this._options?.setAttribute('aria-hidden', 'true');
+  /** Esc fecha o menu e devolve o foco ao botão principal; sair dele com o Tab também fecha */
+  _bindEscape() {
+    this._menu.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !this._isOpen) return;
+      this._setOpen(false);
+      this._toggle.focus();
+    });
+    this._menu.addEventListener('focusout', e => {
+      if (this._isOpen && e.relatedTarget && !this._menu.contains(e.relatedTarget)) {
+        this._setOpen(false);
+      }
+    });
+  }
+
+  /**
+   * Fechadas, as opções ficam `inert`: saem do Tab e dos leitores de tela.
+   * @param {boolean} isOpen
+   */
+  _setOpen(isOpen) {
+    this._isOpen = isOpen;
+    this._menu.classList.toggle('open', isOpen);
+    this._toggle.setAttribute('aria-expanded', isOpen);
+    if (this._options) this._options.inert = !isOpen;
   }
 }

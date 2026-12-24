@@ -101,19 +101,41 @@ Instale as ferramentas de desenvolvimento uma vez com `npm install`. Depois:
 
 - `npm test` — testa os dados dos clubes: rankings em ordem decrescente, escalações com 11 titulares e formação compatível, nomes sem repetição, fontes e créditos preenchidos, fotos que existem em `assets/img/` e uma página em `clubes/` para cada clube do registro;
 - `npm run lint` — ESLint no JavaScript;
-- `npm run lint:html` — valida o HTML de `index.html` e das páginas em `clubes/`;
+- `npm run lint:html` — valida o HTML de `index.html`, `404.html` e das páginas em `clubes/`;
 - `npm run check` — os três acima, na ordem;
 - `npm run format` — formata o código com o Prettier (os dados em `data/clubs/` ficam de fora, porque são editados à mão).
 
 O GitHub Actions roda o `npm test`, o lint e a validação de HTML a cada push na `main` e em cada pull request (`.github/workflows/ci.yml`).
+
+## Acessibilidade, SEO e desempenho
+
+- Dá para usar o site todo só com o teclado: foco visível em links e botões, link "Pular para o conteúdo" nas páginas dos clubes, menus com `aria-expanded`, e painéis de escalações e estatísticas que funcionam como diálogo (o foco fica preso no painel, o Esc fecha e o foco volta para onde estava).
+- O carrossel tem botão de pausa e para quando o mouse ou o foco do teclado está nele. Com "reduzir movimento" ligado no sistema, ele começa parado e as animações de entrada são desligadas.
+- Cada página tem `meta description`, Open Graph e favicon. Endereços que não existem caem na `404.html`.
+
+Notas do Lighthouse 13.9.1 (celular simulado, servidor local, 24/12/2026):
+
+| Página | Desempenho | Acessibilidade | Boas práticas | SEO |
+|---|---|---|---|---|
+| Home (`index.html`) | 100 | 100 | 100 | 100 |
+| Corinthians | 65 | 100 | 100 | 100 |
+| Cruzeiro | 72 | 100 | 100 | 100 |
+| Flamengo | 94 | 100 | 100 | 100 |
+| São Paulo | 91 | 100 | 100 | 100 |
+| Vasco | 86 | 100 | 100 | 100 |
+
+A nota de desempenho das páginas de clube varia muito de uma rodada para outra: a mesma página já marcou de 65 a 94. Quase todo o tempo de bloqueio medido é a inicialização da GPU emulada do Chrome headless que o Lighthouse abre a cada teste, e aparece até com a página vazia.
 
 ## Estrutura do projeto
 
 ```text
 .
 ├── index.html                 # Painel principal do Brasileirão
+├── 404.html                   # Página de endereço não encontrado (GitHub Pages)
 ├── clubes/                    # Páginas históricas, uma por clube (corinthians.html, flamengo.html...)
-├── assets/img/                # Fotos dos clubes, uma pasta por clube
+├── assets/
+│   ├── favicon.svg            # Ícone do site
+│   └── img/                   # Fotos dos clubes, uma pasta por clube
 ├── data/
 │   ├── clubs/                 # Conteúdo histórico, um arquivo por clube (+ index.js)
 │   ├── clubs-meta.js          # Nomes e cores dos 20 clubes (usado pelo script)

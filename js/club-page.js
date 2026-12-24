@@ -44,8 +44,18 @@ const STAT_TAB_LABELS = {
 function renderStatTabs(stats = {}) {
   return Object.entries(stats).map(([key, category], index) => {
     const label = category.tab || STAT_TAB_LABELS[key] || category.title;
-    return `<button class="stats-tab${index === 0 ? ' active' : ''}" data-tab="${escapeHtml(key)}">${escapeHtml(category.icon || '')} ${escapeHtml(label)}</button>`;
+    return `<button class="stats-tab${index === 0 ? ' active' : ''}" type="button" data-tab="${escapeHtml(key)}" aria-pressed="${index === 0}">${escapeHtml(category.icon || '')} ${escapeHtml(label)}</button>`;
   }).join('');
+}
+
+/**
+ * Põe um espaço antes de cada <br>: no celular o CSS esconde as quebras de
+ * linha do subtítulo e da citação, e sem o espaço as palavras grudariam.
+ * @param {string} html
+ * @returns {string}
+ */
+function spaceBeforeBreaks(html = '') {
+  return String(html).replace(/\s*<br\s*\/?>\s*/gi, ' <br>');
 }
 
 /**
@@ -63,17 +73,17 @@ function renderClubShell(data) {
     .join('\n          ');
 
   return `
-    <nav class="navbar" id="navbar">
+    <nav class="navbar" id="navbar" aria-label="Seções da página">
       <div class="navbar__inner">
         <span class="navbar__brand">${shortName}</span>
         <div class="navbar__links">
           ${navLinks('navbar__link')}
         </div>
-        <button class="navbar__burger" id="navBurger" aria-label="Menu">
+        <button class="navbar__burger" id="navBurger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMobile">
           <span></span><span></span><span></span>
         </button>
       </div>
-      <div class="navbar__mobile" id="navMobile">
+      <div class="navbar__mobile" id="navMobile" inert>
           ${navLinks('navbar__mobile-link')}
       </div>
     </nav>
@@ -86,16 +96,17 @@ function renderClubShell(data) {
         <h1 class="hero__title">
           ${heroLines.map((line, index) => `<span class="${index === 1 ? 'accent' : ''}">${escapeHtml(line)}</span>`).join('')}
         </h1>
-        <p class="hero__sub">${data.subtitle}</p>
-        <button class="hero__cta" id="heroCta">Explorar história</button>
+        <p class="hero__sub">${spaceBeforeBreaks(data.subtitle)}</p>
+        <button class="hero__cta" id="heroCta" type="button">Explorar história</button>
       </div>
       <div class="hero__badge">
         <img class="hero__crest" src="${escapeHtml(data.crest)}" alt="Escudo do ${name}" />
       </div>
-      <div class="scroll-hint"><span>↓</span></div>
+      <div class="scroll-hint" aria-hidden="true"><span>↓</span></div>
     </header>
 
-    <section class="stats-bar">
+    <main id="conteudo" tabindex="-1">
+    <section class="stats-bar" aria-label="${name} em números">
       ${data.heroStats.map((stat, index) => `
         <div class="stat" data-target="${escapeHtml(stat.target)}">
           <span class="stat__num" id="s${index + 1}">0</span>
@@ -104,13 +115,13 @@ function renderClubShell(data) {
       `).join('')}
     </section>
 
-    <main class="timeline-section" id="timeline">
+    <section class="timeline-section" id="timeline">
       <div class="section-header">
         <h2>A <em>linha do tempo</em></h2>
         <p>${escapeHtml(data.timelineIntro)}</p>
       </div>
       <div class="timeline" id="timelineContainer"></div>
-    </main>
+    </section>
 
     <section class="idols-section" id="idols">
       <div class="section-header">
@@ -132,57 +143,65 @@ function renderClubShell(data) {
         <h2>Grandes <em>momentos</em></h2>
         <p>${escapeHtml(data.momentsIntro)}</p>
       </div>
-      <div class="carousel" id="carousel" tabindex="0">
+      <div class="carousel" id="carousel" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Grandes momentos (use as setas do teclado)">
         <div class="carousel__track" id="carouselTrack"></div>
-        <button class="carousel__btn carousel__btn--prev" id="carouselPrev" aria-label="Anterior">&#8592;</button>
-        <button class="carousel__btn carousel__btn--next" id="carouselNext" aria-label="Próximo">&#8594;</button>
-        <div class="carousel__dots" id="carouselDots"></div>
+        <button class="carousel__btn carousel__btn--prev" id="carouselPrev" type="button" aria-label="Slide anterior">&#8592;</button>
+        <button class="carousel__btn carousel__btn--next" id="carouselNext" type="button" aria-label="Próximo slide">&#8594;</button>
+        <div class="carousel__controls">
+          <button class="carousel__pause" id="carouselPause" type="button" aria-label="Pausar troca automática">
+            <svg class="carousel__pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+            <svg class="carousel__play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+          </button>
+          <div class="carousel__dots" id="carouselDots"></div>
+        </div>
       </div>
     </section>
 
-    <section class="quote-section">
-      <blockquote>${data.quote}</blockquote>
+    <section class="quote-section" aria-label="Citação">
+      <blockquote>${spaceBeforeBreaks(data.quote)}</blockquote>
     </section>
+    </main>
 
     <footer class="footer">
       <p>© 2026 — Página histórica não-oficial sobre o ${name}</p>${renderImageCredits(data)}
     </footer>
 
     <div class="fab-menu" id="fabMenu">
-      <div class="fab-menu__options" id="fabOptions">
-        <button class="fab-option" id="lineupFab" aria-label="Ver escalações históricas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <!-- O botão vem antes das opções para o Tab seguir dele para elas (o CSS as mostra acima) -->
+      <button class="fab-toggle" id="fabToggle" type="button" aria-label="Menu: escalações e estatísticas" aria-expanded="false" aria-controls="fabOptions">
+        <svg class="fab-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+      <div class="fab-menu__options" id="fabOptions" inert>
+        <button class="fab-option" id="lineupFab" type="button" aria-label="Ver escalações históricas" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/>
           </svg>
           <span>Escalações</span>
         </button>
-        <button class="fab-option" id="statsFab" aria-label="Ver estatísticas históricas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <button class="fab-option" id="statsFab" type="button" aria-label="Ver estatísticas históricas" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
           </svg>
           <span>Estatísticas</span>
         </button>
       </div>
-      <button class="fab-toggle" id="fabToggle" aria-label="Abrir menu">
-        <svg class="fab-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/>
-        </svg>
-        <span>Menu</span>
-      </button>
     </div>
 
     <!-- Overlay compartilhado pelos dois painéis -->
-    <div class="lineup-overlay" id="lineupOverlay"></div>
+    <div class="lineup-overlay" id="lineupOverlay" aria-hidden="true"></div>
 
-    <aside class="lineup-panel" id="lineupPanel" aria-hidden="true">
+    <aside class="lineup-panel" id="lineupPanel" role="dialog" aria-modal="true" aria-labelledby="lineupTitle">
       <div class="lineup-panel__header">
         <div>
           <p class="lineup-panel__eyebrow">${name}</p>
-          <h2 class="lineup-panel__title">Escalações <em>Históricas</em></h2>
+          <h2 class="lineup-panel__title" id="lineupTitle">Escalações <em>Históricas</em></h2>
         </div>
-        <button class="lineup-panel__close" id="lineupClose" aria-label="Fechar">✕</button>
+        <button class="lineup-panel__close" id="lineupClose" type="button" aria-label="Fechar escalações">✕</button>
       </div>
-      <div class="lineup-years" id="lineupYears"></div>
+      <div class="lineup-years" id="lineupYears" role="group" aria-label="Ano da escalação"></div>
       <div class="lineup-content" id="lineupContent">
         <div class="lineup-meta" id="lineupMeta"></div>
         <div class="lineup-field" id="lineupField"></div>
@@ -190,15 +209,15 @@ function renderClubShell(data) {
       </div>
     </aside>
 
-    <aside class="stats-panel" id="statsPanel" aria-hidden="true">
+    <aside class="stats-panel" id="statsPanel" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
       <div class="lineup-panel__header">
         <div>
           <p class="lineup-panel__eyebrow">${name}</p>
-          <h2 class="lineup-panel__title">Estatísticas <em>Históricas</em></h2>
+          <h2 class="lineup-panel__title" id="statsTitle">Estatísticas <em>Históricas</em></h2>
         </div>
-        <button class="lineup-panel__close" id="statsClose" aria-label="Fechar">✕</button>
+        <button class="lineup-panel__close" id="statsClose" type="button" aria-label="Fechar estatísticas">✕</button>
       </div>
-      <div class="stats-panel__tabs" id="statsTabs">
+      <div class="stats-panel__tabs" id="statsTabs" role="group" aria-label="Categoria">
         ${renderStatTabs(data.stats)}
       </div>
       <div class="stats-panel__content" id="statsPanelContent"></div>
@@ -220,7 +239,7 @@ function initClubPage(app, data) {
   new Navbar().init();
   new Timeline('timelineContainer', data.timeline).init();
   new TitlesGrid('titlesGrid', data.titles).init();
-  new Carousel('carouselTrack', 'carouselDots', 'carouselPrev', 'carouselNext', 'carousel', data.carousel).init();
+  new Carousel('carouselTrack', 'carouselDots', 'carouselPrev', 'carouselNext', 'carousel', data.carousel, 'carouselPause').init();
   new IdolsGrid('idolsGrid', data.idols).init();
 
   new StatCounter('.stats-bar', data.heroStats.map((stat, index) => ({

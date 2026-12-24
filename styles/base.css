@@ -18,6 +18,33 @@
 
 html { scroll-behavior: smooth; }
 
+/* Foco visível do teclado em links, botões e demais controles */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Alvo do "Pular para o conteúdo": recebe foco por script, sem contorno */
+main:focus { outline: none; }
+
+/* Link "Pular para o conteúdo": aparece só quando recebe o foco do teclado */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.6rem 1.2rem;
+  background: var(--accent);
+  color: var(--black);
+  font-family: var(--ff-display);
+  letter-spacing: 2px;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
 body {
   background: var(--black);
   color: var(--white);
@@ -34,9 +61,9 @@ body {
 ============================== */
 .hero {
   position: relative;
-  /* 100dvh usa a altura real em mobile (sem a barra do browser) */
+  /* 100vh é o fallback; 100dvh (quando suportado) usa a altura real em mobile, sem a barra do browser */
+  min-height: 100vh;
   min-height: 100dvh;
-  min-height: 100vh; /* fallback */
   background: var(--surface);
   display: flex;
   align-items: center;
@@ -48,6 +75,9 @@ body {
   position: absolute;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  /* Ladrilho de 200px: o ruído é desenhado uma vez e repetido (sem isso o filtro
+     feTurbulence seria calculado no tamanho do hero inteiro, o que pesa no carregamento) */
+  background-size: 200px 200px;
   opacity: 0.4;
   pointer-events: none;
 }
@@ -262,7 +292,8 @@ body {
   font-size: clamp(0.7rem, 2vw, 0.85rem);
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: rgba(10,10,10,0.65);
+  /* 0.75 mantém o contraste acima de 4,5:1 sobre o dourado */
+  color: rgba(10,10,10,0.75);
   /* Evita que o label quebre mal em mobile */
   word-break: break-word;
   hyphens: auto;
@@ -314,12 +345,7 @@ body {
   }
 
   html { scroll-behavior: auto; }
-
-  .timeline-item,
-  .title-card {
-    opacity: 1;
-    transform: none;
-  }
+  /* Os cartões que entram com animação ficam no fim de components.css */
 }
 
 /* ==============================
@@ -331,7 +357,8 @@ body {
   right: 2rem;
   z-index: 900;
   display: flex;
-  flex-direction: column;
+  /* No HTML o botão vem antes das opções; aqui elas aparecem acima dele */
+  flex-direction: column-reverse;
   align-items: flex-end;
   gap: 0.6rem;
 }

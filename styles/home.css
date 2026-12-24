@@ -18,6 +18,14 @@
 
 html { scroll-behavior: smooth; }
 
+/* Foco visível do teclado em links, botões e demais controles */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+main:focus { outline: none; }
+
 body {
   background: var(--black);
   color: var(--text);
@@ -227,7 +235,7 @@ body {
 .standings-table .col-zone   { width: 20px;  }   /* bolinha zona    */
 .standings-table .col-pos    { width: 32px;  }   /* nº posição      */
 .standings-table .col-circle { width: 44px;  }   /* círculo time    */
-.standings-table .col-team   { width: 160px; }   /* nome do clube   */
+.standings-table .col-team   { width: 220px; }   /* nome do clube   */
 .standings-table .col-num    { width: 36px;  }   /* J V E D GP GC   */
 .standings-table .col-sg     { width: 40px;  }   /* saldo de gols   */
 .standings-table .col-pts    { width: 44px;  }   /* pontos          */
@@ -299,7 +307,8 @@ body {
   padding: 0.55rem 0;
 }
 
-.col-team {
+.standings-table td.col-team {
+  /* td.col-team: precisa vencer o "text-align: center" de .standings-table td */
   text-align: left;
   padding-left: 0.6rem;   /* igual ao th.col-team */
 }
@@ -454,6 +463,48 @@ body {
 .api-callout code { font-size: 0.78rem; color: #aaa; }
 
 /* ==============================
+   PÁGINA 404
+   ============================== */
+.home-404__home {
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.home-404__home:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.home-404__clubs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.home-404__clubs a {
+  color: var(--muted);
+  font-family: var(--font-title);
+  letter-spacing: 2px;
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+
+.home-404__clubs a:hover { color: var(--gold); }
+
+/* Aviso exibido só quando o JavaScript está desligado */
+.home-noscript {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #141414;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ==============================
    FOOTER
    ============================== */
 .home-footer {
@@ -466,12 +517,17 @@ body {
 
 /* ==============================
    GRID PANORAMA DO BRASILEIRÃO
+   Tabela na largura toda; destaques e jogos lado a lado, logo abaixo.
    ============================== */
 .league-layout-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(310px, 0.95fr) minmax(310px, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.75rem;
   align-items: start;
+}
+
+.league-col--standings {
+  grid-column: 1 / -1;
 }
 
 .league-col {
@@ -831,15 +887,6 @@ body {
 /* ==============================
    RESPONSIVO DO GRID E COMPONENTES
    ============================== */
-@media (max-width: 1200px) {
-  .league-layout-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .league-col--standings {
-    grid-column: 1 / -1;
-  }
-}
-
 @media (max-width: 768px) {
   .league-layout-grid {
     grid-template-columns: 1fr;
@@ -853,3 +900,18 @@ body {
   .standings-table .col-form { width: 0; }
 }
 
+/* ==============================
+   REDUCED MOTION
+   Respeita a preferência do sistema
+   ============================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html { scroll-behavior: auto; }
+}
